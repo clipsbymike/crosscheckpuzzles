@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="CrossCheck Puzzles — Puzzle Book Generator for KDP Publishers">
 <meta name="twitter:description" content="Every puzzle checked before export. No repeats across your whole catalogue. Real large print.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CrossCheck Puzzles","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://crosscheckpuzzles.com/","description":"Puzzle book generator for Amazon KDP publishers: word search, sudoku, crossword and cryptogram books with a pre-export correctness check, a catalogue-wide no-repeat guard, and properly laid-out large print.","offers":[{"@type":"Offer","price":"19","priceCurrency":"USD","description":"Monthly plan"},{"@type":"Offer","price":"149","priceCurrency":"USD","description":"Lifetime plan"}]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CrossCheck Puzzles","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://crosscheckpuzzles.com/","description":"Puzzle book generator for Amazon KDP publishers: word search, sudoku, crossword and cryptogram books with a pre-export correctness check, a catalogue-wide no-repeat guard, and properly laid-out large print.","offers":[{"@type":"Offer","price":"10.99","priceCurrency":"USD","description":"Monthly plan"},{"@type":"Offer","price":"99","priceCurrency":"USD","description":"Lifetime plan"}]}
 </script>
 <style>
   :root{
@@ -50,6 +50,11 @@
   .card .mark{font-size:24px; color:var(--accent); font-weight:bold; display:block; margin-bottom:6px;}
   .types{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
   .type-chip{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:10px 20px; font-size:16px;}
+  .vs-table{width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); font-size:15px;}
+  .vs-table th,.vs-table td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+  .vs-table th{background:#efe9d8; font-size:15px;}
+  .vs-table td.us{font-weight:bold; color:var(--accent-dark);}
+  .vs-table tr:last-child td{border-bottom:none;}
   .price-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,360px)); gap:18px; justify-content:center;}
   .price-card{text-align:center; position:relative;}
   .price-card .amount{font-size:40px; font-weight:bold; margin:10px 0 2px;}
@@ -141,13 +146,27 @@
     </div>
   </section>
 
+  <section id="compare">
+    <h2>CrossCheck vs. Puzzle Book Lab</h2>
+    <p class="sub">Puzzle Book Lab launched in December 2026 selling the same three promises — checked puzzles, no repeats, difficulty curves — for $19 a month or $149 a year. Fair play. Now compare, line by line.</p>
+    <table class="vs-table">
+      <tr><th style="width:22%;"></th><th style="width:39%;">CrossCheck Puzzles</th><th style="width:39%;">Puzzle Book Lab</th></tr>
+      <tr><td><strong>Price</strong></td><td class="us">$10.99/month — or $99 once, for life</td><td>$19/month — or $149 <em>every year</em></td></tr>
+      <tr><td><strong>No-repeat memory</strong></td><td class="us">Every word, every grid, every quote — tracked one by one, across your whole catalogue, on every plan</td><td>Whole puzzles only, and only on the top tier</td></tr>
+      <tr><td><strong>The check</strong></td><td class="us">A book that fails does not export. Full stop. Our test results are public: 40 configurations, 800 puzzles solved end to end, zero defects</td><td>Checks claimed and re-run at export — but no test results published, and no independent test exists yet</td></tr>
+      <tr><td><strong>Word search directions</strong></td><td class="us">Dealt evenly across all 8 directions, on purpose, by design</td><td>No direction-spread claim made</td></tr>
+      <tr><td><strong>Difficulty</strong></td><td class="us">Calibrated curves across the whole book — easy builds to hard, the way readers like it</td><td>Curves per section</td></tr>
+    </table>
+    <p style="color:var(--muted); font-size:13px; margin-top:10px;">Competitor prices and features as published on puzzlebooklab.com on December 28, 2026. And for the record: the biggest name in this business, Book Bolt, doesn't claim to check a single puzzle. We solved 800 of ours before selling one.</p>
+  </section>
+
   <section id="pricing">
     <h2>Pricing</h2>
-    <p class="sub">Two ways in. Both give you the full generator — every puzzle type, the Publish-Gate check, the no-repeat guard, large print, both trim sizes.</p>
+    <p class="sub">Two ways in. Both give you the full generator — every puzzle type, the Publish-Gate check, the no-repeat guard, large print, both trim sizes. Cheaper than Puzzle Book Lab on both plans — and our lifetime actually means lifetime.</p>
     <div class="price-grid">
       <div class="card price-card">
         <h3>Monthly</h3>
-        <div class="amount" id="price-monthly">$19<span style="font-size:17px; color:var(--muted);">/month</span></div>
+        <div class="amount" id="price-monthly">$10.99<span style="font-size:17px; color:var(--muted);">/month</span></div>
         <p style="color:var(--muted); font-size:14px;" id="note-monthly">Billed monthly. Cancel anytime.</p>
         <ul>
           <li>Full generator, all four puzzle types</li>
@@ -162,7 +181,7 @@
       <div class="card price-card">
         <span class="badge">Best value</span>
         <h3>Lifetime</h3>
-        <div class="amount" id="price-lifetime">$149<span style="font-size:17px; color:var(--muted);"> once</span></div>
+        <div class="amount" id="price-lifetime">$99<span style="font-size:17px; color:var(--muted);"> once</span></div>
         <p style="color:var(--muted); font-size:14px;" id="note-lifetime">One payment. Yours for good, including updates.</p>
         <ul>
           <li>Everything in Monthly</li>

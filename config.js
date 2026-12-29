@@ -5,8 +5,8 @@
 // message instead of sending anyone to a dead checkout.
 window.CROSSCHECK_CONFIG = {
   prices: {
-    monthly: { amount: 19, currency: "USD", label: "$19/month", note: "Billed monthly. Cancel anytime." },
-    lifetime: { amount: 149, currency: "USD", label: "$149 once", note: "One payment. Yours for good, including updates." }
+    monthly: { amount: 10.99, currency: "USD", label: "$10.99/month", note: "Billed monthly. Cancel anytime." },
+    lifetime: { amount: 99, currency: "USD", label: "$99 once", note: "One payment. Yours for good, including updates." }
   },
   checkout: {
     monthly: "",   // paste the Polar checkout link for the monthly plan here
