@@ -45,8 +45,8 @@
   nav a:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 var(--line);}
   nav a:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
   .hero{padding:30px 0 8px; text-align:center;}
-  .hero h1{font-size:44px; line-height:1.12; margin-bottom:16px; font-weight:800;}
-  .hero p{font-size:19px; color:var(--muted); max-width:720px; margin:0 auto 26px; font-weight:600;}
+  .hero h1{font-size:44px; line-height:1.12; margin-bottom:16px; font-weight:800; color:var(--ink);}
+  .hero p{font-size:19px; color:var(--ink); max-width:720px; margin:0 auto 26px; font-weight:600;}
   .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
   .btn{display:inline-block; padding:14px 28px; font-size:18px; font-weight:800; border-radius:999px; text-decoration:none; cursor:pointer; border:none; min-height:52px; line-height:1.25; transition:transform .05s ease, box-shadow .05s ease;}
   .btn-primary{background:var(--green); color:#fff; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--green-lip);}
@@ -461,7 +461,7 @@
       <div class="card price-card">
         <span class="badge">Pay once</span>
         <h3>Pocket Lifetime</h3>
-        <div class="amount" id="price-pocket-lifetime">$59<span style="font-size:17px; color:var(--muted);"> once</span></div>
+        <div class="amount" id="price-pocket-lifetime">$59 <span style="font-size:17px; color:var(--muted);">once</span></div>
         <p class="beside">Nine games. Endless fresh puzzles. The full archive. One payment — that's the whole deal.</p>
         <p style="color:var(--muted); font-size:16px;" id="note-pocket-lifetime">One payment. Yours for good.</p>
         <p class="choose">Choose this if you never want to think about it again — pay once, play forever.</p>
@@ -498,7 +498,7 @@
       <div class="card price-card">
         <span class="badge">Best value</span>
         <h3>Lifetime</h3>
-        <div class="amount" id="price-lifetime">$99<span style="font-size:17px; color:var(--muted);"> once</span></div>
+        <div class="amount" id="price-lifetime">$99 <span style="font-size:17px; color:var(--muted);">once</span></div>
         <p style="color:var(--muted); font-size:16px;" id="note-lifetime">One payment. Yours for good, including updates.</p>
         <p class="choose">Choose this if puzzle books are your business — one payment and the tool is yours for good. $99 once. Never again.</p>
         <ul>
@@ -551,7 +551,7 @@
     function setPrice(idKey, plan){
       var p = cfg.prices[plan]; if(!p) return;
       var amt = document.getElementById("price-" + idKey);
-      if(amt) amt.innerHTML = p.label.replace("/month", '<span style="font-size:17px; color:var(--muted);">/month</span>').replace("/year", '<span style="font-size:17px; color:var(--muted);">/year</span>').replace(" once", '<span style="font-size:17px; color:var(--muted);"> once</span>');
+      if(amt) amt.innerHTML = p.label.replace("/month", '<span style="font-size:17px; color:var(--muted);">/month</span>').replace("/year", '<span style="font-size:17px; color:var(--muted);">/year</span>').replace(" once", ' <span style="font-size:17px; color:var(--muted);">once</span>');
       var note = document.getElementById("note-" + idKey);
       if(note) note.textContent = p.note;
     }

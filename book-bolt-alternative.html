@@ -91,6 +91,18 @@
   @keyframes mascotblink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
   @media (prefers-reduced-motion: reduce){ .mascot,.mascot .eyes{animation:none!important} }
   @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} h2{font-size:26px;} }
+  @media (max-width:640px){
+    .vs-wrap{overflow-x:visible;}
+    .vs-table{display:block; width:100%;}
+    .vs-table tr{display:block; border-bottom:3px solid #e3f2fb; padding:8px 0 6px;}
+    .vs-table tr:first-child{display:none;}
+    .vs-table tr:last-child{border-bottom:none;}
+    .vs-table th,.vs-table td{display:block; width:auto!important; border-bottom:none; padding:6px 14px;}
+    .vs-table td:first-child{font-size:17px; padding-bottom:0;}
+    .vs-table td:nth-child(2)::before,.vs-table td:nth-child(3)::before{display:block; font-family:'Baloo 2',sans-serif; font-weight:800; font-size:16px; color:var(--ink); margin-bottom:2px;}
+    .vs-table td:nth-child(2)::before{content:"CrossCheck Puzzles";}
+    .vs-table td:nth-child(3)::before{content:"Book Bolt";}
+  }
 </style>
 </head>
 <body>
