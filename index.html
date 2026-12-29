@@ -3,547 +3,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrossCheck Puzzles — Puzzle Book Generator for KDP Publishers</title>
-<meta name="description" content="Build puzzle books for Amazon KDP in thirteen types — word search, sudoku, crossword, cryptogram and more. Every book is checked puzzle by puzzle before it can be exported. No repeats across your whole catalogue. Real large print, laid out properly. Plus CrossCheck Pocket: checked puzzles to play on your phone, with the Daily Three free every day.">
+<title>CrossCheck Puzzles — Play Puzzles or Make Your Own Books</title>
+<meta name="description" content="Two doors, one roof. Play CrossCheck Pocket: nine touch puzzle games with the Daily Three free every day. Or make your own print-ready KDP puzzle books with thirteen Publish-Gate-checked generators.">
 <link rel="canonical" href="https://crosscheckpuzzles.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CrossCheck Puzzles">
-<meta property="og:title" content="CrossCheck Puzzles — Puzzle Book Generator for KDP Publishers">
-<meta property="og:description" content="Word search, sudoku, crossword and cryptogram books for KDP — every puzzle checked before export, no repeats across your whole catalogue, real large print.">
+<meta property="og:title" content="CrossCheck Puzzles — Play Puzzles or Make Your Own Books">
+<meta property="og:description" content="Nine touch puzzle games with the Daily Three free daily — or thirteen checked generators that build print-ready KDP puzzle books.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CrossCheck Puzzles — Puzzle Book Generator for KDP Publishers">
-<meta name="twitter:description" content="Every puzzle checked before export. No repeats across your whole catalogue. Real large print.">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"CrossCheck Puzzles","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://crosscheckpuzzles.com/","description":"Puzzle book generator for Amazon KDP publishers: word search, sudoku, crossword and cryptogram books with a pre-export correctness check, a catalogue-wide no-repeat guard, and properly laid-out large print.","offers":[{"@type":"Offer","price":"10.99","priceCurrency":"USD","description":"Maker monthly plan"},{"@type":"Offer","price":"99","priceCurrency":"USD","description":"Maker lifetime plan"},{"@type":"Offer","price":"4.99","priceCurrency":"USD","description":"CrossCheck Pocket monthly plan"},{"@type":"Offer","price":"39.99","priceCurrency":"USD","description":"CrossCheck Pocket yearly plan"},{"@type":"Offer","price":"59","priceCurrency":"USD","description":"CrossCheck Pocket lifetime plan"}]}
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
-<style>  :root{
-    --ink:#173a5e; --muted:#44607e; --bg:#e3f5ff; --card:#ffffff;
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#173a5e;
     --green:#25b364; --green-dark:#0e7a38; --green-lip:#15803d;
+    --orange:#ff6a00; --orange-dark:#b34a00; --orange-lip:#cc5500;
     --gold:#ffc93c; --gold-lip:#e3a008;
-    --line:#bcd9ea; --cardshadow:rgba(23,58,94,.14);
   }
   *{box-sizing:border-box; margin:0; padding:0;}
-  body{font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:18px;}
-  h1,h2,h3,.brand,.btn,.amount,.type-chip,.badge{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
-  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
-  header{padding:16px 0 14px;}
-  .masthead{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
-  .brand{font-size:30px; font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:10px;}
-  .brand .check{color:var(--green-dark);}
-  .brand a{color:inherit; text-decoration:none;}
-  .tagline{color:var(--muted); font-size:16px; font-weight:700;}
-  nav{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
-  nav a{color:var(--ink); text-decoration:none; font-size:16px; font-weight:800; font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif; background:#fff; border-radius:999px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line); transition:transform .1s ease, box-shadow .1s ease;}
-  nav a:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 var(--line);}
-  nav a:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
-  .hero{padding:30px 0 8px; text-align:center;}
-  .hero h1{font-size:44px; line-height:1.12; margin-bottom:16px; font-weight:800; color:var(--ink);}
-  .hero p{font-size:19px; color:var(--ink); max-width:720px; margin:0 auto 26px; font-weight:600;}
-  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
-  .btn{display:inline-block; padding:14px 28px; font-size:18px; font-weight:800; border-radius:999px; text-decoration:none; cursor:pointer; border:none; min-height:52px; line-height:1.25; transition:transform .1s ease, box-shadow .1s ease;}
-  .btn-primary{background:var(--green); color:#fff; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--green-lip);}
-  .btn-primary:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 4px 0 var(--green-lip);}
-  .btn-primary:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 0 0 var(--green-lip);}
-  .btn-ghost{background:#fff; color:var(--ink); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 0 var(--line);}
-  .btn-ghost:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
-  .btn-ghost:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
-  section{padding:38px 0;}
-  section[id]{scroll-margin-top:16px;}
-  h2{font-size:30px; margin-bottom:8px; text-align:center; font-weight:800;}
-  .sub{color:var(--muted); text-align:center; max-width:680px; margin:0 auto 28px; font-size:17px; font-weight:600;}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
-  .card{background:var(--card); border:3px solid #d3ecfa; border-radius:26px; padding:26px; box-shadow:0 7px 0 var(--cardshadow);}
-  .card h3{font-size:20px; margin-bottom:8px; font-weight:800;}
-  .card p{color:var(--muted); font-size:16px; font-weight:600;}
-  .card .mark{font-size:20px; color:#fff; background:var(--green); font-weight:800; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; margin-bottom:10px; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 var(--green-lip); font-family:'Baloo 2',sans-serif;}
-  .types{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
-  .type-chip{background:var(--card); border-radius:999px; padding:12px 20px; font-size:17px; font-weight:700; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
-  .vs-wrap{overflow-x:auto; border-radius:22px; box-shadow:0 7px 0 var(--cardshadow);}
-  .vs-table{width:100%; border-collapse:collapse; background:var(--card); font-size:16px;}
-  .vs-table th,.vs-table td{padding:12px 14px; border-bottom:2px solid #e3f2fb; text-align:left; vertical-align:top;}
-  .vs-table th{background:#bfe8ff; font-size:16px; font-family:'Baloo 2',sans-serif; font-weight:800;}
-  .vs-table td.us{font-weight:800; color:var(--green-dark);}
-  .vs-table tr:last-child td{border-bottom:none;}
-  .price-grid{display:grid; grid-template-columns:minmax(0,420px); gap:20px; justify-content:center;}
-  @media (min-width:700px){ .price-grid.p2{grid-template-columns:repeat(2,minmax(280px,360px));} }
-  @media (min-width:920px){ .price-grid.p3{grid-template-columns:repeat(3,minmax(0,1fr));} }
-  @media (max-width:919px){ .price-grid .first-phone{order:-1;} }
-  .price-card{text-align:center; position:relative;}
-  .price-card .amount{font-size:42px; font-weight:800; margin:10px 0 2px;}
-  .price-card ul{list-style:none; text-align:left; margin:16px 0 20px; color:var(--muted); font-size:16px; font-weight:600;}
-  .price-card ul li{padding:4px 0 4px 22px; position:relative;}
-  .price-card ul li:before{content:"✓"; position:absolute; left:0; color:var(--green-dark); font-weight:800;}
-  .badge{position:absolute; top:-14px; right:16px; background:var(--gold); color:var(--ink); font-size:15px; font-weight:800; padding:5px 14px; border-radius:999px; box-shadow:0 4px 0 var(--gold-lip);}
-  .faq{max-width:760px; margin:0 auto;}
-  .faq h3{font-size:18px; margin:18px 0 4px; font-weight:800;}
-  .faq p{color:var(--muted); font-size:16px; font-weight:600;}
-  .prose{max-width:760px; margin:0 auto;}
-  .prose p{margin-bottom:16px; font-size:17px; font-weight:600;}
-  .prose p.lede{font-size:19px;}
-  footer{padding:26px 0 34px; margin-top:20px; color:var(--muted); font-size:16px; font-weight:600; text-align:center;}
-  footer a{color:var(--ink); font-weight:800;}
-  .notice{display:none; background:#fff6d9; border:3px solid var(--gold); border-radius:16px; padding:12px 16px; margin-top:14px; font-size:16px; color:var(--ink); font-weight:600;}
-  .choose{color:var(--ink); font-size:16px; margin-top:6px; font-weight:700;}
-  .micro{color:var(--muted); font-size:16px; margin-top:12px; line-height:1.5; font-weight:600;}
-  .beside{color:var(--ink); font-size:16px; margin-top:4px; font-weight:700;}
-  .mascot{display:inline-block; animation:mascotbob 3.2s ease-in-out infinite alternate;}
-  .mascot .eyes{transform-box:fill-box; transform-origin:center; animation:mascotblink 4.6s ease-in-out infinite;}
-  @keyframes mascotbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-  @keyframes mascotblink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
-  .hero h1{animation:fadeup .5s ease-out both;}
-  .hero p{animation:fadeup .5s ease-out .1s both;}
-  .hero .cta-row{animation:fadeup .5s ease-out .2s both;}
-  @keyframes fadeup{from{transform:translateY(12px)}to{transform:none}}
-  @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} h2{font-size:26px;} }
-
-  /* ===== Gate (first screen): brand, mascot, two doors — nothing above the doors ===== */
-  .splash{min-height:100vh; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px 20px 22px; position:relative; overflow:hidden; background:linear-gradient(180deg,#bfe8ff 0%, var(--bg) 80%);}
-  .splash-mascot{position:relative; isolation:isolate; line-height:0; animation:gatein .5s ease-out both;}
-  .splash-mascot::before{content:""; position:absolute; inset:-16px; border-radius:50%; background:radial-gradient(circle, rgba(255,201,60,.5) 0%, rgba(255,201,60,0) 68%); animation:halo 2s ease-in-out infinite alternate; z-index:-1;}
-  @keyframes halo{from{opacity:.55}to{opacity:.8}}
-  @keyframes gatein{from{transform:translateY(12px)}to{transform:none}}
-  .splash-name{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif; font-size:clamp(36px,10.5vw,66px); font-weight:800; line-height:1.08; color:var(--ink); margin-top:10px; animation:gatein .5s ease-out both;}
-  .splash-name .check{color:var(--green-dark);}
-  .splash-sub{font-size:19px; font-weight:800; color:var(--muted); margin-top:6px; font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
-  .choices{display:flex; flex-direction:column; gap:16px; width:100%; max-width:1020px; margin-top:24px; position:relative; z-index:1;}
-  @media (min-width:760px){ .choices{flex-direction:row;} .choice{flex:1 1 0;} }
-  .choice{display:flex; flex-direction:column; align-items:center; gap:7px; background:#fff; border:3px solid #d3ecfa; border-radius:28px; padding:20px 22px 22px; text-decoration:none; color:var(--ink); box-shadow:0 8px 0 var(--cardshadow); transition:transform .1s ease, box-shadow .1s ease;}
-  .choice:hover{transform:translateY(2px); box-shadow:0 6px 0 var(--cardshadow);}
-  .choice:active{transform:translateY(6px); box-shadow:0 2px 0 var(--cardshadow);}
-  .choice.remembered{border-color:var(--gold); box-shadow:0 8px 0 var(--gold-lip);}
-  .choice-cue{display:flex; gap:8px; align-items:flex-end; justify-content:center; min-height:40px;}
-  .choice-cue .tilt{transform:rotate(-4deg);}
-  .choice-title{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif; font-size:27px; font-weight:800; line-height:1.15;}
-  .choice-text{font-size:17px; font-weight:600; color:var(--muted); line-height:1.4;}
-  .choice-price{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif; font-size:20px; font-weight:800; color:var(--ink);}
-  .choice-chip{display:inline-flex; align-items:center; gap:6px; background:#e3f5ff; color:var(--ink); font-size:15px; font-weight:800; border-radius:999px; padding:6px 14px; line-height:1.3;}
-  .choice-chip .ck{color:var(--green-dark); font-weight:800;}
-  .choice-go{margin-top:7px;}
-  .welcome{display:none; margin-top:18px; background:#fff; border:3px solid var(--gold); border-radius:16px; padding:10px 18px; font-size:16px; font-weight:700; color:var(--ink); max-width:1020px; width:100%;}
-  .welcome a{color:var(--green-dark); font-weight:800;}
-  .splash-more{margin-top:22px; color:var(--ink); font-weight:800; font-size:17px; text-decoration:none; font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif; display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:6px 10px; position:relative; z-index:1;}
-  .splash-more .chev{width:11px; height:11px; border-right:3.5px solid var(--ink); border-bottom:3.5px solid var(--ink); transform:rotate(45deg);}
-  @media (max-height:740px){
-    .splash{padding-top:14px; padding-bottom:10px;}
-    .splash-mascot svg{width:120px; height:120px;}
-    .splash-name{font-size:36px; margin-top:6px;}
-    .choices{margin-top:14px; gap:12px;}
-    .choice{padding:14px 18px 16px; gap:5px; min-height:120px; justify-content:center;}
-    .choice-title{font-size:24px;}
-    .choice-cue{min-height:0;}
-    .choice-cue svg{width:30px; height:30px;}
-    .choice-go{margin-top:5px; padding:10px 22px; min-height:46px;}
-    .splash-more{margin-top:10px;}
-    .welcome{margin-top:12px;}
+  html,body{height:100%;}
+  body{
+    font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    height:100vh; height:100dvh; overflow:hidden;
+    display:flex; flex-direction:column;
+    background:#bfe8ff; color:var(--ink);
   }
-  @media (prefers-reduced-motion: reduce){ .mascot,.mascot .eyes,.splash-mascot,.splash-mascot::before,.splash-name,.hero h1,.hero p,.hero .cta-row{animation:none!important} }
+  h1,.brand,.door-title,.door-price,.door-go{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
+
+  /* ---------- brand strip ---------- */
+  .brandbar{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:8px 12px 6px; background:linear-gradient(180deg,#d8f2ff,#bfe8ff);
+    position:relative; z-index:5;
+  }
+  .brand{font-size:clamp(24px,4.5vmin,40px); font-weight:800; line-height:1; letter-spacing:.3px;}
+  .brand .check{color:var(--green-dark);}
+  .brand-sub{font-family:'Baloo 2',sans-serif; font-weight:700; color:#44607e; font-size:clamp(12px,1.9vmin,17px);}
+
+  /* ---------- the two doors ---------- */
+  .doors{flex:1 1 auto; display:flex; min-height:0; position:relative;}
+  .door{
+    flex:1 1 0; min-width:0; position:relative; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; text-decoration:none; color:#fff;
+    padding:2.2vmin 2.4vmin 3vmin; gap:1.4vmin;
+  }
+  .door-play{background:linear-gradient(165deg,#35cc77 0%, var(--green) 45%, var(--green-dark) 115%);}
+  .door-create{background:linear-gradient(195deg,#ff8a2a 0%, var(--orange) 48%, #e05d00 115%);}
+  .door::after{ /* soft floor shadow */
+    content:""; position:absolute; left:0; right:0; bottom:0; height:16%;
+    background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.13)); pointer-events:none;
+  }
+  .door:hover .door-go{transform:translateY(2px);}
+  .door:active .door-go{transform:translateY(6px);}
+  .divider{
+    flex:0 0 8px; position:relative; z-index:3;
+    background:linear-gradient(90deg,#e8eef2,#ffffff 45%,#ffffff 55%,#dfe7ec);
+    box-shadow:0 0 14px rgba(23,58,94,.35);
+  }
+  .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.16);
+    box-shadow:inset -6px -8px 14px rgba(255,255,255,.25), inset 4px 6px 10px rgba(255,255,255,.35);
+    pointer-events:none;}
+  .door-kicker{
+    font-family:'Baloo 2',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:2px;
+    font-size:clamp(11px,1.7vmin,15px); background:rgba(255,255,255,.22);
+    padding:.5vmin 1.6vmin; border-radius:999px; box-shadow:inset 0 2px 0 rgba(255,255,255,.4);
+  }
+  .door-title{
+    font-weight:800; line-height:1.04;
+    font-size:clamp(27px,6.2vmin,58px);
+    text-shadow:0 3px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.18);
+    max-width:12ch;
+  }
+  .door-hooks{list-style:none; display:flex; flex-direction:column; gap:.9vmin; align-items:center;}
+  .door-hooks li{
+    background:rgba(255,255,255,.94); color:var(--ink); font-weight:800;
+    font-size:clamp(12.5px,2vmin,18px); line-height:1.25;
+    padding:.9vmin 1.8vmin; border-radius:999px;
+    box-shadow:0 4px 0 rgba(0,0,0,.16);
+    max-width:34ch;
+  }
+  .door-hooks li b{color:var(--green-dark);}
+  .door-create .door-hooks li b{color:var(--orange-dark);}
+  .door-price{font-weight:800; font-size:clamp(16px,2.7vmin,26px); text-shadow:0 2px 0 rgba(0,0,0,.2);}
+  .door-price small{display:block; font-family:'Nunito',sans-serif; font-weight:800; font-size:.58em; opacity:.92; letter-spacing:.4px;}
+  .door-go{
+    font-weight:800; font-size:clamp(16px,2.6vmin,24px); color:var(--ink);
+    background:var(--gold); border-radius:999px; padding:1.3vmin 3.4vmin;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--gold-lip);
+    transition:transform .1s ease, box-shadow .1s ease;
+  }
+
+  /* ---------- Crystal, greeting from the divider ---------- */
+  .greeter{
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    z-index:4; display:flex; flex-direction:column; align-items:center; pointer-events:none;
+    width:min(30vmin,240px);
+  }
+  .greeter .frame{
+    border:5px solid #fff; border-bottom:0; border-radius:24px 24px 0 0; overflow:hidden;
+    box-shadow:0 8px 22px rgba(23,58,94,.35); line-height:0; background:#bfe8ff;
+  }
+  .greeter img{
+    width:100%; height:auto; display:block;
+    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
+            mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
+  }
+  .bubble-line{
+    pointer-events:none; position:relative; z-index:5;
+    background:#fff; color:var(--ink); font-family:'Baloo 2',sans-serif; font-weight:800;
+    font-size:clamp(12.5px,2vmin,18px); line-height:1.2; text-align:center;
+    padding:1vmin 1.8vmin; border-radius:18px; max-width:26ch;
+    box-shadow:0 5px 0 rgba(23,58,94,.22);
+    margin-bottom:-1.2vmin;
+  }
+  .bubble-line::after{
+    content:""; position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
+    border:10px solid transparent; border-top-color:#fff; border-bottom:0;
+  }
+
+  /* ---------- legal strip ---------- */
+  .legal{
+    flex:0 0 auto; text-align:center; background:#173a5e; color:#cfe6f5;
+    font-size:11px; font-weight:700; padding:4px 10px; line-height:1.3; position:relative; z-index:5;
+  }
+
+  @media (max-width:560px){
+    .greeter{width:min(34vmin,170px);}
+    .door{padding:2vmin 1.6vmin 15vmin;}
+    .door-hooks li{max-width:24ch;}
+    .brand-sub{display:none;}
+  }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important;} }
 </style>
 </head>
 <body>
-<section class="splash" aria-label="CrossCheck Puzzles — pick your door">
-  <div class="splash-mascot"><svg class="mascot" width="190" height="190" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 63.5,10.5 72.5,11 65.5,16.8 67.8,25.5 60,20.5 52.2,25.5 54.5,16.8 47.5,11 56.5,10.5" fill="#ffc93c" stroke="#e3a008" stroke-width="2" stroke-linejoin="round"/><ellipse cx="38" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="82" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="15" cy="76" rx="7" ry="13" fill="#25b364" transform="rotate(18 15 76)"/><ellipse cx="105" cy="42" rx="7" ry="13" fill="#25b364" transform="rotate(-32 105 42)"/><ellipse cx="60" cy="88" rx="38" ry="23" fill="#15803d"/><circle cx="60" cy="60" r="42" fill="#25b364"/><ellipse cx="60" cy="77" rx="21" ry="15" fill="#ffffff" opacity=".92"/><ellipse cx="33" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><ellipse cx="87" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><g class="eyes"><circle cx="46" cy="53" r="8.5" fill="#ffffff"/><circle cx="74" cy="53" r="8.5" fill="#ffffff"/><circle cx="46" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="74" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="47.8" cy="52.6" r="1.6" fill="#ffffff"/><circle cx="75.8" cy="52.6" r="1.6" fill="#ffffff"/></g><path d="M48 66 Q60 77 72 66" fill="none" stroke="#173a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="81" r="9.5" fill="#ffc93c"/><path d="M54.5 81 l4 4 l7.5 -8" fill="none" stroke="#173a5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-  <div class="splash-name">Cross<span class="check">Check</span> Puzzles</div>
-  <p class="splash-sub">Pick your door:</p>
-  <div class="choices">
-    <a class="choice" href="#play" data-door="play">
-      <span class="choice-cue" aria-hidden="true">
-        <svg width="38" height="38" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="4" fill="#ffffff" stroke="#173a5e" stroke-width="2"/><g fill="#173a5e"><rect x="9" y="2" width="7" height="7"/><rect x="24" y="9" width="7" height="7"/><rect x="2" y="16" width="7" height="7"/><rect x="17" y="23" width="7" height="7"/><rect x="31" y="31" width="7" height="7"/></g><g stroke="#bcd9ea" stroke-width="1.4"><path d="M9 2v36M16 2v36M23 2v36M30 2v36M2 9h36M2 16h36M2 23h36M2 30h36"/></g></svg>
-        <svg width="38" height="38" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="4" fill="#ffffff" stroke="#173a5e" stroke-width="2"/><g font-family="'Baloo 2',sans-serif" font-size="9.5" font-weight="800" fill="#173a5e" text-anchor="middle"><text x="9" y="13">S</text><text x="20" y="13">E</text><text x="31" y="13">A</text><text x="9" y="24">R</text><text x="20" y="24">C</text><text x="31" y="24">H</text><text x="9" y="35">F</text><text x="20" y="35">U</text><text x="31" y="35">N</text></g><path d="M5 20 L35 9" stroke="#25b364" stroke-width="4" stroke-linecap="round" opacity=".55"/></svg>
-        <svg width="38" height="38" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="4" fill="#ffffff" stroke="#173a5e" stroke-width="2"/><path d="M6 34 V14 h10 V6 M16 22 h12 V12 M28 28 H18 v6" fill="none" stroke="#173a5e" stroke-width="3" stroke-linecap="square"/><circle cx="6" cy="36" r="2.4" fill="#25b364"/><circle cx="34" cy="6" r="2.4" fill="#ffc93c" stroke="#e3a008" stroke-width="1"/></svg>
-      </span>
-      <span class="choice-title">I just want to play</span>
-      <span class="choice-text">CrossCheck Pocket on your phone or tablet — checked puzzles, played by touch.</span>
-      <span class="choice-price">$59 once · or $4.99/month</span>
-      <span class="choice-chip"><span class="ck">✓</span> The Daily Three — three fresh puzzles free every day · nine games</span>
-      <span class="btn btn-primary choice-go">Play</span>
-    </a>
-    <a class="choice" href="generator.html" data-door="make">
-      <span class="choice-cue" aria-hidden="true">
-        <svg class="tilt" width="40" height="46" viewBox="0 0 54 54"><rect x="9" y="7" width="35" height="40" rx="4" fill="#29a9e1"/><rect x="14.5" y="7" width="4.5" height="40" fill="#177ea9"/><path d="M25 19 h13 M25 26 h13 M25 33 h8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="39" cy="39" r="10" fill="#ffc93c" stroke="#e3a008" stroke-width="2"/><path d="M34.8 39.2 l3 3 l5.4 -6.4" fill="none" stroke="#173a5e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </span>
-      <span class="choice-title">I want to make my own books</span>
-      <span class="choice-text">The KDP puzzle book generator — build a book, check it, ship it.</span>
-      <span class="choice-price">$99 once · or $10.99/month</span>
-      <span class="choice-chip"><span class="ck">✓</span> Publish-Gate checked · a proof report with every book</span>
-      <span class="btn btn-primary choice-go">Make books</span>
-    </a>
-  </div>
-  <p class="welcome" id="welcomeBack">Welcome back — last time you went through the <a id="welcomeDoorLink" href="#play">play door</a>. It's right where you left it.</p>
-  <a class="splash-more" href="#play">See everything below <span class="chev" aria-hidden="true"></span></a>
-</section>
 
-<header>
-  <div class="wrap masthead">
-    <div>
-      <div class="brand"><svg class="mascot" width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 63.5,10.5 72.5,11 65.5,16.8 67.8,25.5 60,20.5 52.2,25.5 54.5,16.8 47.5,11 56.5,10.5" fill="#ffc93c" stroke="#e3a008" stroke-width="2" stroke-linejoin="round"/><ellipse cx="38" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="82" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="15" cy="76" rx="7" ry="13" fill="#25b364" transform="rotate(18 15 76)"/><ellipse cx="105" cy="42" rx="7" ry="13" fill="#25b364" transform="rotate(-32 105 42)"/><ellipse cx="60" cy="88" rx="38" ry="23" fill="#15803d"/><circle cx="60" cy="60" r="42" fill="#25b364"/><ellipse cx="60" cy="77" rx="21" ry="15" fill="#ffffff" opacity=".92"/><ellipse cx="33" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><ellipse cx="87" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><g class="eyes"><circle cx="46" cy="53" r="8.5" fill="#ffffff"/><circle cx="74" cy="53" r="8.5" fill="#ffffff"/><circle cx="46" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="74" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="47.8" cy="52.6" r="1.6" fill="#ffffff"/><circle cx="75.8" cy="52.6" r="1.6" fill="#ffffff"/></g><path d="M48 66 Q60 77 72 66" fill="none" stroke="#173a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="81" r="9.5" fill="#ffc93c"/><path d="M54.5 81 l4 4 l7.5 -8" fill="none" stroke="#173a5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Cross<span class="check">Check</span> Puzzles</div>
-      <div class="tagline">Puzzle books that pass the check — every puzzle, every page, every book.</div>
-    </div>
-    <nav>
-      <a href="#play">CrossCheck Pocket</a>
-      <a href="generator.html">Open the Generator</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="alternatives.html">Alternatives</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-  </div>
-</header>
-
-<div class="wrap">
-  <section id="play">
-    <h2>CrossCheck Pocket <span style="background:var(--gold); color:var(--ink); font-size:15px; font-weight:800; font-family:'Baloo 2',sans-serif; padding:5px 14px; border-radius:999px; vertical-align:middle; box-shadow:0 4px 0 var(--gold-lip); display:inline-block;">Coming soon</span></h2>
-    <p class="sub">The same checked puzzles from our books — playable on your phone or tablet, by touch. No printing, no pencil. CrossCheck Pocket lives right here on crosscheckpuzzles.com, under the same roof as the generator: one website, two doors.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Your own account, unlimited puzzles</h3>
-        <p>Create an account once, and the puzzles never run out — fresh ones are made on the spot, and the game remembers what you've already played so you never get a repeat. CrossCheck Pocket has its own subscription, separate from the publisher plans.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Fits your phone. Fits your eyes.</h3>
-        <p>The board sizes itself to whatever screen you open it on — phone, tablet, big or small. And you choose the puzzle size: turn it up and play big, large-print style, with letters that never shrink on you.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>It saves your place</h3>
-        <p>Everything saves itself as you play — every letter, every number. Put it down mid-puzzle, come back after supper, and you're exactly where you left off, on whatever device you pick up.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>The Daily Three, ranks and streaks</h3>
-        <p>Every day brings the Daily Three — three puzzles, free for everybody, the same three for all, each with its own timer. With a free account your combined time lands you on the daily ranking list. Finish puzzles to climb the ranks, and play daily to keep your streak alive. The subscription is for going beyond the three — unlimited puzzles, any time.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Your streak is safe here</h3>
-        <p>A streak is never lost to an update or a glitch — that's a promise, not a hope. If our software ever costs you a day, we restore your streak. It's a written rule of the house, and it applies to everybody, free players included.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Nothing interrupts a puzzle</h3>
-        <p>No ads in the middle of a game, no pop-ups over the board, no surprises while you're thinking. What's on the screen is your puzzle, your stats, and the buttons — in the same places every time, so your hands learn them once.</p>
-      </div>
-    </div>
-    <p class="sub" style="margin-top:22px;">CrossCheck Pocket is being built now, on the same checked engines as our books. When it opens, this button is where it starts.</p>
-    <p style="text-align:center;"><a class="btn btn-primary" href="#pocket">See Pocket pricing</a></p>
-  </section>
-
-  <section id="make" style="padding-top:6px;">
-    <div class="hero">
-      <h1>Make puzzle books for KDP.<br>Never ship a broken one.</h1>
-      <p>CrossCheck Puzzles builds puzzle books in thirteen types — word search, sudoku, crossword, cryptogram and more — and checks every single puzzle before your book can be exported. If a puzzle doesn't pass, the book doesn't leave. That's the whole idea.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="generator.html">Open the Generator</a>
-        <a class="btn btn-ghost" href="#free-makers">Try a maker free</a>
-      </div>
-    </div>
-    <div class="prose" style="margin-top:26px;">
-      <p class="lede">Build checked, print-ready books for KDP with the generator. Every book passes the Publish-Gate check and comes with a proof report — its own ID, which you can look up on our verify page to see that book's full record.</p>
-      <p>Your books and files are yours: export everything, any time. Nothing is ever held hostage here. And if you already made a book somewhere else, <strong>Check Any Book</strong> runs it through the same check — free.</p>
-    </div>
-  </section>
-
-  <section id="proof" style="background:var(--ink); border-radius:26px; padding:34px 30px; box-shadow:0 7px 0 var(--cardshadow);">
-    <h2 style="color:#fff;">The Publish-Gate record</h2>
-    <p style="color:#d7ecfa; text-align:center; max-width:720px; margin:0 auto; font-size:17px; font-weight:600;">Our latest full quality check — December 28, 2026: all 13 generators re-tested with zero failures, and a mixed book passing all 38 Publish-Gate checks. That run's proof report is <strong style="color:#fff;">CC-CBA02DCA-027</strong>. Every book you make gets a report like it — its own ID and fingerprint, which anyone can look up on our verify page to see that book's full record.</p>
-  </section>
-
-  <section id="free-makers">
-    <h2>Try a maker free</h2>
-    <p class="sub">The generator's free taste: make one free puzzle page — or a whole book free with a sample watermark — and proof it in KDP's Print Previewer before you spend a cent. Start with the big four:</p>
-    <div class="grid">
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Free word search maker</h3>
-        <p>Themed word lists, grids sized to your trim, words dealt evenly across all 8 directions — and every word proven in the grid exactly once.</p>
-        <p style="margin-top:14px;"><a class="btn btn-primary" href="free-word-search-maker.html">Word Search Maker</a></p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Free sudoku maker</h3>
-        <p>Every sudoku solver-proven to have exactly one solution, with difficulty that's measured, not guessed, and placed on your book's curve.</p>
-        <p style="margin-top:14px;"><a class="btn btn-primary" href="free-sudoku-maker.html">Sudoku Maker</a></p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Free crossword maker</h3>
-        <p>A cross-checked library of more than 13,000 clue pairs, grids where the answers truly interlock, and clues verified against their answers.</p>
-        <p style="margin-top:14px;"><a class="btn btn-primary" href="free-crossword-maker.html">Crossword Maker</a></p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Free cryptogram maker</h3>
-        <p>821 checked quotes — originals and classics — a fresh cipher for every puzzle, and every cryptogram proven to decode clean.</p>
-        <p style="margin-top:14px;"><a class="btn btn-primary" href="free-cryptogram-maker.html">Cryptogram Maker</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <h2>Why publishers switch to CrossCheck</h2>
-    <p class="sub">The number one complaint about puzzle book tools is books with mistakes in them — puzzles that can't be solved, answers that don't fit, repeats from the last book. We built the tool around fixing exactly that.</p>
-    <div class="grid">
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>The Publish-Gate check</h3>
-        <p>Before any book can be exported, every puzzle in it is worked through and proven: sudokus have exactly one solution, crossword answers truly interlock, every word search word is really in the grid, every cryptogram decodes clean. A book that fails does not export. You get a plain pass or fail, in plain English — and every book comes with a proof report: its own ID and fingerprint, which anyone can look up on our verify page to see that book's full record.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>No repeats. Ever. Across all your books.</h3>
-        <p>The tool remembers every puzzle you have ever made with it. A word, a grid, a quote can never quietly show up again in your next book or the one after that. Your whole catalogue stays fresh, book after book, series after series.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Difficulty that actually curves</h3>
-        <p>Set a book to start easy and build, stay steady, or mix it up — the grading is calibrated, so an "easy" puzzle is easy and a "hard" one earns it. Word searches spread across all directions evenly instead of clumping the same way every time.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Large print, done properly</h3>
-        <p>Large print here is not a normal book stretched or chopped. The pages are laid out again from scratch for big type — letters, clues, keys and all — so nothing runs small and nothing gets cut off. Both 8.5×11 and 6×9 trims.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Fresh libraries, proper English</h3>
-        <p>Thousands of entries across 24 themes, cross-checked for spelling and sense — no filler words, no leftovers from old word lists. Cryptograms use verified classic quotes and original sayings, each with a fresh cipher.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Variety books that really vary</h3>
-        <p>Pick Variety and the book rotates puzzle types page by page — word search, sudoku, crossword, cryptogram — the way variety books are supposed to. Full solution section at the back with page references, and a worked example up front.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Check Any Book — free</h3>
-        <p>Already made a book somewhere else? Run it through Check Any Book and the same Publish-Gate check goes over it, puzzle by puzzle. It's the free way in — and if it finds problems, Book Doctor can repair the book instead of you starting over.</p>
-      </div>
-      <div class="card">
-        <span class="mark">✓</span>
-        <h3>Your files are yours</h3>
-        <p>Export everything you make — books, covers, your whole catalogue record — whenever you like, whether you're staying or leaving. No lock-in, no hostage files, ever. A platform that can hold your work over you is a platform that will.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Thirteen puzzle types, one tool</h2>
-    <p class="sub">Build a whole book of one type, or mix them. Series Mode with seeds lets you build a matching series without ever repeating yourself.</p>
-    <div class="types">
-      <span class="type-chip">Word Search</span>
-      <span class="type-chip">Sudoku</span>
-      <span class="type-chip">Crossword</span>
-      <span class="type-chip">Cryptogram</span>
-      <span class="type-chip">Maze</span>
-      <span class="type-chip">Word Scramble</span>
-      <span class="type-chip">Number Search</span>
-      <span class="type-chip">Hangman</span>
-      <span class="type-chip">Missing Vowel</span>
-      <span class="type-chip">Mine Finder</span>
-      <span class="type-chip">Kakuro</span>
-      <span class="type-chip">Nurikabe</span>
-      <span class="type-chip">Connect the Dots</span>
-      <span class="type-chip">Mixed / Variety</span>
-      <span class="type-chip">Large Print</span>
-    </div>
-  </section>
-
-  <section id="compare">
-    <h2>CrossCheck vs. Puzzle Book Lab</h2>
-    <p class="sub">Puzzle Book Lab launched in December 2026 selling the same three promises — checked puzzles, no repeats, difficulty curves — for $19 a month or $149 a year. Fair play. Now compare, line by line.</p>
-    <div class="vs-wrap"><table class="vs-table">
-      <tr><th style="width:22%;"></th><th style="width:39%;">CrossCheck Puzzles</th><th style="width:39%;">Puzzle Book Lab</th></tr>
-      <tr><td><strong>Price</strong></td><td class="us">$10.99/month — or $99 once, for life</td><td>$19/month — or $149 <em>every year</em></td></tr>
-      <tr><td><strong>No-repeat memory</strong></td><td class="us">Every word, every grid, every quote — tracked one by one, across your whole catalogue, on every plan</td><td>Whole puzzles only, and only on the top tier</td></tr>
-      <tr><td><strong>The check</strong></td><td class="us">A book that fails does not export. Full stop. Our test results are public: all 13 generators re-tested with zero failures, a mixed book passing all 38 Publish-Gate checks, latest full quality check December 28, 2026 — and every book carries a proof report you can verify</td><td>Checks claimed and re-run at export — but no test results published, and no independent test exists yet</td></tr>
-      <tr><td><strong>Word search directions</strong></td><td class="us">Dealt evenly across all 8 directions, on purpose, by design</td><td>No direction-spread claim made</td></tr>
-      <tr><td><strong>Difficulty</strong></td><td class="us">Calibrated curves across the whole book — easy builds to hard, the way readers like it</td><td>Curves per section</td></tr>
-    </table></div>
-    <p style="color:var(--muted); font-size:16px; margin-top:10px;">Competitor prices and features as published on puzzlebooklab.com on December 28, 2026. And for the record: the biggest name in this business, Book Bolt, doesn't claim to check a single puzzle. We check ours — and publish the results.</p>
-    <p style="text-align:center; margin-top:20px;">
-      <a class="btn btn-ghost" href="puzzle-book-lab-alternative.html">The full Puzzle Book Lab comparison</a>
-      <a class="btn btn-ghost" href="book-bolt-alternative.html">CrossCheck vs. Book Bolt</a>
-    </p>
-  </section>
-
-  <section id="pricing">
-    <h2>Pricing</h2>
-    <p class="sub">One CrossCheck account covers both sides. Each side has its own plans — you only pay for the side you use.</p>
-
-    <div id="maker">
-      <h2>Maker pricing</h2>
-      <p class="sub">Two ways in. Both give you the full generator — every puzzle type, the Publish-Gate check with its proof report, the no-repeat guard, large print, all eight trim sizes. Cheaper than Puzzle Book Lab on both plans — and our lifetime actually means lifetime.</p>
-      <div class="price-grid p2">
-        <div class="card price-card">
-          <h3>Monthly</h3>
-          <div class="amount" id="price-monthly">$10.99<span style="font-size:17px; color:var(--muted);">/month</span></div>
-          <p style="color:var(--muted); font-size:16px;" id="note-monthly">Billed monthly. Cancel anytime.</p>
-          <p class="choose">Choose this if you publish a few books a year and want to pay as you go.</p>
-          <ul>
-            <li>Full generator, all thirteen puzzle types</li>
-            <li>Publish-Gate check + proof report on every book</li>
-            <li>Catalogue-wide no-repeat guard</li>
-            <li>Large print + Extra Easy, eight trim sizes</li>
-            <li>All future updates included</li>
-          </ul>
-          <button class="btn btn-primary" data-buy="monthly">Get Monthly</button>
-          <p class="micro">30-day money-back. Cancel in one click, right in the tool. We email you before every renewal — no silent charges, ever.</p>
-          <div class="notice" id="notice-monthly"></div>
-        </div>
-        <div class="card price-card first-phone">
-          <span class="badge">Best value</span>
-          <h3>Lifetime</h3>
-          <div class="amount" id="price-lifetime">$99<span style="font-size:17px; color:var(--muted); margin-left:6px;"> once</span></div>
-          <p style="color:var(--muted); font-size:16px;" id="note-lifetime">One payment. Yours for good, including updates.</p>
-          <p class="choose">Choose this if puzzle books are your business — one payment and the tool is yours for good. $99 once. Never again.</p>
-          <ul>
-            <li>Everything in Monthly</li>
-            <li>Pay once — no subscription</li>
-            <li>All future updates included</li>
-            <li>Locked-in founding price</li>
-          </ul>
-          <button class="btn btn-primary" data-buy="lifetime">Get Lifetime</button>
-          <p class="micro">30-day money-back — yes, on lifetime too. One payment, no renewals, so there's nothing to cancel.</p>
-          <div class="notice" id="notice-lifetime"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" style="text-align:center; max-width:760px; margin:34px auto 0;">
-      <h3>The promise, in plain words</h3>
-      <p style="color:var(--ink);">We email you before any renewal, you can cancel in one click, and every plan — lifetime included — carries a 30-day money-back promise. No silent charges, no cancellation maze.</p>
-    </div>
-
-    <div id="pocket" style="margin-top:44px;">
-      <h2>Pocket pricing</h2>
-      <p class="sub">The Daily Three is free for everybody, forever — no account needed to play. These plans unlock everything beyond the three. Pocket has its own subscription, separate from the maker plans above; one CrossCheck account covers both.</p>
-      <div class="price-grid p3">
-        <div class="card price-card">
-          <h3>Pocket Monthly</h3>
-          <div class="amount" id="price-pocket-monthly">$4.99<span style="font-size:17px; color:var(--muted);">/month</span></div>
-          <p style="color:var(--muted); font-size:16px;" id="note-pocket-monthly">Billed monthly. Cancel anytime.</p>
-          <p class="choose">Choose this if you play most days and want endless puzzles, month to month.</p>
-          <ul>
-            <li>All nine games, unlimited puzzles</li>
-            <li>Fresh puzzles made on the spot — never a repeat</li>
-            <li>Ranks, streaks and the full archive</li>
-          </ul>
-          <p class="micro">30-day money-back. Cancel in one click. We email you before every renewal — no silent charges, ever.</p>
-        </div>
-        <div class="card price-card">
-          <h3>Pocket Yearly</h3>
-          <div class="amount" id="price-pocket-yearly">$39.99<span style="font-size:17px; color:var(--muted);">/year</span></div>
-          <p style="color:var(--muted); font-size:16px;" id="note-pocket-yearly">Billed once a year. Cancel anytime.</p>
-          <p class="choose">Choose this if you play every day and want the whole year covered in a single payment.</p>
-          <ul>
-            <li>Everything in Pocket Monthly</li>
-            <li>One payment a year — about $3.33 a month</li>
-            <li>All future updates included</li>
-          </ul>
-          <p class="micro">30-day money-back. Cancel in one click. We email you before every renewal — no silent charges, ever.</p>
-        </div>
-        <div class="card price-card first-phone">
-          <span class="badge">Pay once</span>
-          <h3>Pocket Lifetime</h3>
-          <div class="amount" id="price-pocket-lifetime">$59<span style="font-size:17px; color:var(--muted); margin-left:6px;"> once</span></div>
-          <p class="beside">Nine games. Endless fresh puzzles. The full archive. One payment — that's the whole deal.</p>
-          <p style="color:var(--muted); font-size:16px;" id="note-pocket-lifetime">One payment. Yours for good.</p>
-          <p class="choose">Choose this if you never want to think about it again — pay once, play forever.</p>
-          <ul>
-            <li>Everything in Pocket Yearly</li>
-            <li>No subscription, no renewals</li>
-            <li>All future updates included</li>
-          </ul>
-          <p class="micro">30-day money-back — yes, on lifetime too. No renewals, so there's nothing to cancel.</p>
-        </div>
-      </div>
-    </div>
-
-    <p class="sub" style="margin-top:34px;">Questions before you buy? Email us — a person (Mike) answers within one business day: <a href="mailto:spacemonkey.21.1982@gmail.com" style="color:var(--green-dark); font-weight:800;">spacemonkey.21.1982@gmail.com</a></p>
-  </section>
-
-  <section id="faq">
-    <h2>Questions</h2>
-    <div class="faq">
-      <h3>What do I get when I generate a book?</h3>
-      <p>A print-ready PDF: title page, a worked example, the puzzles, and a full solution section with page references — sized for KDP at 8.5×11 or 6×9, with safe margins throughout.</p>
-      <h3>How does the no-repeat guard work?</h3>
-      <p>The generator keeps a registry of everything it has made for you, right in your browser. Every new puzzle is checked against that registry before it goes in a book. Same word, same grid, same quote — it gets remade, not reused.</p>
-      <h3>Is the large print really large print?</h3>
-      <p>Yes. Pages are re-laid-out for large print from the start — puzzles, clues, word lists and solution keys all stay big. Nothing is shrunk to fit and nothing is chopped at the edges.</p>
-      <h3>Can I sell the books I make?</h3>
-      <p>Yes — books you generate are yours to publish and sell, including on Amazon KDP. Your subscription covers making them; the books themselves are your product.</p>
-      <h3>What if a book fails the Publish-Gate check?</h3>
-      <p>Then it doesn't export, and the tool tells you plainly what failed and remakes the problem puzzles. A failed book never reaches your readers.</p>
-      <h3>If I cancel, do I lose my books?</h3>
-      <p>No. Everything you made is yours — export your books, covers and catalogue record any time, before or after cancelling. We don't hold files hostage.</p>
-      <h3>How do renewals and refunds work?</h3>
-      <p>The honest way: we email you before any renewal, you can cancel in one click right in the tool, and every plan — lifetime included — carries a 30-day money-back promise. No silent charges, no cancellation maze.</p>
-    </div>
-  </section>
+<div class="brandbar">
+  <span class="brand">Cross<span class="check">Check</span> Puzzles</span>
+  <span class="brand-sub">— pick your door!</span>
 </div>
 
-<footer>
-  <div class="wrap">
-    CrossCheck Puzzles · crosscheckpuzzles.com<br>
-    Puzzle books that pass the check.<br>
-    Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0<br>
-    <a href="alternatives.html">Alternatives</a> · <a href="book-bolt-alternative.html">Book Bolt alternative</a> · <a href="puzzle-book-lab-alternative.html">Puzzle Book Lab alternative</a> · <a href="generator.html">Generator</a><br>
-    Free makers: <a href="free-word-search-maker.html">Word Search</a> · <a href="free-sudoku-maker.html">Sudoku</a> · <a href="free-crossword-maker.html">Crossword</a> · <a href="free-cryptogram-maker.html">Cryptogram</a>
-  </div>
-</footer>
+<main class="doors">
+  <a class="door door-play" href="play.html" aria-label="I just want to play — CrossCheck Pocket">
+    <span class="bubble" style="width:11vmin;height:11vmin;top:6%;left:8%;"></span>
+    <span class="bubble" style="width:5.5vmin;height:5.5vmin;top:20%;right:10%;"></span>
+    <span class="bubble" style="width:7vmin;height:7vmin;bottom:24%;left:5%;"></span>
+    <span class="door-kicker">Play</span>
+    <span class="door-title">I just want to play</span>
+    <ul class="door-hooks">
+      <li><b>9 touch puzzle games</b> on your phone or tablet</li>
+      <li><b>Daily Three free</b> — three fresh puzzles every day</li>
+      <li>Checked puzzles, zero repeats, saves your place</li>
+    </ul>
+    <span class="door-price">$4.99/month · $39.99/year · $59 once<small>CrossCheck Pocket — play all you want</small></span>
+    <span class="door-go">Play →</span>
+  </a>
 
-<script src="config.js"></script>
-<script>
-  (function(){
-    var cfg = window.CROSSCHECK_CONFIG || { prices:{}, checkout:{}, contactEmail:"" };
-    function setPrice(idKey, plan){
-      var p = cfg.prices[plan]; if(!p) return;
-      var amt = document.getElementById("price-" + idKey);
-      if(amt) amt.innerHTML = p.label.replace("/month", '<span style="font-size:17px; color:var(--muted);">/month</span>').replace("/year", '<span style="font-size:17px; color:var(--muted);">/year</span>').replace(" once", '<span style="font-size:17px; color:var(--muted); margin-left:6px;"> once</span>');
-      var note = document.getElementById("note-" + idKey);
-      if(note) note.textContent = p.note;
-    }
-    setPrice("monthly", "monthly"); setPrice("lifetime", "lifetime");
-    setPrice("pocket-monthly", "pocketMonthly"); setPrice("pocket-yearly", "pocketYearly"); setPrice("pocket-lifetime", "pocketLifetime");
-    document.querySelectorAll("[data-buy]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        var plan = btn.getAttribute("data-buy");
-        var url = cfg.checkout[plan];
-        if(url){ window.location.href = url; return; }
-        var n = document.getElementById("notice-" + plan);
-        n.style.display = "block";
-        n.textContent = "Checkout opens at launch — we're putting the finishing touches on payments. Email " + cfg.contactEmail + " and we'll hold your founding price.";
-      });
-    });
-  })();
-</script>
-<script>
-  (function(){
-    var KEY = "cc-door";
-    function remember(door){ try{ localStorage.setItem(KEY, door); }catch(e){} }
-    function recall(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
-    document.querySelectorAll("[data-door]").forEach(function(link){
-      link.addEventListener("click", function(){ remember(link.getAttribute("data-door")); });
-    });
-    var last = recall();
-    if(last === "play" || last === "make"){
-      var strip = document.getElementById("welcomeBack");
-      var link = document.getElementById("welcomeDoorLink");
-      if(strip && link){
-        if(last === "play"){ link.textContent = "play door"; link.setAttribute("href", "#play"); }
-        else { link.textContent = "make-books door"; link.setAttribute("href", "generator.html"); }
-        strip.style.display = "block";
-      }
-      var door = document.querySelector('[data-door="' + last + '"]');
-      if(door){ door.classList.add("remembered"); }
-    }
-  })();
-</script>
+  <div class="divider" aria-hidden="true"></div>
+
+  <a class="door door-create" href="create.html" aria-label="I want to create my own books — the CrossCheck puzzle book generator">
+    <span class="bubble" style="width:9vmin;height:9vmin;top:9%;right:9%;"></span>
+    <span class="bubble" style="width:5vmin;height:5vmin;top:26%;left:11%;"></span>
+    <span class="bubble" style="width:7.5vmin;height:7.5vmin;bottom:22%;right:6%;"></span>
+    <span class="door-kicker">Create</span>
+    <span class="door-title">I want to create my own books</span>
+    <ul class="door-hooks">
+      <li><b>13 puzzle generators</b> build whole books for you</li>
+      <li><b>Print-ready for KDP</b> — real large print, done right</li>
+      <li>Every book Publish-Gate checked before export</li>
+    </ul>
+    <span class="door-price">$10.99/month · $99 once<small>The CrossCheck book generator</small></span>
+    <span class="door-go">Make books →</span>
+  </a>
+
+  <div class="greeter" aria-hidden="true">
+    <div class="bubble-line">Hi, I'm Crystal! Pick a door — both are fun!</div>
+    <div class="frame"><img src="crystal-greeter.svg" alt="" width="1264" height="1680"></div>
+  </div>
+</main>
+
+<div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
 </body>
 </html>

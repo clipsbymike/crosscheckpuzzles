@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make Your Own Puzzle Books — 13 Checked Generators for KDP | CrossCheck Puzzles</title>
+<meta name="description" content="Build print-ready puzzle books for Amazon KDP with thirteen generators. Every book is Publish-Gate checked before export — 13 generators, 0 failures, proof report CC-CBA02DCA-027. $10.99/month or $99 once.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/create.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="Make Your Own Puzzle Books — CrossCheck Puzzles">
+<meta property="og:description" content="Thirteen puzzle generators, print-ready KDP books, every book Publish-Gate checked. $10.99/month or $99 once.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/create.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#173a5e; --muted:#6b4a2f;
+    --orange:#ff6a00; --orange-dark:#b34a00; --orange-lip:#cc5500;
+    --gold:#ffc93c; --gold-lip:#e3a008;
+    --cardshadow:rgba(150,70,0,.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
+    height:100vh; height:100dvh; overflow:hidden;
+    display:flex; flex-direction:column;
+    background:linear-gradient(180deg,#ffe9d2 0%,#fff4e6 55%,#ffe9d2 100%);
+    color:var(--ink);
+  }
+  h1,.brand,.amount,.btn,.chip,.proof-band{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
+
+  .topbar{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:space-between;
+    padding:1vmin 2.4vmin .4vmin;
+  }
+  .brand{font-size:clamp(19px,3vmin,28px); font-weight:800;}
+  .brand .check{color:var(--orange-dark);}
+  .back{
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(13px,2vmin,17px);
+    color:var(--ink); text-decoration:none; background:#fff; border-radius:999px;
+    padding:.8vmin 1.9vmin; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 #f5d3ae;
+    transition:transform .1s ease, box-shadow .1s ease; white-space:nowrap;
+  }
+  .back:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 #f5d3ae;}
+
+  .stage{
+    flex:1 1 auto; min-height:0; width:100%; max-width:1060px; margin:0 auto;
+    display:flex; flex-direction:column; align-items:center; justify-content:space-evenly;
+    padding:.4vmin 2.4vmin 1vmin; text-align:center;
+  }
+  h1{font-size:clamp(27px,5.4vmin,50px); font-weight:800; line-height:1.05;}
+  h1 .make{color:var(--orange-dark);}
+  .lede{font-size:clamp(14px,2.2vmin,19px); font-weight:700; color:var(--muted); max-width:64ch; line-height:1.35;}
+
+  .types{display:flex; flex-wrap:wrap; gap:1vmin; justify-content:center; max-width:880px;}
+  .chip{
+    background:#fff; border-radius:999px; font-weight:700;
+    font-size:clamp(12.5px,2vmin,17px); padding:.85vmin 1.9vmin;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 #f5d3ae;
+  }
+  .chip::before{content:"✓ "; color:var(--orange-dark); font-weight:800;}
+
+  .proof-band{
+    background:var(--ink); color:#fff; border-radius:22px;
+    padding:1.4vmin 3vmin; font-weight:800; line-height:1.3;
+    font-size:clamp(15px,2.6vmin,24px);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.25), 0 6px 0 rgba(23,58,94,.45);
+    max-width:880px;
+  }
+  .proof-band .gold{color:var(--gold);}
+  .proof-band small{display:block; font-family:'Nunito',sans-serif; font-weight:800; font-size:.62em; opacity:.92;}
+
+  .buy-row{display:flex; gap:1.6vmin; justify-content:center; align-items:stretch; width:100%; max-width:900px;}
+  .plan{
+    flex:1 1 0; max-width:290px; background:#fff; border:3px solid #ffe0bd; border-radius:24px;
+    padding:1.6vmin 1.6vmin 1.8vmin; box-shadow:0 7px 0 var(--cardshadow);
+    display:flex; flex-direction:column; align-items:center; gap:.5vmin; position:relative;
+  }
+  .plan .pname{font-family:'Baloo 2',sans-serif; font-weight:800; font-size:clamp(14px,2.2vmin,19px); color:var(--muted); text-transform:uppercase; letter-spacing:1px;}
+  .plan .amount{font-size:clamp(26px,4.6vmin,42px); font-weight:800; line-height:1;}
+  .plan .per{font-weight:800; color:var(--muted); font-size:clamp(12.5px,1.9vmin,16px);}
+  .cta{
+    flex:1 1 0; max-width:290px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6vmin;
+  }
+  .btn{
+    display:inline-block; padding:1.4vmin 3vmin; border-radius:999px;
+    font-size:clamp(15px,2.5vmin,22px); font-weight:800; text-decoration:none; color:#fff;
+    background:var(--orange); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--orange-lip);
+    transition:transform .1s ease, box-shadow .1s ease; text-align:center;
+  }
+  .btn:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 var(--orange-lip);}
+  .btn:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 0 0 var(--orange-lip);}
+  .cta small{font-weight:800; color:var(--muted); font-size:clamp(12px,1.8vmin,15px);}
+
+  .legal{
+    flex:0 0 auto; text-align:center; background:var(--orange-dark); color:#ffe9d2;
+    font-size:11px; font-weight:700; padding:4px 10px; line-height:1.3;
+  }
+  @media (max-width:560px){
+    .plan{padding:1.2vmin 1vmin 1.4vmin;}
+    .types{gap:.8vmin;}
+    .buy-row{flex-wrap:wrap;}
+    .cta{flex:1 1 100%; max-width:none; order:3;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">Cross<span class="check">Check</span> Puzzles</span>
+  <a class="back" href="index.html">← Back to the doors</a>
+</div>
+
+<main class="stage">
+  <h1>Build the book. <span class="make">We check every puzzle.</span></h1>
+  <p class="lede">Thirteen generators turn your picks into a whole puzzle book — print-ready for Amazon KDP, with real large print laid out properly and no repeats across your catalogue.</p>
+
+  <div class="types" aria-label="The thirteen generators">
+    <span class="chip">Word Search</span>
+    <span class="chip">Sudoku</span>
+    <span class="chip">Crossword</span>
+    <span class="chip">Cryptogram</span>
+    <span class="chip">Maze</span>
+    <span class="chip">Word Scramble</span>
+    <span class="chip">Number Search</span>
+    <span class="chip">Hangman</span>
+    <span class="chip">Missing Vowel</span>
+    <span class="chip">Mine Finder</span>
+    <span class="chip">Kakuro</span>
+    <span class="chip">Nurikabe</span>
+    <span class="chip">Connect the Dots</span>
+  </div>
+
+  <div class="proof-band">Publish-Gate checked — <span class="gold">13 generators · 0 failures</span>
+    <small>Every book passes the check before it can be exported. Proof report CC-CBA02DCA-027.</small>
+  </div>
+
+  <div class="buy-row">
+    <div class="plan">
+      <span class="pname">Monthly</span>
+      <span class="amount">$10.99</span>
+      <span class="per">per month · cancel anytime</span>
+    </div>
+    <div class="plan">
+      <span class="pname">Lifetime</span>
+      <span class="amount">$99</span>
+      <span class="per">once — yours for good</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="generator.html">Open the book generator</a>
+      <small>One account covers the maker and Pocket.</small>
+    </div>
+  </div>
+</main>
+
+<div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</body>
+</html>
