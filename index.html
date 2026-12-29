@@ -89,7 +89,23 @@
   @keyframes tap{0%{opacity:0; transform:scale(.4)}7%{opacity:.85}18%{opacity:0; transform:scale(1.6)}100%{opacity:0}}
   .bigcheck{opacity:0; transform-box:fill-box; transform-origin:center; animation:checkpop 6.5s ease-in-out infinite;}
   @keyframes checkpop{0%,58%{opacity:0; transform:scale(.5)}70%,88%{opacity:1; transform:scale(1)}100%{opacity:0}}
-  @media (prefers-reduced-motion: reduce){ .walker .fig,.walker .bob,.walker .legL,.walker .legR,.mag,.bubblepath,.winletter,.cellnum,.tap,.bigcheck{animation:none!important} .cellnum,.bigcheck{opacity:1} .bubblepath{stroke-dashoffset:0} }
+  .hero{position:relative; overflow:hidden;}
+  .hero h1{animation:fadeup .7s ease both;}
+  .hero p{animation:fadeup .7s ease .15s both;}
+  .hero .cta-row{animation:fadeup .7s ease .3s both;}
+  @keyframes fadeup{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+  .drawcheck circle,.drawcheck path{stroke-dasharray:100; stroke-dashoffset:100; animation:drawin 1s ease .2s both;}
+  .drawcheck path{animation-delay:.55s;}
+  @keyframes drawin{to{stroke-dashoffset:0}}
+  .floaty{position:absolute; font-weight:bold; color:var(--ink); opacity:.06; pointer-events:none; animation:drift 9s ease-in-out infinite alternate; z-index:0;}
+  @keyframes drift{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-16px) rotate(5deg)}}
+  .hero h1,.hero p,.hero .cta-row,.hero .badgewrap{position:relative; z-index:1;}
+  .marquee{overflow:hidden; border-top:3px double var(--ink); border-bottom:3px double var(--ink); padding:9px 0; margin:6px 0 0; background:#fffdf6;}
+  .marquee-track{display:inline-flex; white-space:nowrap; animation:scrollx 30s linear infinite; font-size:16px; letter-spacing:2px;}
+  .marquee-track span{padding-right:12px;}
+  .marquee-track .ck{color:var(--accent); font-weight:bold;}
+  @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){ .walker .fig,.walker .bob,.walker .legL,.walker .legR,.mag,.bubblepath,.winletter,.cellnum,.tap,.bigcheck,.hero h1,.hero p,.hero .cta-row,.floaty,.marquee-track,.drawcheck circle,.drawcheck path{animation:none!important} .cellnum,.bigcheck{opacity:1} .bubblepath,.drawcheck circle,.drawcheck path{stroke-dashoffset:0} }
   @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} }
 </style>
 </head>
@@ -112,11 +128,29 @@
 
 <div class="wrap">
   <div class="hero">
+    <span class="floaty" style="left:6%; top:16%; font-size:64px;">S</span>
+    <span class="floaty" style="left:88%; top:12%; font-size:54px; animation-delay:1.2s;">K</span>
+    <span class="floaty" style="left:12%; top:66%; font-size:48px; animation-delay:2s;">7</span>
+    <span class="floaty" style="left:84%; top:64%; font-size:60px; animation-delay:.6s;">A</span>
+    <span class="floaty" style="left:46%; top:4%; font-size:40px; animation-delay:2.8s;">O</span>
+    <div class="badgewrap" style="margin-bottom:10px;">
+      <svg class="drawcheck" width="58" height="58" viewBox="0 0 58 58" aria-hidden="true">
+        <circle pathLength="100" cx="29" cy="29" r="25" fill="none" stroke="#e9b44c" stroke-width="3"/>
+        <path pathLength="100" d="M17 30 l8 8 l16 -18" fill="none" stroke="#1d7a4f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
     <h1>Make puzzle books for KDP.<br>Never ship a broken one.</h1>
     <p>CrossCheck Puzzles builds word search, sudoku, crossword and cryptogram books — and checks every single puzzle before your book can be exported. If a puzzle doesn't pass, the book doesn't leave. That's the whole idea.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="generator.html">Open the Generator</a>
       <a class="btn btn-ghost" href="#pricing">See Pricing</a>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>WORD SEARCH <span class="ck">✓</span> SUDOKU <span class="ck">✓</span> CROSSWORD <span class="ck">✓</span> CRYPTOGRAM <span class="ck">✓</span> MAZE <span class="ck">✓</span> BINGO <span class="ck">✓</span> LARGE PRINT <span class="ck">✓</span> EVERY PUZZLE CHECKED BEFORE IT SHIPS <span class="ck">✓</span>&nbsp;</span>
+      <span>WORD SEARCH <span class="ck">✓</span> SUDOKU <span class="ck">✓</span> CROSSWORD <span class="ck">✓</span> CRYPTOGRAM <span class="ck">✓</span> MAZE <span class="ck">✓</span> BINGO <span class="ck">✓</span> LARGE PRINT <span class="ck">✓</span> EVERY PUZZLE CHECKED BEFORE IT SHIPS <span class="ck">✓</span>&nbsp;</span>
     </div>
   </div>
 
