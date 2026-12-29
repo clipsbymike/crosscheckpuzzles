@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Word Search Maker for KDP — Checked Puzzles, Real Large Print | CrossCheck Puzzles</title>
+<meta name="description" content="Make a free word search page with the CrossCheck generator: themed word lists, grids sized to your KDP trim, words spread across all 8 directions, every word proven in the grid exactly once. Build whole checked books from $10.99/month or $99 once.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/free-word-search-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="Free Word Search Maker for KDP — CrossCheck Puzzles">
+<meta property="og:description" content="A free word search page, made fresh and checked: every hidden word proven in the grid exactly once, directions spread evenly, large print laid out properly.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/free-word-search-maker.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CrossCheck Word Search Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://crosscheckpuzzles.com/free-word-search-maker.html","description":"Word search maker for Amazon KDP puzzle books: themed word lists, grids sized to the trim, even direction spread, and every word verified present exactly once before export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free taste: one free puzzle page, or a whole book free with a sample watermark"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the word search maker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — the generator's free taste lets you make one free puzzle page, or a whole book free with a sample watermark, so you can check the output in KDP's Print Previewer before paying anything. Paid plans ($10.99/month or $99 once) remove the watermark and unlock unlimited books."}},
+{"@type":"Question","name":"How do I know every word is actually in the grid?","acceptedAnswer":{"@type":"Answer","text":"Before any book can be exported, the Publish-Gate check re-solves every puzzle: each hidden word must appear in the grid exactly once, and the spare filler letters are screened so they don't accidentally spell rude words. A book that fails does not export."}},
+{"@type":"Question","name":"What grid sizes can I make?","acceptedAnswer":{"@type":"Answer","text":"Grids are sized to your book: up to 20×20 in an 8.5×11 book, 13×13 to 15×15 at 6×9, and 11×11 to 12×12 in large print, where the pages are re-laid out for big letters instead of shrinking a normal grid."}},
+{"@type":"Question","name":"Can I sell a book I make with it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Books you generate are yours to publish and sell, including on Amazon KDP — full commercial use, no attribution. Your plan covers making them; the books themselves are your product."}},
+{"@type":"Question","name":"Will my next book repeat this book's puzzles?","acceptedAnswer":{"@type":"Answer","text":"No. The generator keeps a registry of everything it has made for you and checks every new puzzle against it — same word list, same grid, same layout gets remade, not reused, across your whole catalogue."}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>  :root{
+    --ink:#173a5e; --muted:#44607e; --bg:#e3f5ff; --card:#ffffff;
+    --green:#25b364; --green-dark:#0e7a38; --green-lip:#15803d;
+    --coral:#ff6b57; --coral-lip:#d64533;
+    --orange:#ffa41c; --orange-lip:#dd8503;
+    --sky:#29a9e1; --sky-lip:#177ea9;
+    --pink:#ff5d8f; --pink-lip:#d63a6e;
+    --gold:#ffc93c; --gold-lip:#e3a008;
+    --line:#bcd9ea; --cardshadow:rgba(23,58,94,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:18px;}
+  h1,h2,h3,.brand,.btn,.amount,.type-chip,.badge{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
+  header{padding:16px 0 14px;}
+  .masthead{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  .brand{font-size:30px; font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:10px;}
+  .brand .check{color:var(--green-dark);}
+  .brand a{color:inherit; text-decoration:none;}
+  .tagline{color:var(--muted); font-size:16px; font-weight:700;}
+  nav{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  nav a{color:var(--ink); text-decoration:none; font-size:16px; font-weight:800; font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif; background:#fff; border-radius:999px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line); transition:transform .05s ease, box-shadow .05s ease;}
+  nav a:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 var(--line);}
+  nav a:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
+  .hero{padding:30px 0 8px; text-align:center;}
+  .hero h1{font-size:44px; line-height:1.12; margin-bottom:16px; font-weight:800;}
+  .hero p{font-size:19px; color:var(--muted); max-width:720px; margin:0 auto 26px; font-weight:600;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:14px 28px; font-size:18px; font-weight:800; border-radius:999px; text-decoration:none; cursor:pointer; border:none; min-height:52px; line-height:1.25; transition:transform .05s ease, box-shadow .05s ease;}
+  .btn-primary{background:var(--green); color:#fff; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--green-lip);}
+  .btn-primary:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 4px 0 var(--green-lip);}
+  .btn-primary:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 0 0 var(--green-lip);}
+  .btn-ghost{background:#fff; color:var(--ink); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 0 var(--line);}
+  .btn-ghost:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
+  .btn-ghost:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
+  section{padding:38px 0;}
+  h2{font-size:30px; margin-bottom:8px; text-align:center; font-weight:800;}
+  .sub{color:var(--muted); text-align:center; max-width:680px; margin:0 auto 28px; font-size:17px; font-weight:600;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .card{background:var(--card); border:3px solid #d3ecfa; border-radius:26px; padding:26px; box-shadow:0 7px 0 var(--cardshadow);}
+  .card h3{font-size:20px; margin-bottom:8px; font-weight:800;}
+  .card p{color:var(--muted); font-size:16px; font-weight:600;}
+  .card .mark{font-size:20px; color:#fff; background:var(--green); font-weight:800; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; margin-bottom:10px; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 var(--green-lip); font-family:'Baloo 2',sans-serif;}
+  .types{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+  .type-chip{background:var(--card); border-radius:999px; padding:12px 20px; font-size:17px; font-weight:700; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
+  .vs-wrap{overflow-x:auto; border-radius:22px; box-shadow:0 7px 0 var(--cardshadow);}
+  .vs-table{width:100%; border-collapse:collapse; background:var(--card); font-size:16px;}
+  .vs-table th,.vs-table td{padding:12px 14px; border-bottom:2px solid #e3f2fb; text-align:left; vertical-align:top;}
+  .vs-table th{background:#bfe8ff; font-size:16px; font-family:'Baloo 2',sans-serif; font-weight:800;}
+  .vs-table td.us{font-weight:800; color:var(--green-dark);}
+  .vs-table tr:last-child td{border-bottom:none;}
+  .price-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,360px)); gap:20px; justify-content:center;}
+  .price-card{text-align:center; position:relative;}
+  .price-card .amount{font-size:42px; font-weight:800; margin:10px 0 2px;}
+  .price-card ul{list-style:none; text-align:left; margin:16px 0 20px; color:var(--muted); font-size:16px; font-weight:600;}
+  .price-card ul li{padding:4px 0 4px 22px; position:relative;}
+  .price-card ul li:before{content:"✓"; position:absolute; left:0; color:var(--green-dark); font-weight:800;}
+  .badge{position:absolute; top:-14px; right:16px; background:var(--gold); color:var(--ink); font-size:15px; font-weight:800; padding:5px 14px; border-radius:999px; box-shadow:0 4px 0 var(--gold-lip);}
+  .faq{max-width:760px; margin:0 auto;}
+  .faq h3{font-size:18px; margin:18px 0 4px; font-weight:800;}
+  .faq p{color:var(--muted); font-size:16px; font-weight:600;}
+  .prose{max-width:760px; margin:0 auto;}
+  .prose p{margin-bottom:16px; font-size:17px; font-weight:600;}
+  .prose p.lede{font-size:19px;}
+  footer{padding:26px 0 34px; margin-top:20px; color:var(--muted); font-size:16px; font-weight:600; text-align:center;}
+  footer a{color:var(--ink); font-weight:800;}
+  .notice{display:none; background:#fff6d9; border:3px solid var(--gold); border-radius:16px; padding:12px 16px; margin-top:14px; font-size:16px; color:var(--ink); font-weight:600;}
+  .choose{color:var(--ink); font-size:16px; margin-top:6px; font-weight:700;}
+  .micro{color:var(--muted); font-size:16px; margin-top:12px; line-height:1.5; font-weight:600;}
+  .beside{color:var(--ink); font-size:16px; margin-top:4px; font-weight:700;}
+  .dated{color:var(--muted); font-size:16px; margin-top:10px; font-weight:600;}
+  .mascot{display:inline-block; animation:mascotbob 3.2s ease-in-out infinite alternate;}
+  .mascot .eyes{transform-box:fill-box; transform-origin:center; animation:mascotblink 4.6s ease-in-out infinite;}
+  @keyframes mascotbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  @keyframes mascotblink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+  @media (prefers-reduced-motion: reduce){ .mascot,.mascot .eyes{animation:none!important} }
+  @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap masthead">
+    <div>
+      <div class="brand"><svg class="mascot" width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 63.5,10.5 72.5,11 65.5,16.8 67.8,25.5 60,20.5 52.2,25.5 54.5,16.8 47.5,11 56.5,10.5" fill="#ffc93c" stroke="#e3a008" stroke-width="2" stroke-linejoin="round"/><ellipse cx="38" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="82" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="15" cy="76" rx="7" ry="13" fill="#25b364" transform="rotate(18 15 76)"/><ellipse cx="105" cy="42" rx="7" ry="13" fill="#25b364" transform="rotate(-32 105 42)"/><ellipse cx="60" cy="88" rx="38" ry="23" fill="#15803d"/><circle cx="60" cy="60" r="42" fill="#25b364"/><ellipse cx="60" cy="77" rx="21" ry="15" fill="#ffffff" opacity=".92"/><ellipse cx="33" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><ellipse cx="87" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><g class="eyes"><circle cx="46" cy="53" r="8.5" fill="#ffffff"/><circle cx="74" cy="53" r="8.5" fill="#ffffff"/><circle cx="46" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="74" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="47.8" cy="52.6" r="1.6" fill="#ffffff"/><circle cx="75.8" cy="52.6" r="1.6" fill="#ffffff"/></g><path d="M48 66 Q60 77 72 66" fill="none" stroke="#173a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="81" r="9.5" fill="#ffc93c"/><path d="M54.5 81 l4 4 l7.5 -8" fill="none" stroke="#173a5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="index.html">Cross<span class="check">Check</span> Puzzles</a></div>
+      <div class="tagline">Puzzle books that pass the check — every puzzle, every page, every book.</div>
+    </div>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="alternatives.html">Alternatives</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="generator.html">Open the Generator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Free word search maker,<br>built for KDP books.</h1>
+    <p>Most free word search makers are classroom toys: tiny grids, words clumped in two directions, no answer key worth printing. This one is the front door of a book generator — themed word lists, grids sized to your trim, and every word proven to be in the grid exactly once before anything exports.</p>
+    <a class="btn btn-primary" href="generator.html">Make a free word search page</a>
+  </div>
+
+  <section>
+    <div class="prose">
+      <p class="lede">A word search looks simple, which is exactly why broken ones ship so often. A word on the list that never made it into the grid. The same word turning up twice, so the answer key argues with itself. Filler letters that accidentally spell something you'd never print in a book for somebody's grandmother. Every one of those has earned a real publisher a one-star review — and every one is machine-checkable, if the tool bothers.</p>
+      <p>Ours bothers. Pick a theme — the library holds thousands of entries across 24 themes, cross-checked for spelling and sense — or bring a word list of your own, and the maker builds the grid fresh, on the spot. Words are dealt across all eight directions on purpose, evenly, instead of clumping the same way every time the way most generators do. Grid size follows the book you're making: up to 20×20 at 8.5×11, 13×13 to 15×15 at 6×9. Choose large print and the page is laid out again from scratch at 11×11 or 12×12 with big letters — never a normal grid shrunk or chopped to fit, which is how "large print" word searches usually end up neither large nor printable.</p>
+      <p>Then the part no free maker does: before a book can be exported, the Publish-Gate check re-solves every word search in it. Each listed word must appear in the grid exactly once. The leftover filler letters are screened for accidental rude words. The answer key must match the grid letter for letter. If anything fails, the book does not export and the puzzle gets remade — and the finished book carries a proof report, with its own ID, recording that it passed.</p>
+      <p>The free taste is real: make one free puzzle page, or a whole book free with a sample watermark, and put it through KDP's Print Previewer before you spend a cent. When you're ready to publish, the maker plans are $10.99 a month or $99 once — and the no-repeat guard remembers every grid you've ever made with us, so book two never quietly recycles book one. That's the whole pitch: a word search maker that treats your book like it's going to be reviewed. Because it is.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the maker does that free tools don't</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Every word proven, exactly once</h3>
+        <p>The Publish-Gate re-solves each grid before export. A missing word or a doubled word fails the book — it never reaches your readers.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Directions dealt evenly</h3>
+        <p>Forwards, backwards, up, down and all four diagonals, spread on purpose — not the two-direction clumping that makes a grid feel solved before it starts.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Large print, laid out properly</h3>
+        <p>Big letters on pages designed for them, at honest grid sizes. Nothing shrunk, nothing chopped at the edges, answer keys just as readable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Word search maker — questions</h2>
+    <div class="faq">
+      <h3>Is the word search maker really free?</h3>
+      <p>Yes — the generator's free taste lets you make one free puzzle page, or a whole book free with a sample watermark, so you can check the output in KDP's Print Previewer before paying anything. Paid plans ($10.99/month or $99 once) remove the watermark and unlock unlimited books.</p>
+      <h3>How do I know every word is actually in the grid?</h3>
+      <p>Before any book can be exported, the Publish-Gate check re-solves every puzzle: each hidden word must appear in the grid exactly once, and the spare filler letters are screened so they don't accidentally spell rude words. A book that fails does not export.</p>
+      <h3>What grid sizes can I make?</h3>
+      <p>Grids are sized to your book: up to 20×20 in an 8.5×11 book, 13×13 to 15×15 at 6×9, and 11×11 to 12×12 in large print, where the pages are re-laid out for big letters instead of shrinking a normal grid.</p>
+      <h3>Can I sell a book I make with it?</h3>
+      <p>Yes. Books you generate are yours to publish and sell, including on Amazon KDP — full commercial use, no attribution. Your plan covers making them; the books themselves are your product.</p>
+      <h3>Will my next book repeat this book's puzzles?</h3>
+      <p>No. The generator keeps a registry of everything it has made for you and checks every new puzzle against it — same word list, same grid, same layout gets remade, not reused, across your whole catalogue.</p>
+    </div>
+    <p style="text-align:center; margin-top:26px;"><a class="btn btn-primary" href="generator.html">Open the Generator</a></p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    CrossCheck Puzzles · crosscheckpuzzles.com<br>
+    Puzzle books that pass the check.<br>
+    Free makers: <a href="free-word-search-maker.html">Word Search</a> · <a href="free-sudoku-maker.html">Sudoku</a> · <a href="free-crossword-maker.html">Crossword</a> · <a href="free-cryptogram-maker.html">Cryptogram</a> · <a href="index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>

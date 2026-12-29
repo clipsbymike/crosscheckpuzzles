@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Cryptogram Maker for KDP — Fresh Ciphers, Clean Decodes | CrossCheck Puzzles</title>
+<meta name="description" content="Make a free cryptogram page with the CrossCheck generator: 821 verified quotes — originals and classics — a fresh cipher for every puzzle, every cryptogram proven to decode clean. Build whole checked books from $10.99/month or $99 once.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/free-cryptogram-maker.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="Free Cryptogram Maker for KDP — CrossCheck Puzzles">
+<meta property="og:description" content="A free cryptogram page, made fresh and checked: a fresh cipher per puzzle from 821 verified quotes, every puzzle proven to decode clean.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/free-cryptogram-maker.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CrossCheck Cryptogram Maker","applicationCategory":"BusinessApplication","operatingSystem":"Web browser","url":"https://crosscheckpuzzles.com/free-cryptogram-maker.html","description":"Cryptogram maker for Amazon KDP puzzle books: 821 verified quotes, a fresh cipher for every puzzle, and every cryptogram verified to decode clean before export.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free taste: one free puzzle page, or a whole book free with a sample watermark"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is the cryptogram maker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes — the generator's free taste lets you make one free puzzle page, or a whole book free with a sample watermark, so you can check the output in KDP's Print Previewer before paying anything. Paid plans ($10.99/month or $99 once) remove the watermark and unlock unlimited books."}},
+{"@type":"Question","name":"Where do the quotes come from?","acceptedAnswer":{"@type":"Answer","text":"A built-in pool of 821 quotes: 524 original modern sayings written for the tool, plus 297 verified classics. Every quote is checked before it enters the pool, and nothing is fetched from the internet at make time."}},
+{"@type":"Question","name":"How do I know a cryptogram actually decodes?","acceptedAnswer":{"@type":"Answer","text":"Before export, the Publish-Gate check decodes every cryptogram back from its cipher and compares it with the original quote, letter for letter. A puzzle that doesn't decode clean is remade — a book containing it cannot be exported."}},
+{"@type":"Question","name":"Does each puzzle get a new cipher?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every cryptogram is dealt a fresh substitution cipher, and the no-repeat guard remembers the quotes and ciphers you've already used, so the same quote never quietly reappears in your next book."}},
+{"@type":"Question","name":"Can I sell a book I make with it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Books you generate are yours to publish and sell, including on Amazon KDP — full commercial use, no attribution. Your plan covers making them; the books themselves are your product."}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#173a5e; --muted:#44607e; --bg:#e3f5ff; --card:#ffffff;
+    --green:#25b364; --green-dark:#0e7a38; --green-lip:#15803d;
+    --coral:#ff6b57; --coral-lip:#d64533;
+    --orange:#ffa41c; --orange-lip:#dd8503;
+    --sky:#29a9e1; --sky-lip:#177ea9;
+    --pink:#ff5d8f; --pink-lip:#d63a6e;
+    --gold:#ffc93c; --gold-lip:#e3a008;
+    --line:#bcd9ea; --cardshadow:rgba(23,58,94,.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:18px;}
+  h1,h2,h3,.brand,.btn,.amount,.type-chip,.badge{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
+  header{padding:16px 0 14px;}
+  .masthead{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;}
+  .brand{font-size:30px; font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:10px;}
+  .brand .check{color:var(--green-dark);}
+  .brand a{color:inherit; text-decoration:none;}
+  .tagline{color:var(--muted); font-size:16px; font-weight:700;}
+  nav{display:flex; flex-wrap:wrap; gap:8px; align-items:center;}
+  nav a{color:var(--ink); text-decoration:none; font-size:16px; font-weight:800; font-family:'Baloo 2','Arial Rounded MT Bold',sans-serif; background:#fff; border-radius:999px; padding:11px 16px; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line); transition:transform .05s ease, box-shadow .05s ease;}
+  nav a:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 2px 0 var(--line);}
+  nav a:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
+  .hero{padding:30px 0 8px; text-align:center;}
+  .hero h1{font-size:44px; line-height:1.12; margin-bottom:16px; font-weight:800;}
+  .hero p{font-size:19px; color:var(--muted); max-width:720px; margin:0 auto 26px; font-weight:600;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:14px 28px; font-size:18px; font-weight:800; border-radius:999px; text-decoration:none; cursor:pointer; border:none; min-height:52px; line-height:1.25; transition:transform .05s ease, box-shadow .05s ease;}
+  .btn-primary{background:var(--green); color:#fff; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--green-lip);}
+  .btn-primary:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.08), 0 4px 0 var(--green-lip);}
+  .btn-primary:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 0 0 var(--green-lip);}
+  .btn-ghost{background:#fff; color:var(--ink); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 6px 0 var(--line);}
+  .btn-ghost:hover{transform:translateY(2px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
+  .btn-ghost:active{transform:translateY(6px); box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 0 0 var(--line);}
+  section{padding:38px 0;}
+  h2{font-size:30px; margin-bottom:8px; text-align:center; font-weight:800;}
+  .sub{color:var(--muted); text-align:center; max-width:680px; margin:0 auto 28px; font-size:17px; font-weight:600;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+  .card{background:var(--card); border:3px solid #d3ecfa; border-radius:26px; padding:26px; box-shadow:0 7px 0 var(--cardshadow);}
+  .card h3{font-size:20px; margin-bottom:8px; font-weight:800;}
+  .card p{color:var(--muted); font-size:16px; font-weight:600;}
+  .card .mark{font-size:20px; color:#fff; background:var(--green); font-weight:800; display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; margin-bottom:10px; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), 0 4px 0 var(--green-lip); font-family:'Baloo 2',sans-serif;}
+  .types{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+  .type-chip{background:var(--card); border-radius:999px; padding:12px 20px; font-size:17px; font-weight:700; min-height:44px; display:inline-flex; align-items:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 var(--line);}
+  .vs-wrap{overflow-x:auto; border-radius:22px; box-shadow:0 7px 0 var(--cardshadow);}
+  .vs-table{width:100%; border-collapse:collapse; background:var(--card); font-size:16px;}
+  .vs-table th,.vs-table td{padding:12px 14px; border-bottom:2px solid #e3f2fb; text-align:left; vertical-align:top;}
+  .vs-table th{background:#bfe8ff; font-size:16px; font-family:'Baloo 2',sans-serif; font-weight:800;}
+  .vs-table td.us{font-weight:800; color:var(--green-dark);}
+  .vs-table tr:last-child td{border-bottom:none;}
+  .price-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,360px)); gap:20px; justify-content:center;}
+  .price-card{text-align:center; position:relative;}
+  .price-card .amount{font-size:42px; font-weight:800; margin:10px 0 2px;}
+  .price-card ul{list-style:none; text-align:left; margin:16px 0 20px; color:var(--muted); font-size:16px; font-weight:600;}
+  .price-card ul li{padding:4px 0 4px 22px; position:relative;}
+  .price-card ul li:before{content:"✓"; position:absolute; left:0; color:var(--green-dark); font-weight:800;}
+  .badge{position:absolute; top:-14px; right:16px; background:var(--gold); color:var(--ink); font-size:15px; font-weight:800; padding:5px 14px; border-radius:999px; box-shadow:0 4px 0 var(--gold-lip);}
+  .faq{max-width:760px; margin:0 auto;}
+  .faq h3{font-size:18px; margin:18px 0 4px; font-weight:800;}
+  .faq p{color:var(--muted); font-size:16px; font-weight:600;}
+  .prose{max-width:760px; margin:0 auto;}
+  .prose p{margin-bottom:16px; font-size:17px; font-weight:600;}
+  .prose p.lede{font-size:19px;}
+  footer{padding:26px 0 34px; margin-top:20px; color:var(--muted); font-size:16px; font-weight:600; text-align:center;}
+  footer a{color:var(--ink); font-weight:800;}
+  .notice{display:none; background:#fff6d9; border:3px solid var(--gold); border-radius:16px; padding:12px 16px; margin-top:14px; font-size:16px; color:var(--ink); font-weight:600;}
+  .choose{color:var(--ink); font-size:16px; margin-top:6px; font-weight:700;}
+  .micro{color:var(--muted); font-size:16px; margin-top:12px; line-height:1.5; font-weight:600;}
+  .beside{color:var(--ink); font-size:16px; margin-top:4px; font-weight:700;}
+  .dated{color:var(--muted); font-size:16px; margin-top:10px; font-weight:600;}
+  .mascot{display:inline-block; animation:mascotbob 3.2s ease-in-out infinite alternate;}
+  .mascot .eyes{transform-box:fill-box; transform-origin:center; animation:mascotblink 4.6s ease-in-out infinite;}
+  @keyframes mascotbob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+  @keyframes mascotblink{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
+  @media (prefers-reduced-motion: reduce){ .mascot,.mascot .eyes{animation:none!important} }
+  @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} h2{font-size:26px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap masthead">
+    <div>
+      <div class="brand"><svg class="mascot" width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><polygon points="60,2 63.5,10.5 72.5,11 65.5,16.8 67.8,25.5 60,20.5 52.2,25.5 54.5,16.8 47.5,11 56.5,10.5" fill="#ffc93c" stroke="#e3a008" stroke-width="2" stroke-linejoin="round"/><ellipse cx="38" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="82" cy="109" rx="13" ry="5.5" fill="#15803d"/><ellipse cx="15" cy="76" rx="7" ry="13" fill="#25b364" transform="rotate(18 15 76)"/><ellipse cx="105" cy="42" rx="7" ry="13" fill="#25b364" transform="rotate(-32 105 42)"/><ellipse cx="60" cy="88" rx="38" ry="23" fill="#15803d"/><circle cx="60" cy="60" r="42" fill="#25b364"/><ellipse cx="60" cy="77" rx="21" ry="15" fill="#ffffff" opacity=".92"/><ellipse cx="33" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><ellipse cx="87" cy="67" rx="6.5" ry="4.2" fill="#ff6b57" opacity=".75"/><g class="eyes"><circle cx="46" cy="53" r="8.5" fill="#ffffff"/><circle cx="74" cy="53" r="8.5" fill="#ffffff"/><circle cx="46" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="74" cy="54.5" r="4.2" fill="#173a5e"/><circle cx="47.8" cy="52.6" r="1.6" fill="#ffffff"/><circle cx="75.8" cy="52.6" r="1.6" fill="#ffffff"/></g><path d="M48 66 Q60 77 72 66" fill="none" stroke="#173a5e" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="81" r="9.5" fill="#ffc93c"/><path d="M54.5 81 l4 4 l7.5 -8" fill="none" stroke="#173a5e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="index.html">Cross<span class="check">Check</span> Puzzles</a></div>
+      <div class="tagline">Puzzle books that pass the check — every puzzle, every page, every book.</div>
+    </div>
+    <nav>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="alternatives.html">Alternatives</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="generator.html">Open the Generator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Free cryptogram maker,<br>with quotes worth decoding.</h1>
+    <p>A cryptogram lives or dies on two things: the quote has to be worth the work, and the cipher has to decode clean. This maker draws on 821 checked quotes — originals written for the tool, not just the same old classics — deals every puzzle a fresh cipher, and proves the decode before your book can be exported.</p>
+    <a class="btn btn-primary" href="generator.html">Make a free cryptogram page</a>
+  </div>
+
+  <section>
+    <div class="prose">
+      <p class="lede">Cryptogram is quietly one of the biggest puzzle categories on Amazon — and one of the stalest. Open the top sellers and you'll find the same few hundred famous quotes, in the same order, wearing different covers. Readers notice. They finish a book, buy the sequel, and meet the quote they solved last month wearing a new cipher. That's not a series; that's a rerun — and it's exactly the duplication pattern that gets publishers talked about in the KDP Community forum for the wrong reasons.</p>
+      <p>Our pool was built to break that. It holds 821 quotes: 297 verified classics — the ones readers expect, checked against their sources — and 524 original modern sayings written for this tool, in plain modern English, about modern life. No filler, no leftovers from old quote lists, nothing fetched from the internet when you make a book; the whole pool is built in and works offline. Pick a flavour or let the pool run, choose any of the eight KDP trim sizes, and each cryptogram is dealt a completely fresh substitution cipher — no two puzzles in a book share a key, and the numbered letter boxes and hint letters are laid out for the page size you chose.</p>
+      <p>Then, before export, the Publish-Gate check does the thing no free maker does: it decodes every cryptogram in the book back from its own cipher and compares the result with the original quote, letter for letter. A cipher that doesn't decode clean — a swapped letter, a broken key, an answer page that drifted from the puzzle — fails, and the puzzle is remade. A book containing a failed cryptogram does not export, and the book that passes carries a proof report with its own ID saying so. In large print, cryptograms sit one to a page with room to work, laid out again for big type rather than squeezed.</p>
+      <p>The free taste is the honest way in: make one free puzzle page, or a whole book free with a sample watermark, and decode it yourself before paying a cent. Plans run $10.99 a month or $99 once, and the no-repeat guard tracks every quote and cipher across your whole catalogue — so your third cryptogram book is as fresh as your first. Your readers do these puzzles with a pencil and high standards. Meet both.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What the maker does that free tools don't</h2>
+    <div class="grid">
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Originals, not just classics</h3>
+        <p>524 of the 821 quotes are original modern sayings written for this tool — your books stop reading like every other cryptogram book on the shelf.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Decoded back, letter for letter</h3>
+        <p>The Publish-Gate decodes each cryptogram from its own cipher and compares it with the source quote before export. A broken key never reaches a reader.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Fresh cipher, every puzzle</h3>
+        <p>Every cryptogram gets a new substitution cipher, and the catalogue-wide guard remembers used quotes and ciphers — no reruns across your series.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Cryptogram maker — questions</h2>
+    <div class="faq">
+      <h3>Is the cryptogram maker really free?</h3>
+      <p>Yes — the generator's free taste lets you make one free puzzle page, or a whole book free with a sample watermark, so you can check the output in KDP's Print Previewer before paying anything. Paid plans ($10.99/month or $99 once) remove the watermark and unlock unlimited books.</p>
+      <h3>Where do the quotes come from?</h3>
+      <p>A built-in pool of 821 quotes: 524 original modern sayings written for the tool, plus 297 verified classics. Every quote is checked before it enters the pool, and nothing is fetched from the internet at make time.</p>
+      <h3>How do I know a cryptogram actually decodes?</h3>
+      <p>Before export, the Publish-Gate check decodes every cryptogram back from its cipher and compares it with the original quote, letter for letter. A puzzle that doesn't decode clean is remade — a book containing it cannot be exported.</p>
+      <h3>Does each puzzle get a new cipher?</h3>
+      <p>Yes. Every cryptogram is dealt a fresh substitution cipher, and the no-repeat guard remembers the quotes and ciphers you've already used, so the same quote never quietly reappears in your next book.</p>
+      <h3>Can I sell a book I make with it?</h3>
+      <p>Yes. Books you generate are yours to publish and sell, including on Amazon KDP — full commercial use, no attribution. Your plan covers making them; the books themselves are your product.</p>
+    </div>
+    <p style="text-align:center; margin-top:26px;"><a class="btn btn-primary" href="generator.html">Open the Generator</a></p>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    CrossCheck Puzzles · crosscheckpuzzles.com<br>
+    Puzzle books that pass the check.<br>
+    Free makers: <a href="free-word-search-maker.html">Word Search</a> · <a href="free-sudoku-maker.html">Sudoku</a> · <a href="free-crossword-maker.html">Crossword</a> · <a href="free-cryptogram-maker.html">Cryptogram</a> · <a href="index.html">Home</a>
+  </div>
+</footer>
+</body>
+</html>
