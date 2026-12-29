@@ -2,13 +2,29 @@
 
 Built 2026-12-28 at Mike's direction ("Just fucking get it done").
 
+## Rebuild — 2026-12-29 (gate homepage)
+- `index.html` — rebuilt as a gate homepage from the wave-6 look/flow
+  research: first screen is brand + mascot + exactly two doors ("I just
+  want to play" / "I want to make my own books"), each door carrying its
+  anchor price and one proof chip; below the doors, per-door sections run
+  use it → proof → how it works → one pricing section with two
+  neighbourhoods (`#maker` / `#pocket`) → questions. All Phase 1 content
+  and claims preserved, including the Publish-Gate record and proof
+  report CC-CBA02DCA-027. Checkout links still empty (see below).
+- `index-previous.html` — the pre-rebuild homepage, byte-identical to
+  commit 84b48beedd3d53fdd6fa905cfc26043a9b82fcae, kept in the repo so
+  the old homepage can be restored in minutes (copy it over index.html).
+- `generator.html` — swapped to the Pocket-skinned generator export with
+  the bundle pop-up, sample-book banner and Make Volume 2
+  (md5 9fb274c2943ea3b68627c440c929e425).
+
 ## What's in here
 - `index.html` — public landing page: pitch, the three differentiators
   (Publish-Gate check, catalogue-wide no-repeat guard, calibrated difficulty
   curves), proper large print, pricing section, FAQ.
-- `generator.html` — **the generator's confirmation-pass build (Dec 28, 2026),
+- `generator.html` — **the generator's Pocket-skin restyle build (Dec 29, 2026),
   byte-identical** to the Puzzle Book Generator space export
-  (md5 d264f9b174d20b4f1bf29310d58f2cd8).
+  (md5 9fb274c2943ea3b68627c440c929e425).
   Do not hand-edit it. Any generator change goes through the space, gets
   re-QA'd under Mike's QA-loop rule, and is re-exported over this file.
 - `config.js` — the ONLY place prices and checkout links live.
