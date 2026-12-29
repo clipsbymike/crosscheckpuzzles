@@ -67,7 +67,13 @@
   .faq p{color:var(--muted); font-size:15px;}
   footer{border-top:3px double var(--ink); padding:22px 0 30px; margin-top:20px; color:var(--muted); font-size:14px; text-align:center;}
   .notice{display:none; background:#fdf3d7; border:1px solid var(--gold); border-radius:6px; padding:12px 16px; margin-top:14px; font-size:15px; color:var(--ink);}
-  .scene{height:112px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;}
+  .scene{height:158px; display:flex; align-items:center; justify-content:center; margin-bottom:8px;}
+  .stamp{opacity:0; transform-box:fill-box; transform-origin:center; animation:stampin 6s ease-in-out infinite;}
+  @keyframes stampin{0%{opacity:0; transform:scale(1.7)}10%,88%{opacity:1; transform:scale(1)}100%{opacity:0}}
+  .bookstack{opacity:0; transform-box:fill-box; animation:bookin 6s ease-in-out infinite;}
+  @keyframes bookin{0%{opacity:0; transform:translateY(7px)}12%,88%{opacity:1; transform:none}100%{opacity:0}}
+  .timerhand{transform-box:fill-box; transform-origin:50% 92%; animation:sweep 6s linear infinite;}
+  @keyframes sweep{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
   .walker{overflow:hidden; height:88px; margin:0 auto 4px;}
   .walker .fig{animation:walk 18s linear infinite;}
   .walker .bob{animation:bob .55s ease-in-out infinite alternate;}
@@ -105,7 +111,7 @@
   .marquee-track span{padding-right:12px;}
   .marquee-track .ck{color:var(--accent); font-weight:bold;}
   @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  @media (prefers-reduced-motion: reduce){ .walker .fig,.walker .bob,.walker .legL,.walker .legR,.mag,.bubblepath,.winletter,.cellnum,.tap,.bigcheck,.hero h1,.hero p,.hero .cta-row,.floaty,.marquee-track,.drawcheck circle,.drawcheck path{animation:none!important} .cellnum,.bigcheck{opacity:1} .bubblepath,.drawcheck circle,.drawcheck path{stroke-dashoffset:0} }
+  @media (prefers-reduced-motion: reduce){ .walker .fig,.walker .bob,.walker .legL,.walker .legR,.mag,.bubblepath,.winletter,.cellnum,.tap,.bigcheck,.hero h1,.hero p,.hero .cta-row,.floaty,.marquee-track,.drawcheck circle,.drawcheck path,.stamp,.bookstack,.timerhand{animation:none!important} .cellnum,.bigcheck,.stamp,.bookstack{opacity:1} .bubblepath,.drawcheck circle,.drawcheck path{stroke-dashoffset:0} }
   @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} }
 </style>
 </head>
@@ -177,18 +183,32 @@
     <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
       <div class="card" style="text-align:center;">
         <div class="scene" aria-hidden="true">
-          <svg width="210" height="112" viewBox="0 0 210 112">
-            <g font-family="Georgia,serif" font-size="16" fill="#1c2333" text-anchor="middle">
-              <text x="30" y="26">P</text><text x="65" y="26">A</text><text x="100" y="26">G</text><text x="135" y="26">E</text><text x="170" y="26">S</text>
-              <text class="winletter" x="30" y="50">B</text><text class="winletter" x="65" y="50">O</text><text class="winletter" x="100" y="50">O</text><text class="winletter" x="135" y="50">K</text><text class="winletter" x="170" y="50">S</text>
-              <text x="30" y="74">I</text><text x="65" y="74">N</text><text x="100" y="74">K</text><text x="135" y="74">S</text><text x="170" y="74">T</text>
-              <text x="30" y="98">P</text><text x="65" y="98">R</text><text x="100" y="98">I</text><text x="135" y="98">N</text><text x="170" y="98">T</text>
+          <svg width="300" height="150" viewBox="0 0 300 150">
+            <rect x="18" y="118" width="264" height="7" rx="3" fill="#1c2333"/>
+            <line x1="34" y1="125" x2="34" y2="144" stroke="#1c2333" stroke-width="5"/>
+            <line x1="266" y1="125" x2="266" y2="144" stroke="#1c2333" stroke-width="5"/>
+            <circle cx="52" cy="46" r="12" fill="#f2c9a0"/>
+            <circle cx="52" cy="35" r="6" fill="#cfd4dc"/>
+            <path d="M40 46 a12 12 0 0 1 24 0 l0 -4 a12 8 0 0 0 -24 0 Z" fill="#cfd4dc"/>
+            <path d="M38 62 L66 62 L70 118 L34 118 Z" fill="#1d7a4f"/>
+            <line x1="62" y1="76" x2="96" y2="82" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/>
+            <rect x="104" y="66" width="72" height="52" rx="3" fill="#ffffff" stroke="#1c2333" stroke-width="2" transform="rotate(-3 140 92)"/>
+            <rect x="108" y="62" width="72" height="52" rx="3" fill="#ffffff" stroke="#1c2333" stroke-width="2"/>
+            <g stroke="#e3ddcf" stroke-width="2">
+              <line x1="126" y1="68" x2="126" y2="108"/><line x1="144" y1="68" x2="144" y2="108"/><line x1="162" y1="68" x2="162" y2="108"/>
+              <line x1="114" y1="81" x2="174" y2="81"/><line x1="114" y1="95" x2="174" y2="95"/>
             </g>
-            <ellipse class="bubblepath" pathLength="100" cx="100" cy="44" rx="94" ry="15" fill="none" stroke="#1d7a4f" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="144" cy="88" rx="34" ry="12" fill="none" stroke="#1d7a4f" stroke-width="2.5"/>
+            <path class="stamp" style="animation-delay:.4s" d="M116 104 l5 5 l9 -10" fill="none" stroke="#1d7a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="stamp" style="animation-delay:1.8s" d="M140 104 l5 5 l9 -10" fill="none" stroke="#1d7a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="stamp" style="animation-delay:3.2s" d="M164 104 l5 5 l9 -10" fill="none" stroke="#1d7a4f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
             <g class="mag">
-              <circle cx="42" cy="26" r="15" fill="rgba(29,122,79,.10)" stroke="#1c2333" stroke-width="3"/>
-              <line x1="52" y1="37" x2="63" y2="49" stroke="#1c2333" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="118" cy="64" r="16" fill="rgba(29,122,79,.10)" stroke="#1c2333" stroke-width="3"/>
+              <line x1="129" y1="76" x2="140" y2="88" stroke="#1c2333" stroke-width="4" stroke-linecap="round"/>
             </g>
+            <rect class="bookstack" style="animation-delay:1s" x="216" y="100" width="52" height="13" rx="2" fill="#1d7a4f"/>
+            <rect class="bookstack" style="animation-delay:2.3s" x="220" y="86" width="46" height="13" rx="2" fill="#e9b44c"/>
+            <rect class="bookstack" style="animation-delay:3.6s" x="224" y="72" width="40" height="13" rx="2" fill="#1c2333"/>
           </svg>
         </div>
         <h3>I make puzzle books</h3>
@@ -197,28 +217,35 @@
       </div>
       <div class="card" style="text-align:center;">
         <div class="scene" aria-hidden="true">
-          <svg width="210" height="112" viewBox="0 0 210 112">
-            <rect x="52" y="6" width="92" height="100" rx="11" fill="#ffffff" stroke="#1c2333" stroke-width="2.5"/>
-            <g stroke="#e3ddcf" stroke-width="2">
-              <line x1="82" y1="16" x2="82" y2="96"/><line x1="113" y1="16" x2="113" y2="96"/>
-              <line x1="62" y1="43" x2="134" y2="43"/><line x1="62" y1="70" x2="134" y2="70"/>
+          <svg width="300" height="150" viewBox="0 0 300 150">
+            <circle cx="150" cy="24" r="15" fill="#ffffff" stroke="#1c2333" stroke-width="2.5"/>
+            <line class="timerhand" x1="150" y1="24" x2="150" y2="13" stroke="#1d7a4f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="150" cy="24" r="2.6" fill="#1c2333"/>
+            <rect x="34" y="58" width="232" height="50" rx="13" fill="#e9b44c"/>
+            <rect x="34" y="98" width="232" height="16" rx="8" fill="#d9a83a"/>
+            <line x1="150" y1="62" x2="150" y2="96" stroke="#d9a83a" stroke-width="3"/>
+            <line x1="52" y1="114" x2="52" y2="126" stroke="#1c2333" stroke-width="5"/>
+            <line x1="248" y1="114" x2="248" y2="126" stroke="#1c2333" stroke-width="5"/>
+            <circle cx="94" cy="44" r="12" fill="#f2c9a0"/>
+            <circle cx="94" cy="33" r="6" fill="#cfd4dc"/>
+            <path d="M82 44 a12 12 0 0 1 24 0 l0 -4 a12 8 0 0 0 -24 0 Z" fill="#cfd4dc"/>
+            <path d="M78 62 L110 62 L114 100 L74 100 Z" fill="#1d7a4f"/>
+            <rect x="112" y="72" width="14" height="24" rx="3" fill="#ffffff" stroke="#1c2333" stroke-width="2" transform="rotate(10 119 84)"/>
+            <circle class="tap" style="animation-delay:.3s" cx="119" cy="82" r="9" fill="none" stroke="#1d7a4f" stroke-width="2.5"/>
+            <path class="bigcheck" style="animation-delay:.8s" d="M126 52 l6 6 l11 -13" fill="none" stroke="#1d7a4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="206" cy="44" r="12" fill="#e8b48c"/>
+            <path d="M194 44 a12 12 0 0 1 24 0 l0 -5 a12 9 0 0 0 -24 0 Z" fill="#1c2333"/>
+            <path d="M190 62 L222 62 L226 100 L186 100 Z" fill="#1c2333"/>
+            <rect x="176" y="70" width="38" height="28" rx="3" fill="#ffffff" stroke="#1c2333" stroke-width="2" transform="rotate(-6 195 84)"/>
+            <g font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#1c2333" text-anchor="middle">
+              <text class="cellnum" style="animation-delay:1.4s" x="188" y="86">7</text>
+              <text class="cellnum" style="animation-delay:2.4s" x="202" y="86">2</text>
             </g>
-            <g font-family="Georgia,serif" font-size="17" font-weight="bold" fill="#1c2333" text-anchor="middle">
-              <text class="cellnum" style="animation-delay:.1s" x="67" y="36">5</text>
-              <text class="cellnum" style="animation-delay:.8s" x="98" y="36">3</text>
-              <text class="cellnum" style="animation-delay:1.5s" x="128" y="36">8</text>
-              <text class="cellnum" style="animation-delay:2.2s" x="67" y="63">1</text>
-              <text class="cellnum" style="animation-delay:2.9s" x="98" y="63">9</text>
-              <text class="cellnum" style="animation-delay:3.6s" x="128" y="63">4</text>
-            </g>
-            <circle class="tap" style="animation-delay:.1s" cx="67" cy="30" r="11" fill="none" stroke="#1d7a4f" stroke-width="2.5"/>
-            <circle class="tap" style="animation-delay:1.5s" cx="128" cy="30" r="11" fill="none" stroke="#1d7a4f" stroke-width="2.5"/>
-            <circle class="tap" style="animation-delay:2.9s" cx="98" cy="57" r="11" fill="none" stroke="#1d7a4f" stroke-width="2.5"/>
-            <path class="bigcheck" d="M158 62 l11 11 l22 -26" fill="none" stroke="#1d7a4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="bigcheck" style="animation-delay:3.4s" d="M222 52 l6 6 l11 -13" fill="none" stroke="#1d7a4f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <h3>I just want to play</h3>
-        <p style="margin-bottom:16px;">Pocket Puzzles: our puzzles on your phone or tablet, played by touch.</p>
+        <p style="margin-bottom:16px;">Pocket Puzzles on your phone or tablet — and free every day: the Daily Three, with its own timers and the daily ranking list.</p>
         <a class="btn btn-ghost" href="#pocket">See Pocket Puzzles</a>
       </div>
     </div>
