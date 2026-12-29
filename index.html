@@ -2,189 +2,156 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrossCheck Puzzles — Play Puzzles or Make Your Own Books</title>
-<meta name="description" content="Two doors, one roof. Play CrossCheck Pocket: nine touch puzzle games with the Daily Three free every day. Or make your own print-ready KDP puzzle books with thirteen Publish-Gate-checked generators.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>CrossCheck Puzzles — Play Puzzles or Make Puzzle Books</title>
+<meta name="description" content="Two doors, one roof: play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
 <link rel="canonical" href="https://crosscheckpuzzles.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CrossCheck Puzzles">
-<meta property="og:title" content="CrossCheck Puzzles — Play Puzzles or Make Your Own Books">
-<meta property="og:description" content="Nine touch puzzle games with the Daily Three free daily — or thirteen checked generators that build print-ready KDP puzzle books.">
+<meta property="og:title" content="CrossCheck Puzzles — Play Puzzles or Make Puzzle Books">
+<meta property="og:description" content="Two doors, one roof: play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
 <style>
-  :root{
-    --ink:#173a5e;
-    --green:#25b364; --green-dark:#0e7a38; --green-lip:#15803d;
-    --orange:#ff6a00; --orange-dark:#b34a00; --orange-lip:#cc5500;
-    --gold:#ffc93c; --gold-lip:#e3a008;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html,body{height:100%;}
-  body{
-    font-family:'Nunito','Segoe UI',system-ui,-apple-system,sans-serif;
-    height:100vh; height:100dvh; overflow:hidden;
-    display:flex; flex-direction:column;
-    background:#bfe8ff; color:var(--ink);
-  }
-  h1,.brand,.door-title,.door-price,.door-go{font-family:'Baloo 2','Arial Rounded MT Bold','Nunito',sans-serif;}
-
-  /* ---------- brand strip ---------- */
-  .brandbar{
-    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:10px;
-    padding:8px 12px 6px; background:linear-gradient(180deg,#d8f2ff,#bfe8ff);
-    position:relative; z-index:5;
-  }
-  .brand{font-size:clamp(24px,4.5vmin,40px); font-weight:800; line-height:1; letter-spacing:.3px;}
-  .brand .check{color:var(--green-dark);}
-  .brand-sub{font-family:'Baloo 2',sans-serif; font-weight:700; color:#44607e; font-size:clamp(12px,1.9vmin,17px);}
-
-  /* ---------- the two doors ---------- */
-  .doors{flex:1 1 auto; display:flex; min-height:0; position:relative;}
+  .shell{--bar:linear-gradient(90deg,#0b5c2a 0 50%,#9a3f00 50% 100%); --legalbg:#173a5e;}
+  .doors{position:relative; display:flex; min-height:0;}
   .door{
     flex:1 1 0; min-width:0; position:relative; overflow:hidden;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; text-decoration:none; color:#fff;
-    padding:2.2vmin 2.4vmin 3vmin; gap:1.4vmin;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    text-decoration:none; color:var(--ink);
+    padding:2.2cqh 10px 2cqh; gap:1.5cqh;
   }
-  .door-play{background:linear-gradient(165deg,#35cc77 0%, var(--green) 45%, var(--green-dark) 115%);}
-  .door-create{background:linear-gradient(195deg,#ff8a2a 0%, var(--orange) 48%, #e05d00 115%);}
-  .door::after{ /* soft floor shadow */
-    content:""; position:absolute; left:0; right:0; bottom:0; height:16%;
-    background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.13)); pointer-events:none;
-  }
-  .door:hover .door-go{transform:translateY(2px);}
-  .door:active .door-go{transform:translateY(6px);}
-  .divider{
-    flex:0 0 8px; position:relative; z-index:3;
-    background:linear-gradient(90deg,#e8eef2,#ffffff 45%,#ffffff 55%,#dfe7ec);
-    box-shadow:0 0 14px rgba(23,58,94,.35);
-  }
-  .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.16);
-    box-shadow:inset -6px -8px 14px rgba(255,255,255,.25), inset 4px 6px 10px rgba(255,255,255,.35);
-    pointer-events:none;}
+  .door-play{background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 52%, var(--green-dark) 100%);}
+  .door-create{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 52%, var(--orange-dark) 100%);}
+  .divider{flex:0 0 8px; background:linear-gradient(90deg,#dfe7ec,#ffffff 45%,#ffffff 55%,#dfe7ec); box-shadow:0 0 14px rgba(23,58,94,.35); z-index:3;}
+  .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.15);
+    box-shadow:inset -6px -8px 14px rgba(255,255,255,.22), inset 4px 6px 10px rgba(255,255,255,.3); pointer-events:none;}
   .door-kicker{
-    font-family:'Baloo 2',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:2px;
-    font-size:clamp(11px,1.7vmin,15px); background:rgba(255,255,255,.22);
-    padding:.5vmin 1.6vmin; border-radius:999px; box-shadow:inset 0 2px 0 rgba(255,255,255,.4);
+    font-weight:900; text-transform:uppercase; letter-spacing:2px; font-size:12.5px;
+    background:rgba(255,255,255,.92); color:var(--ink);
+    padding:5px 14px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.16);
   }
   .door-title{
-    font-weight:800; line-height:1.04;
-    font-size:clamp(27px,6.2vmin,58px);
-    text-shadow:0 3px 0 rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.18);
-    max-width:12ch;
+    font-family:var(--display); font-weight:600; color:var(--ink);
+    font-size:clamp(28px,8.6vw,52px); line-height:1.07; letter-spacing:-.01em;
+    text-wrap:balance; max-width:13ch;
+    text-shadow:0 2px 0 rgba(255,255,255,.35);
+    display:flex; align-items:center; min-height:3.2em;
   }
-  .door-hooks{list-style:none; display:flex; flex-direction:column; gap:.9vmin; align-items:center;}
+  .door-hooks{list-style:none; display:flex; flex-direction:column; gap:1.1cqh; align-items:center; width:100%;}
   .door-hooks li{
-    background:rgba(255,255,255,.94); color:var(--ink); font-weight:800;
-    font-size:clamp(12.5px,2vmin,18px); line-height:1.25;
-    padding:.9vmin 1.8vmin; border-radius:999px;
-    box-shadow:0 4px 0 rgba(0,0,0,.16);
+    background:rgba(255,255,255,.95); color:var(--ink); font-weight:700;
+    font-size:clamp(13px,1.9cqh,17px); line-height:1.25;
+    padding:.95cqh 13px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.16);
     max-width:34ch;
   }
-  .door-hooks li b{color:var(--green-dark);}
+  .door-hooks li b{font-weight:900;}
+  .door-play .door-hooks li b{color:var(--green-dark);}
   .door-create .door-hooks li b{color:var(--orange-dark);}
-  .door-price{font-weight:800; font-size:clamp(16px,2.7vmin,26px); text-shadow:0 2px 0 rgba(0,0,0,.2);}
-  .door-price small{display:block; font-family:'Nunito',sans-serif; font-weight:800; font-size:.58em; opacity:.92; letter-spacing:.4px;}
-  .door-go{
-    font-weight:800; font-size:clamp(16px,2.6vmin,24px); color:var(--ink);
-    background:var(--gold); border-radius:999px; padding:1.3vmin 3.4vmin;
-    box-shadow:inset 0 2px 0 rgba(255,255,255,.55), inset 0 -2px 0 rgba(0,0,0,.08), 0 6px 0 var(--gold-lip);
-    transition:transform .1s ease, box-shadow .1s ease;
+  .door-foot{margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:1.3cqh;}
+  .door-price{
+    font-family:var(--display); font-weight:600; color:var(--ink);
+    font-size:clamp(28px,7vw,36px); line-height:1; white-space:nowrap;
+    text-shadow:0 2px 0 rgba(255,255,255,.3);
   }
-
-  /* ---------- Crystal, greeting from the divider ---------- */
-  .greeter{
-    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
-    z-index:4; display:flex; flex-direction:column; align-items:center; pointer-events:none;
-    width:min(30vmin,240px);
-  }
-  .greeter .frame{
-    border:5px solid #fff; border-bottom:0; border-radius:24px 24px 0 0; overflow:hidden;
-    box-shadow:0 8px 22px rgba(23,58,94,.35); line-height:0; background:#bfe8ff;
-  }
-  .greeter img{
-    width:100%; height:auto; display:block;
-    -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
-            mask-image:linear-gradient(180deg,#000 80%,transparent 99%);
-  }
-  .bubble-line{
-    pointer-events:none; position:relative; z-index:5;
-    background:#fff; color:var(--ink); font-family:'Baloo 2',sans-serif; font-weight:800;
-    font-size:clamp(12.5px,2vmin,18px); line-height:1.2; text-align:center;
-    padding:1vmin 1.8vmin; border-radius:18px; max-width:26ch;
-    box-shadow:0 5px 0 rgba(23,58,94,.22);
-    margin-bottom:-1.2vmin;
-  }
-  .bubble-line::after{
-    content:""; position:absolute; left:50%; bottom:-9px; transform:translateX(-50%);
-    border:10px solid transparent; border-top-color:#fff; border-bottom:0;
-  }
-
-  /* ---------- legal strip ---------- */
-  .legal{
-    flex:0 0 auto; text-align:center; background:#173a5e; color:#cfe6f5;
-    font-size:11px; font-weight:700; padding:4px 10px; line-height:1.3; position:relative; z-index:5;
-  }
-
+  .door-price small{display:block; font-family:var(--body); font-weight:800; font-size:12.5px; margin-top:5px; letter-spacing:.02em;}
   @media (max-width:560px){
-    .greeter{width:min(34vmin,170px);}
-    .door{padding:2vmin 1.6vmin 15vmin;}
-    .door-hooks li{max-width:24ch;}
-    .brand-sub{display:none;}
+    .door{padding-left:7px; padding-right:7px;}
+    .door-hooks li{max-width:23ch;}
+    .door-price{font-size:clamp(24px,6.4vw,28px);}
   }
-  @media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important;} }
 </style>
 </head>
 <body>
+<div class="shell">
 
-<div class="brandbar">
-  <span class="brand">Cross<span class="check">Check</span> Puzzles</span>
-  <span class="brand-sub">— pick your door!</span>
-</div>
+  <header class="topbar">
+    <span class="slot-back" aria-hidden="true"></span>
+    <div class="screen-name">Cross<span class="check">Chec<span class="crooked">k</span></span> Puzzles</div>
+    <div class="top-cluster">
+      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
+        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span>Crystal&nbsp;<span class="state-word">ON</span></span>
+      </button>
+      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+    </div>
+  </header>
 
-<main class="doors">
-  <a class="door door-play" href="play.html" aria-label="I just want to play — CrossCheck Pocket">
-    <span class="bubble" style="width:11vmin;height:11vmin;top:6%;left:8%;"></span>
-    <span class="bubble" style="width:5.5vmin;height:5.5vmin;top:20%;right:10%;"></span>
-    <span class="bubble" style="width:7vmin;height:7vmin;bottom:24%;left:5%;"></span>
-    <span class="door-kicker">Play</span>
-    <span class="door-title">I just want to play</span>
-    <ul class="door-hooks">
-      <li><b>9 touch puzzle games</b> on your phone or tablet</li>
-      <li><b>Daily Three free</b> — three fresh puzzles every day</li>
-      <li>Checked puzzles, zero repeats, saves your place</li>
-    </ul>
-    <span class="door-price">$4.99/month · $39.99/year · $59 once<small>CrossCheck Pocket — play all you want</small></span>
-    <span class="door-go">Play →</span>
-  </a>
+  <main class="doors">
+    <a class="door door-play" href="play.html" aria-label="I just want to play — CrossCheck Pocket">
+      <span class="bubble" style="width:11cqh;height:11cqh;top:5%;left:7%;"></span>
+      <span class="bubble" style="width:5.5cqh;height:5.5cqh;top:19%;right:9%;"></span>
+      <span class="bubble" style="width:7cqh;height:7cqh;bottom:26%;left:4%;"></span>
+      <span class="door-kicker">Play</span>
+      <span class="door-title">I just want to play</span>
+      <ul class="door-hooks">
+        <li><b>9 touch puzzle games</b> on your phone or tablet</li>
+        <li><b>Daily Three free</b> — three fresh puzzles every day</li>
+        <li>Checked puzzles, zero repeats, saves your place</li>
+      </ul>
+      <span class="door-foot">
+        <span class="door-price">$4.99/mo · $39.99/yr<small>CrossCheck Pocket — play all you want</small></span>
+        <span class="btn-gold">Play →</span>
+      </span>
+    </a>
 
-  <div class="divider" aria-hidden="true"></div>
+    <div class="divider" aria-hidden="true"></div>
 
-  <a class="door door-create" href="create.html" aria-label="I want to create my own books — the CrossCheck puzzle book generator">
-    <span class="bubble" style="width:9vmin;height:9vmin;top:9%;right:9%;"></span>
-    <span class="bubble" style="width:5vmin;height:5vmin;top:26%;left:11%;"></span>
-    <span class="bubble" style="width:7.5vmin;height:7.5vmin;bottom:22%;right:6%;"></span>
-    <span class="door-kicker">Create</span>
-    <span class="door-title">I want to create my own books</span>
-    <ul class="door-hooks">
-      <li><b>13 puzzle generators</b> build whole books for you</li>
-      <li><b>Print-ready for KDP</b> — real large print, done right</li>
-      <li>Every book Publish-Gate checked before export</li>
-    </ul>
-    <span class="door-price">$10.99/month · $99 once<small>The CrossCheck book generator</small></span>
-    <span class="door-go">Make books →</span>
-  </a>
+    <a class="door door-create" href="create.html" aria-label="I want to create my own books — the CrossCheck puzzle book generator">
+      <span class="bubble" style="width:9cqh;height:9cqh;top:7%;right:8%;"></span>
+      <span class="bubble" style="width:5cqh;height:5cqh;top:24%;left:10%;"></span>
+      <span class="bubble" style="width:7.5cqh;height:7.5cqh;bottom:24%;right:5%;"></span>
+      <span class="door-kicker">Create</span>
+      <span class="door-title">I want to create my own books</span>
+      <ul class="door-hooks">
+        <li><b>13 puzzle generators</b> build whole books for you</li>
+        <li><b>Print-ready for KDP</b> — real large print, done right</li>
+        <li>Every book Publish-Gate checked before export</li>
+      </ul>
+      <span class="door-foot">
+        <span class="door-price">$10.99/mo · $109.99/yr<small>The CrossCheck book generator</small></span>
+        <span class="btn-gold">Make books →</span>
+      </span>
+    </a>
+  </main>
 
-  <div class="greeter" aria-hidden="true">
-    <div class="bubble-line">Hi, I'm Crystal! Pick a door — both are fun!</div>
-    <div class="frame"><img src="crystal-greeter.svg" alt="" width="1264" height="1680"></div>
+  <div class="crystal-strip" aria-hidden="false">
+    <div class="floor-shadow" style="left:50%"></div>
+    <div class="crystal-actor" id="crystalActor" data-mode="walk" style="left:50%">
+      <span class="flipper"><span class="bob">
+        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
+        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
+      </span></span>
+    </div>
+    <button class="crystal-tap" id="crystalTap" type="button" style="left:50%" aria-label="Crystal — tap to pause her routine"></button>
+    <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
   </div>
-</main>
 
-<div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
+</div>
+<script>
+window.CCLines = {
+  playPitch: "Hi, I'm Crystal — welcome to CrossCheck Puzzles! This side's for playing: nine puzzle games built for your touchscreen. Word search, sudoku, crosswords — and three fresh ones free every day. Your couch has never seen this much brainpower.",
+  booksPitch: "Now this side makes books. Thirteen kinds of puzzles, proper large print, ready to sell on Amazon — and every book gets checked before it ships, so you look like a pro even in your pajamas. Especially in your pajamas.",
+  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
+  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
+  stillDeciding: "Still deciding? Take your time. I've walked this floor nine hundred times today. What's one more?",
+  checkAnyBook: "Bought a puzzle book somewhere else and it smells funny? Bring it here. We'll check it. Gently. Mostly gently.",
+  rainyDay: "Rainy day? Puzzle day. Sunny day? Also puzzle day. I'm not a meteorologist, I'm an enthusiast.",
+  lateNight: "Up late? The puzzles don't judge. I might, a little, but only because I care.",
+  winter: "Snowed in? Perfect. The puzzles were built for exactly this. The shoveling, you're on your own.",
+  brainWarmth: "A puzzle a day keeps the cobwebs away. That's not medical advice, that's just grandma wisdom. Grandmas are undefeated.",
+  lastWord: "Whichever door you pick, I'll be around. It's my floor. I have seniority.",
+  goodbye: "Thanks for stopping by! Come back tomorrow — I walk this floor either way, might as well have an audience."
+};
+</script>
+<script src="site.js"></script>
 </body>
 </html>
