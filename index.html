@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrossCheck Puzzles — Puzzle Book Generator for KDP Publishers</title>
+<meta name="description" content="Build word search, sudoku, crossword and cryptogram books for Amazon KDP. Every book is checked puzzle by puzzle before it can be exported. No repeats across your whole catalogue. Real large print, laid out properly.">
+<style>
+  :root{
+    --ink:#1c2333; --muted:#5a6478; --paper:#f7f4ec; --card:#ffffff;
+    --accent:#1d7a4f; --accent-dark:#145c3a; --gold:#e9b44c; --line:#e3ddcf;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:Georgia,'Times New Roman',serif; background:var(--paper); color:var(--ink); line-height:1.55;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 20px;}
+  header{border-bottom:3px double var(--ink); padding:18px 0 14px;}
+  .masthead{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;}
+  .brand{font-size:30px; font-weight:bold; letter-spacing:.5px;}
+  .brand .check{color:var(--accent);}
+  .tagline{color:var(--muted); font-style:italic; font-size:15px;}
+  nav a{color:var(--ink); text-decoration:none; margin-left:18px; font-size:15px; border-bottom:2px solid var(--gold);}
+  .hero{padding:52px 0 36px; text-align:center;}
+  .hero h1{font-size:42px; line-height:1.15; margin-bottom:16px;}
+  .hero p{font-size:19px; color:var(--muted); max-width:720px; margin:0 auto 26px;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .btn{display:inline-block; padding:14px 28px; font-size:17px; font-family:inherit; border-radius:6px; text-decoration:none; cursor:pointer; border:2px solid var(--ink);}
+  .btn-primary{background:var(--accent); border-color:var(--accent-dark); color:#fff; font-weight:bold;}
+  .btn-primary:hover{background:var(--accent-dark);}
+  .btn-ghost{background:transparent; color:var(--ink);}
+  .btn-ghost:hover{background:#efe9da;}
+  section{padding:38px 0;}
+  h2{font-size:28px; margin-bottom:8px; text-align:center;}
+  .sub{color:var(--muted); text-align:center; max-width:680px; margin:0 auto 28px; font-size:16px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px;}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:24px;}
+  .card h3{font-size:19px; margin-bottom:8px;}
+  .card p{color:var(--muted); font-size:15px;}
+  .card .mark{font-size:24px; color:var(--accent); font-weight:bold; display:block; margin-bottom:6px;}
+  .types{display:flex; gap:12px; flex-wrap:wrap; justify-content:center;}
+  .type-chip{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:10px 20px; font-size:16px;}
+  .price-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,360px)); gap:18px; justify-content:center;}
+  .price-card{text-align:center; position:relative;}
+  .price-card .amount{font-size:40px; font-weight:bold; margin:10px 0 2px;}
+  .price-card ul{list-style:none; text-align:left; margin:16px 0 20px; color:var(--muted); font-size:15px;}
+  .price-card ul li{padding:4px 0 4px 22px; position:relative;}
+  .price-card ul li:before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:bold;}
+  .badge{position:absolute; top:-12px; right:16px; background:var(--gold); color:var(--ink); font-size:13px; font-weight:bold; padding:3px 10px; border-radius:999px;}
+  .faq{max-width:760px; margin:0 auto;}
+  .faq h3{font-size:17px; margin:18px 0 4px;}
+  .faq p{color:var(--muted); font-size:15px;}
+  footer{border-top:3px double var(--ink); padding:22px 0 30px; margin-top:20px; color:var(--muted); font-size:14px; text-align:center;}
+  .notice{display:none; background:#fdf3d7; border:1px solid var(--gold); border-radius:6px; padding:12px 16px; margin-top:14px; font-size:15px; color:var(--ink);}
+  @media (max-width:640px){ .hero h1{font-size:32px;} .brand{font-size:24px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap masthead">
+    <div>
+      <div class="brand">Cross<span class="check">Check</span> Puzzles</div>
+      <div class="tagline">Puzzle books that pass the check — every puzzle, every page, every book.</div>
+    </div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="generator.html">Open the Generator</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Make puzzle books for KDP.<br>Never ship a broken one.</h1>
+    <p>CrossCheck Puzzles builds word search, sudoku, crossword and cryptogram books — and checks every single puzzle before your book can be exported. If a puzzle doesn't pass, the book doesn't leave. That's the whole idea.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="generator.html">Open the Generator</a>
+      <a class="btn btn-ghost" href="#pricing">See Pricing</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2>Why publishers switch to CrossCheck</h2>
+    <p class="sub">The number one complaint about puzzle book tools is books with mistakes in them — puzzles that can't be solved, answers that don't fit, repeats from the last book. We built the tool around fixing exactly that.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>The Publish-Gate check</h3>
+        <p>Before any book can be exported, every puzzle in it is worked through and proven: sudokus have exactly one solution, crossword answers truly interlock, every word search word is really in the grid, every cryptogram decodes clean. A book that fails does not export. You get a plain pass or fail, in plain English.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>No repeats. Ever. Across all your books.</h3>
+        <p>The tool remembers every puzzle you have ever made with it. A word, a grid, a quote can never quietly show up again in your next book or the one after that. Your whole catalogue stays fresh, book after book, series after series.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Difficulty that actually curves</h3>
+        <p>Set a book to start easy and build, stay steady, or mix it up — the grading is calibrated, so an "easy" puzzle is easy and a "hard" one earns it. Word searches spread across all directions evenly instead of clumping the same way every time.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Large print, done properly</h3>
+        <p>Large print here is not a normal book stretched or chopped. The pages are laid out again from scratch for big type — letters, clues, keys and all — so nothing runs small and nothing gets cut off. Both 8.5×11 and 6×9 trims.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Fresh libraries, proper English</h3>
+        <p>Thousands of entries across 24 themes, cross-checked for spelling and sense — no filler words, no leftovers from old word lists. Cryptograms use verified classic quotes and original sayings, each with a fresh cipher.</p>
+      </div>
+      <div class="card">
+        <span class="mark">✓</span>
+        <h3>Variety books that really vary</h3>
+        <p>Pick Variety and the book rotates puzzle types page by page — word search, sudoku, crossword, cryptogram — the way variety books are supposed to. Full solution section at the back with page references, and a worked example up front.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Four puzzle types, one tool</h2>
+    <p class="sub">Build a whole book of one type, or mix them. Series Mode with seeds lets you build a matching series without ever repeating yourself.</p>
+    <div class="types">
+      <span class="type-chip">Word Search</span>
+      <span class="type-chip">Sudoku</span>
+      <span class="type-chip">Crossword</span>
+      <span class="type-chip">Cryptogram</span>
+      <span class="type-chip">Mixed / Variety</span>
+      <span class="type-chip">Large Print</span>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <p class="sub">Two ways in. Both give you the full generator — every puzzle type, the Publish-Gate check, the no-repeat guard, large print, both trim sizes.</p>
+    <div class="price-grid">
+      <div class="card price-card">
+        <h3>Monthly</h3>
+        <div class="amount" id="price-monthly">$19<span style="font-size:17px; color:var(--muted);">/month</span></div>
+        <p style="color:var(--muted); font-size:14px;" id="note-monthly">Billed monthly. Cancel anytime.</p>
+        <ul>
+          <li>Full generator, all four puzzle types</li>
+          <li>Publish-Gate correctness check on every book</li>
+          <li>Catalogue-wide no-repeat guard</li>
+          <li>Large print + 8.5×11 and 6×9</li>
+          <li>All future updates included</li>
+        </ul>
+        <button class="btn btn-primary" data-buy="monthly">Get Monthly</button>
+        <div class="notice" id="notice-monthly"></div>
+      </div>
+      <div class="card price-card">
+        <span class="badge">Best value</span>
+        <h3>Lifetime</h3>
+        <div class="amount" id="price-lifetime">$149<span style="font-size:17px; color:var(--muted);"> once</span></div>
+        <p style="color:var(--muted); font-size:14px;" id="note-lifetime">One payment. Yours for good, including updates.</p>
+        <ul>
+          <li>Everything in Monthly</li>
+          <li>Pay once — no subscription</li>
+          <li>All future updates included</li>
+          <li>Locked-in founding price</li>
+        </ul>
+        <button class="btn btn-primary" data-buy="lifetime">Get Lifetime</button>
+        <div class="notice" id="notice-lifetime"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <h3>What do I get when I generate a book?</h3>
+      <p>A print-ready PDF: title page, a worked example, the puzzles, and a full solution section with page references — sized for KDP at 8.5×11 or 6×9, with safe margins throughout.</p>
+      <h3>How does the no-repeat guard work?</h3>
+      <p>The generator keeps a registry of everything it has made for you, right in your browser. Every new puzzle is checked against that registry before it goes in a book. Same word, same grid, same quote — it gets remade, not reused.</p>
+      <h3>Is the large print really large print?</h3>
+      <p>Yes. Pages are re-laid-out for large print from the start — puzzles, clues, word lists and solution keys all stay big. Nothing is shrunk to fit and nothing is chopped at the edges.</p>
+      <h3>Can I sell the books I make?</h3>
+      <p>Yes — books you generate are yours to publish and sell, including on Amazon KDP. Your subscription covers making them; the books themselves are your product.</p>
+      <h3>What if a book fails the Publish-Gate check?</h3>
+      <p>Then it doesn't export, and the tool tells you plainly what failed and remakes the problem puzzles. A failed book never reaches your readers.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    CrossCheck Puzzles · crosscheckpuzzles.com<br>
+    Puzzle books that pass the check.
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+  (function(){
+    var cfg = window.CROSSCHECK_CONFIG || { prices:{}, checkout:{}, contactEmail:"" };
+    function setPrice(plan){
+      var p = cfg.prices[plan]; if(!p) return;
+      var amt = document.getElementById("price-" + plan);
+      if(amt) amt.innerHTML = p.label.replace("/month", '<span style="font-size:17px; color:var(--muted);">/month</span>').replace(" once", '<span style="font-size:17px; color:var(--muted);"> once</span>');
+      var note = document.getElementById("note-" + plan);
+      if(note) note.textContent = p.note;
+    }
+    setPrice("monthly"); setPrice("lifetime");
+    document.querySelectorAll("[data-buy]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var plan = btn.getAttribute("data-buy");
+        var url = cfg.checkout[plan];
+        if(url){ window.location.href = url; return; }
+        var n = document.getElementById("notice-" + plan);
+        n.style.display = "block";
+        n.textContent = "Checkout opens at launch — we're putting the finishing touches on payments. Email " + cfg.contactEmail + " and we'll hold your founding price.";
+      });
+    });
+  })();
+</script>
+</body>
+</html>
