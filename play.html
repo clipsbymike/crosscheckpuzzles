@@ -12,8 +12,7 @@
 <meta property="og:title" content="CrossCheck Pocket — Play Puzzles">
 <meta property="og:description" content="Nine touch puzzle games, checked before you see them. The Daily Three are free every day.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/play.html">
-<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -26,15 +25,7 @@
   <header class="topbar">
     <span class="slot-back"><button class="btn-back" id="btnBack" type="button" aria-label="Back">← Back</button></span>
     <div class="screen-name">CrossCheck <span class="check">Pocket</span></div>
-    <div class="top-cluster">
-      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
-        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
-      </button>
-      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
-        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
-        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
-      </button>
-    </div>
+    <div class="top-cluster" aria-hidden="true"></div>
   </header>
 
   <main class="stage stage-play">
@@ -42,9 +33,9 @@
       <h1 class="headline">Your puzzles.<br>Your poc<span class="crooked">k</span>et.</h1>
       <p class="lede">Nine touch puzzle games built for phones and tablets — every puzzle checked before you ever see it. No repeats, no broken boards.</p>
       <div class="chipgrid">
-        <button type="button" class="chip chip-btn" data-joke="wordSearch">Word Search</button><button type="button" class="chip chip-btn" data-joke="sudoku">Sudoku</button><button type="button" class="chip chip-btn" data-joke="cryptogram">Cryptogram</button>
-        <button type="button" class="chip chip-btn" data-joke="crossword">Crossword</button><button type="button" class="chip chip-btn" data-joke="maze">Maze</button><button type="button" class="chip chip-btn" data-joke="wordScramble">Word Scramble</button>
-        <button type="button" class="chip chip-btn" data-joke="hangman">Hangman</button><button type="button" class="chip chip-btn" data-joke="missingVowel">Missing Vowel</button><button type="button" class="chip chip-btn" data-joke="numberSearch">Number Search</button>
+        <span class="chip">Word Search</span><span class="chip">Sudoku</span><span class="chip">Cryptogram</span>
+        <span class="chip">Crossword</span><span class="chip">Maze</span><span class="chip">Word Scramble</span>
+        <span class="chip">Hangman</span><span class="chip">Missing Vowel</span><span class="chip">Number Search</span>
       </div>
       <div class="band band-green"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free every day
         <small>Three fresh puzzles for everyone, new at midnight. Finish today's before they vanish.</small>
@@ -53,60 +44,10 @@
     </div>
   </main>
 
-  <div class="crystal-float stand">
-    <div class="floor-shadow"></div>
-    <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
-      <span class="flipper"><span class="bob">
-        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
-        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
-      </span></span>
-    </div>
-    <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
-    <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
-  </div>
 
   <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
-<script>
-window.CCLines = {
-  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
-  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
-  jokes: {
-    wordSearch: "The word search hides words in every direction. Even backwards. Sneaky little letters.",
-    sudoku: "Sudoku players: I see you. Nine numbers, total silence, pure focus. I'd talk less, but this is my job.",
-    cryptogram: "Cryptograms turn quotes into secret code. Decode one and you feel like a spy. A cozy, tea-drinking spy.",
-    crossword: "Crosswords: where 'three-letter word for regret' is always 'ate.' Usually cake.",
-    maze: "The maze believes in you. The dead ends are just being dramatic.",
-    wordScramble: "Word scramble takes perfectly good words and shakes them like a snow globe. Your job: unshake.",
-    hangman: "Hangman: guess letters, save Hugo. He's a good sport about the whole rope situation.",
-    missingVowel: "Missing vowel lost its vowels. All of them. If you see them, they're in a cryptogram somewhere, hiding.",
-    numberSearch: "Number search: all the thrill of finding words, now with bonus math anxiety. Kidding. It's lovely."
-  },
-  extras: [
-    "The Daily Three vanish at midnight. Finish them, or they'll haunt you. Politely. They're Canadian puzzles.",
-    "Large print everywhere, because squinting is not a puzzle type. We checked. It's not on the list.",
-    "Play a little every day and your streak grows. Miss a day and I will simply walk over here and look at you like this.",
-    "Snowed in? Perfect. The puzzles were built for exactly this. The shoveling, you're on your own.",
-    "A puzzle a day keeps the cobwebs away. That's not medical advice, that's just grandma wisdom. Grandmas are undefeated.",
-    "Know somebody who does the newspaper crossword in pen? Send them our way. We speak their language.",
-    "Thanks for stopping by! Come back tomorrow — I walk this floor either way, might as well have an audience."
-  ]
-};
-</script>
 <script src="site.js"></script>
-<script>
-(function(){
-  "use strict";
-  var L = window.CCLines || {};
-  document.querySelectorAll("[data-joke]").forEach(function(chip){
-    chip.addEventListener("click", function(){
-      var j = L.jokes && L.jokes[chip.getAttribute("data-joke")];
-      if(j) CCCaption.flash(j, 7000);
-    });
-  });
-  if (window.CCCaption) CCCaption.setContext("Welcome in! Nine games, today's Daily Three are free — your brain's warm-up is on us.");
-})();
-</script>
 </body>
 </html>

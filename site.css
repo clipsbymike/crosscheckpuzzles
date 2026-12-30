@@ -67,95 +67,7 @@ a{-webkit-tap-highlight-color:transparent;}
   text-shadow:0 1px 0 rgba(7,26,48,.6), 0 2px 0 rgba(7,26,48,.5), 0 3px 0 rgba(7,26,48,.4), 0 5px 7px rgba(0,0,0,.35);
 }
 .screen-name .check{color:var(--gold);}
-.top-cluster{flex:0 0 auto; display:flex; align-items:center; gap:8px;}
-.pill-crystal{
-  height:44px; padding:0 6px; border:0; background:transparent;
-  display:inline-flex; align-items:center;
-}
-.pill-crystal .pill{
-  display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 10px 0 5px;
-  border-radius:999px; font-weight:900; font-size:13px; line-height:1;
-  box-shadow:0 3px 0 rgba(0,0,0,.3);
-}
-.pill-crystal[aria-pressed="true"] .pill{background:#1fae57; color:#0b3d1e;}
-.pill-crystal[aria-pressed="false"] .pill{background:#b02a1e; color:#fff;}
-.pill-crystal .face{
-  width:22px; height:22px; border-radius:50%; object-fit:cover; object-position:50% 18%;
-  background:#fff; flex:0 0 auto; position:relative;
-}
-.pill-crystal .facewrap{position:relative; width:22px; height:22px; flex:0 0 auto;}
-.pill-crystal .facewrap::after{
-  content:""; position:absolute; left:-2px; right:-2px; top:50%; height:3px;
-  background:#fff; border-radius:2px; transform:rotate(-38deg);
-  opacity:0;
-}
-.pill-crystal[aria-pressed="false"] .face{filter:grayscale(.85);}
-.pill-crystal[aria-pressed="false"] .facewrap::after{opacity:1;}
-.pill-crystal .pill{transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
-.pill-crystal:active .pill{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.3);
-  transition:transform .05s ease-out, box-shadow .05s ease-out;}
-.btn-mute{
-  width:44px; height:44px; border:0; border-radius:50%;
-  background:rgba(255,255,255,.16); color:#fff;
-  display:inline-flex; align-items:center; justify-content:center;
-}
-.btn-mute svg{width:22px; height:22px; display:block;}
-.btn-mute[aria-pressed="true"]{color:rgba(255,255,255,.55);}
-.btn-mute{transition:transform .18s cubic-bezier(.34,1.45,.64,1), background .18s ease;}
-.btn-mute:active{transform:translateY(1px) scale(.94);
-  transition:transform .05s ease-out;}
-
-/* ---------- Crystal free layer (NO reserved stage/strip — she floats over
-   the page in a pointer-events:none layer; her stopping spots are placed
-   clear of every button/CTA, and her caption plate travels with her,
-   never over her body) ---------- */
-.crystal-float{
-  position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:5;
-}
-.crystal-float .floor-shadow{
-  position:absolute; width:110px; height:13px; border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(23,32,68,.3), rgba(23,32,68,0) 70%);
-  transform:translateX(-50%);
-}
-.crystal-actor{
-  position:absolute; aspect-ratio:292/560;
-  transform:translateX(-50%); will-change:left;
-}
-.crystal-actor .flipper{display:block; position:relative; width:100%; height:100%; transition:transform .3s ease;}
-.crystal-actor.flip .flipper{transform:scaleX(-1);}
-.crystal-actor .bob{display:block; position:relative; width:100%; height:100%; animation:bob .36s ease-in-out infinite alternate;}
-@keyframes bob{from{transform:translateY(0)} to{transform:translateY(-1.6%)}}
-.crystal-actor.still .bob{animation:none;}
-.crystal-actor img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
-  display:block; transition:opacity .25s ease;
-}
-.crystal-actor .pose-point{opacity:0;}
-.crystal-actor.pointing .pose-point{opacity:1;}
-.crystal-actor.pointing .pose-walk{opacity:0;}
-.crystal-tap{
-  position:absolute; width:110px; transform:translateX(-50%);
-  background:transparent; border:0; pointer-events:auto; padding:0;
-}
-html[data-crystal="off"] .crystal-float{display:none;}
-
-/* front door: she walks a band across the open middle of the doors — her
-   stops (24% / 50% / 76%) sit clear of the price lines and gold buttons
-   down in the door feet */
-.crystal-float.walk .crystal-actor{bottom:33%; height:15cqh; min-height:80px;}
-.crystal-float.walk .floor-shadow{bottom:32.3%;}
-.crystal-float.walk .crystal-tap{bottom:33%; height:15cqh; min-height:80px;}
-.crystal-float.walk .crystal-caption{top:calc(67% + 6px); transform:translateX(-50%);}
-
-/* inner pages: she stands in the bottom-right corner, in open floor beside
-   the content; her caption plate sits to her LEFT, level with her feet —
-   never over her body, never over a control */
-.crystal-float.stand .crystal-actor{left:auto; right:2.5%; bottom:36px; transform:none; height:13.5cqh; min-height:76px;}
-.crystal-float.stand .floor-shadow{left:auto; right:calc(2.5% + .3cqh); bottom:33px; transform:none; width:6.4cqh; height:11px;}
-.crystal-float.stand .crystal-tap{left:auto; right:2.5%; bottom:36px; transform:none; height:13.5cqh; min-height:76px;}
-.crystal-float.stand .crystal-caption{right:calc(2.5% + 7.2cqh + 8px); bottom:40px; width:min(58vw,470px);}
-/* deck pages (play): the deck nav owns the bottom of the stage, so she
-   stands above it */
+.top-cluster{flex:0 0 64px;}
 
 /* ---------- legal strip (deepened band — white text legal here) ---------- */
 .legal{
@@ -198,15 +110,10 @@ html[data-crystal="off"] .crystal-float{display:none;}
 .spacer{flex:1 1 auto; min-height:0;}
 
 @media (prefers-reduced-motion: reduce){
-  .crystal-actor .bob{animation:none;}
   body{animation:none;}
-  .crystal-actor img, .crystal-actor .flipper{transition:none;}
   *{scroll-behavior:auto!important;}
 }
 @media (max-height:500px){
-  .crystal-float.walk .crystal-actor{height:13cqh; min-height:70px;}
-  .crystal-float.stand .crystal-actor{height:12cqh; min-height:66px;}
-  .crystal-float.stand .crystal-tap{height:12cqh; min-height:66px;}
   .screen-name{font-size:17px;}
 }
 
@@ -369,20 +276,6 @@ html[data-crystal="off"] .crystal-float{display:none;}
   .ws-words{flex-direction:row; flex-wrap:wrap; justify-content:center;}
 }
 
-/* ---------- Crystal's caption line (floating plate that travels with her —
-   under her feet on the door, beside her on inner pages; never over her
-   body, never a speech bubble) ---------- */
-.crystal-caption{
-  position:absolute; z-index:2; width:min(92%,620px);
-  background:rgba(255,255,255,.95); color:var(--ink);
-  font-weight:700; font-size:clamp(12.5px,1.95cqh,15px); line-height:1.32;
-  text-align:center; border-radius:12px; padding:6px 12px;
-  box-shadow:0 3px 0 rgba(0,0,0,.18);
-  transition:opacity .25s ease;
-}
-.crystal-caption.bump{animation:capIn .3s ease;}
-@keyframes capIn{from{opacity:.15} to{opacity:1}}
-html[data-crystal="off"] .crystal-caption{display:none;}
 
 /* ---------- plans: mobile plan picker + height tiers ---------- */
 .plan-picker{display:none;}
@@ -407,10 +300,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .plan .facts{font-size:11.8px; line-height:1.42;}
 }
 @media (max-height:660px){
-  .crystal-float.walk .crystal-actor{height:13.5cqh; min-height:74px; bottom:34%;}
-  .crystal-float.walk .crystal-tap{height:13.5cqh; min-height:74px; bottom:34%;}
-  .crystal-float.walk .floor-shadow{bottom:33.3%;}
-  .crystal-float.walk .crystal-caption{top:calc(66% + 6px);}
   .billing-toggle button{min-height:40px; padding:6px 16px;}
   .plan .price{font-size:32px;}
   .plan ul li{font-size:13px;}
@@ -427,10 +316,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .ws-side{flex-direction:column; flex-wrap:nowrap; align-items:stretch; justify-content:flex-start; min-width:92px;}
   .ws-words{flex-direction:column; flex-wrap:nowrap; justify-content:flex-start;}
   .ws-words li{font-size:11.5px; padding:3px 6px;}
-}
-@media (max-height:740px){
-  .crystal-float.stand .crystal-actor{height:12cqh; min-height:70px;}
-  .crystal-float.stand .crystal-tap{height:12cqh; min-height:70px;}
 }
 .chip-btn{border:0; font:inherit; cursor:pointer; text-align:center;
   transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
@@ -451,8 +336,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .plan .soon{font-size:11.5px;}
 }
 @media (max-height:740px){
-  .crystal-float.walk .crystal-actor{height:12.5cqh; min-height:70px;}
-  .crystal-float.walk .crystal-tap{height:12.5cqh; min-height:70px;}
   .stage-create .band small{display:none;}
   .chipgrid .chip{padding:.55cqh 10px; font-size:12.5px;}
   .plan .facts{font-size:11.5px; line-height:1.38;}
@@ -462,14 +345,8 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .legal{font-size:10px; line-height:1.3; padding:3px 8px calc(3px + env(safe-area-inset-bottom,0px));}
 }
 
-/* ---------- Crystal bits: crooked letter, sway, spin, confetti, paddles ---------- */
+/* ---------- crooked letter + paddles ---------- */
 .crooked{display:inline-block; transform:rotate(5deg); transition:transform .45s ease;}
-.crooked.fixed{transform:rotate(0deg);}
-.crystal-float.stand .crystal-actor .flipper{animation:sway 5.5s ease-in-out infinite alternate; transform-origin:50% 100%;}
-@keyframes sway{from{transform:rotate(-1.1deg)} to{transform:rotate(1.1deg)}}
-.crystal-actor.spin .bob{animation:none; transition:transform .85s cubic-bezier(.3,.7,.4,1); transform:rotate(360deg);}
-.confetti-bit{position:absolute; top:-12px; width:7px; height:11px; border-radius:2px; z-index:3; pointer-events:none; animation:confetti-fall 2.3s ease-in forwards;}
-@keyframes confetti-fall{to{transform:translateY(150px) rotate(560deg); opacity:0;}}
 .paddle{
   display:inline-flex; align-items:center; background:#fff; color:var(--ink);
   font-weight:900; font-size:12px; letter-spacing:.07em; padding:5px 11px;
@@ -481,7 +358,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 .opt-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;}
 .opt-head .paddle{transform:rotate(-3deg);}
 @media (prefers-reduced-motion: reduce){
-  .crystal-float.stand .crystal-actor .flipper{animation:none;}
   .crooked{transition:none;}
 }
 
@@ -499,11 +375,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .chipgrid .chip{padding:.55cqh 10px; font-size:12.5px;}
   .stage-create .band small{display:none;}
 }
-@media (max-height:740px){
-  .crystal-float.stand .crystal-actor{height:11.5cqh; min-height:68px;}
-  .crystal-float.stand .crystal-tap{height:11.5cqh; min-height:68px;}
-  .crystal-caption{font-size:12px; padding:5px 10px;}
-}
 
 /* ---------- narrow phones: top bar breathing room ---------- */
 @media (max-width:560px){
@@ -511,24 +382,11 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .topbar{gap:6px;}
   .top-cluster{gap:6px;}
   .topbar .slot-back:empty{width:4px;}
-  .pill-crystal .pill{padding-right:8px;}
-}
-/* very narrow: the pill keeps her face + ON/OFF word + colour (her name stays
-   in the button's aria-label) so the wordmark never truncates */
-@media (max-width:480px){
-  .pill-crystal .pill-word{display:none;}
 }
 
 /* ---------- short frames (landscape phones): compact tier ----------
    Portrait is the primary frame; a turned phone must still fit whole. */
 @media (max-height:500px){
-  .crystal-float.walk .crystal-actor{height:54px; min-height:54px; bottom:36%;}
-  .crystal-float.walk .crystal-tap{height:54px; min-height:54px; bottom:36%;}
-  .crystal-float.walk .floor-shadow{bottom:35.2%;}
-  .crystal-float.walk .crystal-caption{top:calc(64% + 4px);}
-  .crystal-float.stand .crystal-actor{height:54px; min-height:54px;}
-  .crystal-float.stand .crystal-tap{height:54px; min-height:54px;}
-  .crystal-caption{font-size:11.5px; padding:4px 9px;}
   .btn-gold{padding:10px 22px; font-size:15px;}
 }
 /* ---------- create showcase: phone-width trims (layout only) ----------
@@ -728,21 +586,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .gen-buy .proofline{font-size:12px;}
 }
 
-/* ---------- round-2 fit fixes (from the QA matrix) ---------- */
-/* door page on phones: Crystal's whole unit (body + caption) rides ~1.5%
-   higher so her caption clears the doors' price lines; on short phones
-   she is a touch smaller too — same top edge, feet higher */
-@media (max-width:480px){
-  .crystal-float.walk .crystal-actor{bottom:35.5%;}
-  .crystal-float.walk .crystal-tap{bottom:35.5%;}
-  .crystal-float.walk .floor-shadow{bottom:34.8%;}
-  .crystal-float.walk .crystal-caption{top:calc(64.5% + 6px); font-size:11.5px;}
-}
-@media (max-width:480px) and (max-height:740px){
-  .crystal-float.walk .crystal-actor{height:12cqh;}
-  .crystal-float.walk .crystal-tap{height:12cqh;}
-}
-/* play deck: slimmer Crystal + caption so the demo's own buttons stay clear */
 /* generator pages at phone widths: a little air back in every state */
 @media (max-width:920px){
   .gen-page .headline{font-size:clamp(24px,6cqh,34px);}
@@ -770,8 +613,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 }
 
 /* ---------- round-3 fit fixes ---------- */
-/* play demo on phones: the word-search side row keeps Crystal's corner
-   clear, and her deck caption rides 12px lower, above the deck nav */
 /* bingo on short phones: a slightly smaller card keeps its button clear */
 @media (max-width:920px) and (max-height:740px){
   .bingo-grid{max-width:252px; margin:0 auto;}
@@ -836,18 +677,11 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 /* demo page: the word-search panel flexes like it did in the deck, so
    fitWS can shrink the grid to the room the screen actually gives it */
 .page-col .ws-panel{flex:1 1 auto; min-height:0; width:100%; max-width:560px;}
-/* door caption on short phones: a hair smaller so it clears the prices */
-@media (max-width:480px) and (max-height:740px){
-  .crystal-float.walk .crystal-caption{font-size:11px; line-height:1.22;}
-}
 @media (min-width:920px) and (max-height:840px){
   .gen-buy{gap:6px;}
   .gen-buy .proofline{font-size:11.5px;}
 }
 
-@media (max-width:480px){
-  .crystal-float.walk .crystal-caption{top:calc(64.5% + 3px); padding-top:4px; padding-bottom:4px;}
-}
 
 /* ---------- round-6 fit fixes: gen pages fit by construction ---------- */
 .gen-demo{overflow:hidden;}
@@ -866,7 +700,6 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .gen-card{font-size:13.5px; line-height:1.35;}
 }
 @media (max-width:620px) and (max-height:740px){
-  .gen-list{padding-bottom:15.5cqh;}
   .gen-title{font-size:20px;}
   .gen-title::after{content:" \2192";}
   .gen-card{font-size:12px; line-height:1.3; padding:.7cqh 10px;}
@@ -876,13 +709,11 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .sheet-panel .demo-status{display:none;}
 }
 
-/* ---------- round-7: caption reserve band + small-screen compaction ---------- */
-.gen-page{padding-bottom:64px;}
+/* ---------- round-7: small-screen compaction ---------- */
 @media (max-width:920px){
   .gen-page .chipgrid{display:none;}
 }
 @media (max-width:620px){
-  .crystal-float.stand .crystal-caption{width:min(74vw,470px); font-size:12px;}
   .gen-buy .plan{padding:12px 14px; gap:6px;}
   .gen-buy .plan ul li{font-size:12px;}
   .gen-buy .plan .buy{padding-top:9px; padding-bottom:9px;}
@@ -1037,7 +868,7 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .gen-buy .plan .facts{font-size:10px;}
 }
 /* ---------- topbar: nothing in the bar may be squeezed ---------- */
-.btn-back,.pill-crystal,.btn-mute{flex:0 0 auto;}
+.btn-back{flex:0 0 auto;}
 @media (max-width:480px){
   .topbar{gap:6px;}
   .screen-name{font-size:16px;}

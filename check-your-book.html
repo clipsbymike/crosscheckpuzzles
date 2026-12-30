@@ -12,13 +12,11 @@
 <meta property="og:title" content="CrossCheck — The Book Doctor">
 <meta property="og:description" content="Check Any Book: any puzzle book PDF, checked page by page and repaired. Broken puzzles fixed, missing answers added.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/check-your-book.html">
-<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
   .shell{--bar:#1e3a8a; --legalbg:#1e3a8a;}
-  .crystal-float.stand .crystal-actor{height:11.5cqh;}
 </style>
 </head>
 <body>
@@ -27,15 +25,7 @@
   <header class="topbar">
     <span class="slot-back"><a class="btn-back" href="create.html" aria-label="Back to the makers">← Makers</a></span>
     <div class="screen-name">CrossCheck <span class="check">Doctor</span></div>
-    <div class="top-cluster">
-      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
-        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
-      </button>
-      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
-        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
-        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
-      </button>
-    </div>
+    <div class="top-cluster" aria-hidden="true"></div>
   </header>
 
   <main class="stage stage-doctor">
@@ -90,40 +80,14 @@
     </div>
   </main>
 
-  <div class="crystal-float stand">
-    <div class="floor-shadow"></div>
-    <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
-      <span class="flipper"><span class="bob">
-        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
-        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
-      </span></span>
-    </div>
-    <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
-    <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
-  </div>
 
   <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
-<script>
-window.CCLines = {
-  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
-  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
-  doctorDone: "Check-up complete — 3 repairs, zero judgement. Ready to publish!",
-  secondThought: "Change your mind later? Cancel right in your account. No phone call, no guilt trip. I'll wave, that's all.",
-  extras: [
-    "Blue means the Doctor is in. Orange builds the books, blue checks them, pink teaches little hands, purple calls the bingo.",
-    "The Doctor reads books the way doctors read charts — every page, looking for the thing that's quietly wrong.",
-    "Bought a puzzle book somewhere else and it fell apart? No shame. Books come to the Doctor from everywhere.",
-    "One account, both doors, zero passwords written on sticky notes. We hope. Please don't. Be better than the sticky note."
-  ]
-};
-</script>
 <script src="site.js"></script>
 <script>
 (function(){
   "use strict";
-  var L = window.CCLines || {};
 
   /* ---------- pricing (Maker plan — the Doctor rides along) ---------- */
   var DATA = {
@@ -149,9 +113,6 @@ window.CCLines = {
     bt.querySelectorAll("[data-billing]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
     paint(b.getAttribute("data-billing"));
   });
-  document.querySelectorAll("[data-buy]").forEach(function(btn){
-    btn.addEventListener("click", function(){ if(L.secondThought) CCCaption.flash(L.secondThought, 7000); });
-  });
 
   /* ---------- the check-up demo: a sample book, examined live ---------- */
   var items = document.querySelectorAll("#checkList li");
@@ -172,14 +133,12 @@ window.CCLines = {
         if(i === items.length - 1){
           stamp.classList.add("show");
           status.textContent = "Check-up complete — 214 pages, 3 repairs, ready to publish. Your book gets the same treatment.";
-          if(L.doctorDone) CCCaption.flash(L.doctorDone, 7000);
         }
       }, reduced ? 0 : 420 * (i + 1));
       timers.push(t);
     });
   });
 
-  if (window.CCCaption) CCCaption.setContext("The Doctor is in — any puzzle book checked page by page, then repaired.");
 })();
 </script>
 </body>

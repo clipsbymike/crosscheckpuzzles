@@ -12,8 +12,7 @@
 <meta property="og:title" content="CrossCheck Puzzles — Play Puzzles or Make Puzzle Books">
 <meta property="og:description" content="Two doors, one roof: play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/">
-<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
-<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -103,15 +102,7 @@
   <header class="topbar">
     <span class="slot-back" aria-hidden="true"></span>
     <div class="screen-name">Cross<span class="check">Chec<span class="crooked">k</span></span> Puzzles</div>
-    <div class="top-cluster">
-      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
-        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
-      </button>
-      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
-        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
-        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
-      </button>
-    </div>
+    <div class="top-cluster" aria-hidden="true"></div>
   </header>
 
   <main class="doors">
@@ -152,37 +143,10 @@
     </a>
   </main>
 
-  <div class="crystal-float walk">
-    <div class="floor-shadow" style="left:50%"></div>
-    <div class="crystal-actor" id="crystalActor" data-mode="walk" style="left:50%">
-      <span class="flipper"><span class="bob">
-        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
-        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
-      </span></span>
-    </div>
-    <button class="crystal-tap" id="crystalTap" type="button" style="left:50%" aria-label="Crystal — tap to pause her routine"></button>
-    <div class="crystal-caption" id="crystalCaption" role="status" style="left:50%; visibility:hidden"></div>
-  </div>
 
   <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
-<script>
-window.CCLines = {
-  playPitch: "Hi, I'm Crystal — welcome to CrossCheck Puzzles! This side's for playing: nine puzzle games built for your touchscreen — three fresh ones free every day.",
-  booksPitch: "Now this side makes books. Thirteen kinds of puzzles, proper large print, ready to sell on Amazon — every book checked before it ships.",
-  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
-  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
-  stillDeciding: "Still deciding? Take your time. I've walked this floor nine hundred times today. What's one more?",
-  checkAnyBook: "Bought a puzzle book somewhere else and it smells funny? Bring it here. We'll check it. Gently. Mostly gently.",
-  rainyDay: "Rainy day? Puzzle day. Sunny day? Also puzzle day. I'm not a meteorologist, I'm an enthusiast.",
-  lateNight: "Up late? The puzzles don't judge. I might, a little, but only because I care.",
-  winter: "Snowed in? Perfect. The puzzles were built for exactly this. The shoveling, you're on your own.",
-  brainWarmth: "A puzzle a day keeps the cobwebs away. That's not medical advice, that's just grandma wisdom. Grandmas are undefeated.",
-  lastWord: "Whichever door you pick, I'll be around. It's my floor. I have seniority.",
-  goodbye: "Thanks for stopping by! Come back tomorrow — I walk this floor either way, might as well have an audience."
-};
-</script>
 <script src="site.js"></script>
 </body>
 </html>
