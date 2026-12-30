@@ -28,5 +28,18 @@ window.CROSSCHECK_CONFIG = {
     bundleMonthly: "",  // Stripe checkout link — paste during the checkout-wiring step
     bundleYearly: ""    // Stripe checkout link — paste during the checkout-wiring step
   },
+  // CrossCheck Pocket's public door. The three Daily Three doors on
+  // daily.html build their links from this ONE value:
+  //   baseUrl + "?daily=wordsearch"   (slot 0)
+  //   baseUrl + "?daily=scramble"     (slot 1)
+  //   baseUrl + "?daily=missingvowel" (slot 2)
+  // PENDING MIKE'S FLIP (2026-12-30): Pocket has no public link yet.
+  // To switch the doors on: open the CrossCheck Pocket space, open
+  // "Share link", publish the public link, copy its URL and paste it
+  // between the quotes below. Until then baseUrl stays EMPTY and the
+  // daily doors fall back to the Pocket plans page — never a dead link.
+  pocket: {
+    baseUrl: "" // <-- paste Pocket's published public-link URL here
+  },
   contactEmail: "spacemonkey.21.1982@gmail.com"
 };
