@@ -33,13 +33,13 @@ window.CROSSCHECK_CONFIG = {
   //   baseUrl + "?daily=wordsearch"   (slot 0)
   //   baseUrl + "?daily=scramble"     (slot 1)
   //   baseUrl + "?daily=missingvowel" (slot 2)
-  // PENDING MIKE'S FLIP (2026-12-30): Pocket has no public link yet.
-  // To switch the doors on: open the CrossCheck Pocket space, open
-  // "Share link", publish the public link, copy its URL and paste it
-  // between the quotes below. Until then baseUrl stays EMPTY and the
-  // daily doors fall back to the Pocket plans page — never a dead link.
+  // LIVE (2026-12-30): Mike published Pocket's public Share link on
+  // 2026-12-30 and its URL is pasted below, so the three Daily Three
+  // doors now open the real Pocket app. (Before the flip, baseUrl
+  // stayed EMPTY and the daily doors fell back to the Pocket plans
+  // page — never a dead link.)
   pocket: {
-    baseUrl: "" // <-- paste Pocket's published public-link URL here
+    baseUrl: "https://muse.ai/s/crosscheck-pocket-hl72dnxsaxnxkxx/MdZZ4BCI-n7Oze0GLGkpC1IXfdWxbqJa7fQo-c8ey5U" // Pocket's published public-link URL (live 2026-12-30)
   },
   contactEmail: "spacemonkey.21.1982@gmail.com"
 };
