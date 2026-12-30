@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
+  body{--doorbg:#0b5c2a;}
   .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
   .page-col h1{font-size:21px;}
   .page-col{gap:8px;}
@@ -53,7 +54,7 @@
     <div class="page-col">
       <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period">
         <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-        <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save up to 33%</span></button>
+        <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
       </div>
       <div class="plan-picker" id="planPicker" role="group" aria-label="Choose a plan">
         <button type="button" data-plan="pocket" aria-pressed="true">Pocket</button>
@@ -69,7 +70,7 @@
             <li>Fresh checked puzzles</li>
             <li>Saves your place</li>
           </ul>
-          <button class="buy" type="button" data-buy>Go unlimited</button>
+          <button class="buy" type="button" data-buy>Buy Pocket</button>
           <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
           <div class="soon">Checkout opens soon — no payment is taken today.</div>
           <p class="facts" data-facts></p>
@@ -84,17 +85,12 @@
             <li>One account, both doors</li>
             <li>Publish-Gate checked</li>
           </ul>
-          <button class="buy" type="button" data-buy>Get both doors</button>
+          <button class="buy" type="button" data-buy>Buy both doors</button>
           <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
           <div class="soon">Checkout opens soon — no payment is taken today.</div>
           <p class="facts" data-facts></p>
         </article>
       </div>
-      <div class="guarantee">
-        <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#0e7a38"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><b>30-day money-back guarantee</b><small>First payment, one email, refunded. Prices in Canadian dollars, plus GST/HST where it applies. No other fees. Ever.</small></div>
-      </div>
-      <span class="proofline">Publish-Gate checked — 13 generators · 0 failures · Proof report CC-CBA02DCA-027</span>
     </div>
   </main>
 
@@ -110,15 +106,15 @@
   var DATA = {
     pocket: {
       monthly: {price:"$4.99", per:"/month", save:"",
-        facts:"$4.99 CAD every month, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
-      yearly: {price:"$39.99", per:"/year", save:"That's $3.33 a month, billed yearly — you save 33%.",
-        facts:"$39.99 CAD/year, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
+        facts:"Billed $4.99/mo — renews at $4.99.\nCancel anytime — in your account, no call, no email."},
+      yearly: {price:"$39.99", per:"/year", save:"Save $19.89 vs monthly",
+        facts:"Billed $39.99/yr — renews at $39.99.\nCancel anytime — in your account.\nRenewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days."}
     },
     bundle: {
-      monthly: {price:"$12.99", per:"/month", was:"Separately <s>$15.98/mo</s>", save:"You save $2.99/mo (19%).",
-        facts:"$12.99 CAD every month for both doors, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
-      yearly: {price:"$119.99", per:"/year", was:"Separately <s>$149.98/yr</s>", save:"You save $29.99/yr (20%).",
-        facts:"$119.99 CAD/year, both doors, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
+      monthly: {price:"$12.99", per:"/month", was:"Separately <s>$15.98/mo</s>", save:"Save $2.99/mo",
+        facts:"Billed $12.99/mo — renews at $12.99.\nCancel anytime — in your account, no call, no email."},
+      yearly: {price:"$119.99", per:"/year", was:"Separately <s>$149.98/yr</s>", save:"Save $29.99/yr",
+        facts:"Billed $119.99/yr — renews at $119.99.\nCancel anytime — in your account.\nRenewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days."}
     }
   };
   var billing = "monthly";

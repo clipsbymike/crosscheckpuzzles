@@ -16,16 +16,12 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
+  body{--doorbg:#0b5c2a;}
   .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
-  .daily-door{margin-top:1.2cqh;}
-  /* short phones: same words, tighter sizes so all three doors,
-     the explainer and the plans door fit one screen */
+  .stage-play .headline{font-size:clamp(27px,4.6cqh,38px);}
   @media (max-height:740px){
-    .stage-play .headline{font-size:29px;}
-    .stage-play .lede{font-size:13.5px; padding:.9cqh 12px;}
-    .stage-play .band{padding:1cqh 13px; font-size:15px;}
-    .stage-play .band small{display:none;}
-    .stage-play .btn-gold{padding:10px 22px; font-size:15px;}
+    .stage-play .headline{font-size:26px;}
+    .dest-line{font-size:11.5px;}
   }
 </style>
 </head>
@@ -40,22 +36,38 @@
 
   <main class="stage stage-play">
     <div class="page-col">
-      <span class="chip"><b>Free every day</b> — same three for everyone, new at midnight. <span id="todayLine"></span></span>
-      <p class="lede">The Daily Three live in CrossCheck Pocket. Pick today's puzzle and you land right on it — locked for the day, so it plays as it lies. Finish one and that type's streak starts counting.</p>
+      <h1 class="headline">Today's Puzzles</h1>
+      <div class="support-bar">
+        <span class="sdate" id="todayLine" data-support-line data-alldone="All three done">Today</span>
+        <span class="today-segs" data-segs aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span></span>
+      </div>
+      <p class="dest-line" data-support-line data-alldone="New puzzles at midnight, your time">In Pocket — tap a door, land on the puzzle</p>
 
-      <a class="band band-green daily-door" data-daily="wordsearch" href="play-plans.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">WORD SEARCH</span>Daily One — Word Search
-        <small>Today's shared word search, free in Pocket. Same grid for everyone until midnight.</small>
+      <a class="ddoor" data-daily="wordsearch" data-daily-door href="play-plans.html" style="--dc:#0b5c2a" aria-label="Daily one — word search, free in Pocket">
+        <span class="motif" aria-hidden="true"><span class="mb"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
+        <span class="dbody">
+          <span class="dname">Word Search</span>
+          <span class="dstatus" data-dstatus="wordsearch">Play · Free</span>
+        </span>
       </a>
-      <a class="band band-green daily-door" data-daily="scramble" href="play-plans.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">WORD SCRAMBLE</span>Daily Two — Word Scramble
-        <small>Today's shared scramble, free in Pocket. Unscramble it before the day turns.</small>
+      <a class="ddoor" data-daily="scramble" data-daily-door href="play-plans.html" style="--dc:#9a3f00" aria-label="Daily two — word scramble, free in Pocket">
+        <span class="motif" aria-hidden="true"><span class="big-letters">WROD</span></span>
+        <span class="dbody">
+          <span class="dname">Word Scramble</span>
+          <span class="dstatus" data-dstatus="scramble">Play · Free</span>
+        </span>
       </a>
-      <a class="band band-green daily-door" data-daily="missingvowel" href="play-plans.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">MISSING VOWEL</span>Daily Three — Missing Vowel
-        <small>Today's shared saying with the vowels gone, free in Pocket. Bring them back.</small>
+      <a class="ddoor" data-daily="missingvowel" data-daily-door href="play-plans.html" style="--dc:#9d1457" aria-label="Daily three — missing vowel, free in Pocket">
+        <span class="motif" aria-hidden="true"><span class="big-letters" style="letter-spacing:.03em">B_N_N_</span></span>
+        <span class="dbody">
+          <span class="dname">Missing Vowel</span>
+          <span class="dstatus" data-dstatus="missingvowel">Play · Free</span>
+        </span>
       </a>
 
       <p class="lede" id="doorNote" hidden>The Pocket doors open the moment Pocket's public link switches on — until then, these doors take you to Pocket's plans.</p>
 
-      <a class="btn-gold" href="play-plans.html">Pocket plans</a>
+      <a class="plans-strip strip-light" href="play-plans.html">Pocket plans <span aria-hidden="true">★</span> 30-day guarantee</a>
     </div>
   </main>
 
@@ -67,9 +79,14 @@
 <script>
 (function(){
   "use strict";
-  var now = new Date();
-  document.getElementById("todayLine").textContent =
-    now.toLocaleDateString("en-CA", {weekday:"long", month:"long", day:"numeric"}) + ".";
+  /* Date in words on the supporting line — unless all three doors are
+     done, when site.js flips the line to the all-done state instead. */
+  var doneCount = 0;
+  try{ doneCount = window.CCDaily ? window.CCDaily.render() : 0; }catch(e){ doneCount = 0; }
+  if(doneCount < 3){
+    document.getElementById("todayLine").textContent =
+      new Date().toLocaleDateString("en-CA", {weekday:"long", month:"long", day:"numeric"});
+  }
 
   /* The three doors point at the REAL Pocket daily for their type.
      The Pocket base URL lives in ONE place — config.js
@@ -82,7 +99,7 @@
     base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
   }catch(e){ base = ""; }
   base = String(base).replace(/\s+$/, "");
-  var doors = document.querySelectorAll(".daily-door[data-daily]");
+  var doors = document.querySelectorAll(".ddoor[data-daily]");
   if(base){
     doors.forEach(function(a){
       var type = a.getAttribute("data-daily");

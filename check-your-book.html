@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
+  body{--doorbg:#1e3a8a;}
   .shell{--bar:#1e3a8a; --legalbg:#1e3a8a;}
 </style>
 </head>
@@ -53,7 +54,7 @@
         <div class="gen-buy">
           <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period">
             <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-            <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save 17%</span></button>
+            <button type="button" data-billing="yearly" aria-pressed="false">Yearly</button>
           </div>
           <div class="plans single">
             <article class="plan" id="makerCard">
@@ -65,17 +66,12 @@
                 <li>Repairs included</li>
                 <li>All 13 book generators too</li>
               </ul>
-              <button class="buy" type="button" data-buy>Start checking books</button>
+              <button class="buy" type="button" data-buy>Buy Maker</button>
           <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
               <div class="soon">Checkout opens soon — no payment is taken today.</div>
               <p class="facts" data-facts></p>
             </article>
           </div>
-          <div class="guarantee">
-            <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#1e3a8a"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>30-day money-back guarantee</b><small>First payment, one email, refunded. Prices in Canadian dollars, plus GST/HST where it applies. No other fees. Ever.</small></div>
-          </div>
-          <span class="proofline">Included in every Maker plan — check books from any publisher, not just ours.</span>
         </div>
       </div>
     </div>
@@ -93,9 +89,9 @@
   /* ---------- pricing (Maker plan — the Doctor rides along) ---------- */
   var DATA = {
     monthly: {price:"$10.99", per:"/month", save:"",
-      facts:"$10.99 CAD every month, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
-    yearly: {price:"$109.99", per:"/year", save:"That's $9.17 a month, billed yearly — you save 17%.",
-      facts:"$109.99 CAD/year, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
+      facts:"Billed $10.99/mo — renews at $10.99.\nCancel anytime — in your account, no call, no email."},
+    yearly: {price:"$109.99", per:"/year", save:"Save $21.89 vs monthly",
+      facts:"Billed $109.99/yr — renews at $109.99.\nCancel anytime — in your account.\nRenewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days."}
   };
   var card = document.getElementById("makerCard");
   function paint(billing){

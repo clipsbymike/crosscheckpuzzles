@@ -3,97 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>CrossCheck Puzzles — Play Puzzles or Make Puzzle Books</title>
-<meta name="description" content="Two doors, one roof: play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
+<title>CrossCheck Puzzles — Play Free Puzzles or Make Puzzle Books</title>
+<meta name="description" content="Play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
 <link rel="canonical" href="https://crosscheckpuzzles.com/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CrossCheck Puzzles">
-<meta property="og:title" content="CrossCheck Puzzles — Play Puzzles or Make Puzzle Books">
-<meta property="og:description" content="Two doors, one roof: play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
+<meta property="og:title" content="CrossCheck Puzzles — Play Free Puzzles or Make Puzzle Books">
+<meta property="og:description" content="Nine touch puzzle games with three free every day, or make print-ready puzzle books with thirteen checked generators.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/">
 <meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  .shell{--bar:linear-gradient(90deg,#0b5c2a 0 50%,#9a3f00 50% 100%); --legalbg:#173a5e;}
-  .doors{position:relative; display:flex; min-height:0;}
-  .door{
-    flex:1 1 0; min-width:0; position:relative; overflow:hidden;
-    display:flex; flex-direction:column; align-items:center; text-align:center;
-    text-decoration:none; color:var(--ink);
-    padding:2.2cqh 10px 2cqh; gap:1.5cqh;
-    transition:filter .22s ease;
-  }
-  .door:active{filter:brightness(1.06);}
-  @media (max-width:480px){
-    .door .door-price{font-size:19px; line-height:1.15;}
-    .door .door-price small{font-size:10px; margin-top:1px;}
-    .door .btn-gold{padding-top:9px; padding-bottom:9px;}
-  }
-  .door-play{background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 52%, var(--green-dark) 100%); --d1:#0e7a38; --d2:#0b5c2a; --d3:#073f1d;}
-  .door-create{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 52%, var(--orange-dark) 100%); --d1:#c25100; --d2:#9a3f00; --d3:#6e2d00;}
-  .divider{flex:0 0 8px; background:linear-gradient(90deg,#dfe7ec,#ffffff 45%,#ffffff 55%,#dfe7ec); box-shadow:0 0 14px rgba(23,58,94,.35); z-index:3;}
-  .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.15);
-    box-shadow:inset -6px -8px 14px rgba(255,255,255,.22), inset 4px 6px 10px rgba(255,255,255,.3); pointer-events:none;}
-  .door-kicker{
-    font-weight:900; text-transform:uppercase; letter-spacing:2px; font-size:12.5px;
-    background:rgba(255,255,255,.92); color:var(--ink);
-    padding:5px 14px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.16);
-  }
-  .door-title{
-    font-family:var(--display); font-weight:600; color:var(--ink);
-    font-size:clamp(28px,8.6vw,52px); line-height:1.07; letter-spacing:-.01em;
-    text-wrap:balance; max-width:13ch;
-    display:flex; align-items:center; min-height:3.2em;
-    /* chunky 3D bubble depth: straight-down extrusion stack in the door's own
-       field colour, deepened step by step (wave4c craft) */
-    text-shadow:0 1px 0 var(--d1), 0 2px 0 var(--d1), 0 3px 0 var(--d2), 0 4px 0 var(--d2), 0 5px 0 var(--d3), 0 6px 0 var(--d3), 0 10px 14px rgba(10,25,45,.35);
-  }
-  .door-hooks{list-style:none; display:flex; flex-direction:column; gap:1.1cqh; align-items:center; width:100%;}
-  .door-hooks li{
-    background:rgba(255,255,255,.95); color:var(--ink); font-weight:700;
-    font-size:clamp(13px,1.9cqh,17px); line-height:1.25;
-    padding:.95cqh 13px; border-radius:999px; box-shadow:0 3px 0 rgba(0,0,0,.16);
-    max-width:34ch;
-  }
-  .door-hooks li b{font-weight:900;}
-  .door-play .door-hooks li b{color:var(--green-dark);}
-  .door-create .door-hooks li b{color:var(--orange-dark);}
-  .door-foot{margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:1.3cqh;}
-  .door-price{
-    font-family:var(--display); font-weight:600; color:var(--ink);
-    font-size:clamp(28px,7vw,36px); line-height:1; white-space:nowrap;
-    text-shadow:0 2px 0 rgba(255,255,255,.3);
-  }
-  .door-price small{display:block; font-family:var(--body); font-weight:800; font-size:12.5px; margin-top:5px; letter-spacing:.02em;}
-  @media (max-width:560px){
-    .door{padding-left:7px; padding-right:7px; gap:1.1cqh;}
-    .door-hooks li{max-width:23ch;}
-    /* the price line may wrap at the "·" on phone widths — nowrap here was a
-       min-content bomb that blew the shell's grid column out to 538px */
-    .door-price{font-size:clamp(20px,5.8vw,26px); white-space:normal; line-height:1.18;}
-    .door-price small{margin-top:3px; font-size:11.5px;}
-    /* measured at 360x640: door content ran 22-44px past the doors row
-       (hook chips wrap to 3 lines at this width) — tighter type, same words */
-    .door-title{font-size:25px; min-height:2.9em;}
-    .door-hooks li{font-size:12px; line-height:1.22; padding:.6cqh 10px;}
-    .door-foot{gap:.9cqh;}
-  }
-  @media (max-height:660px){
-    .door-title{min-height:2.6em;}
-    .door-hooks li{padding-top:.45cqh; padding-bottom:.45cqh;}
-  }
-  @media (max-height:500px){
-    .door{padding-top:1.2cqh; padding-bottom:1.2cqh; gap:.9cqh;}
-    .door-kicker{font-size:11px; padding:3px 11px;}
-    .door-title{font-size:23px; min-height:2.15em;}
-    .door-hooks{gap:.7cqh;}
-    .door-hooks li{font-size:11.5px; padding:.5cqh 10px; line-height:1.2;}
-    .door-foot{gap:.8cqh;}
-    .door-price{font-size:20px;}
-    .door-price small{font-size:10.5px; margin-top:2px;}
-  }
+  body{--doorbg:#0d2138;}
+  .shell{--bar:#0d2138; --legalbg:#0d2138;}
 </style>
 </head>
 <body>
@@ -105,48 +29,125 @@
     <div class="top-cluster"></div>
   </header>
 
-  <main class="doors">
-    <a class="door door-play" href="play.html" aria-label="I just want to play — CrossCheck Pocket">
-      <span class="bubble" style="width:11cqh;height:11cqh;top:5%;left:7%;"></span>
-      <span class="bubble" style="width:5.5cqh;height:5.5cqh;top:19%;right:9%;"></span>
-      <span class="bubble" style="width:7cqh;height:7cqh;bottom:26%;left:4%;"></span>
-      <span class="door-kicker">Play</span>
-      <span class="door-title">I just want to play</span>
-      <ul class="door-hooks">
-        <li><b>9 touch games</b> — phone or tablet</li>
-        <li><b>Daily Three free</b> — fresh every day</li>
-        <li>Checked, no repeats, saves place</li>
-      </ul>
-      <span class="door-foot">
-        <span class="door-price">$4.99/mo · $39.99/yr<small>Pocket — play all you want</small></span>
-        <span class="btn-gold">Play →</span>
-      </span>
-    </a>
+  <main class="stage stage-launch">
+    <div class="launch-col">
 
-    <div class="divider" aria-hidden="true"></div>
+      <div class="launch-head">
+        <span class="lh-name">Today's puzzles <span class="star">★</span> Free</span>
+        <span class="today-segs" data-segs aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span></span>
+      </div>
+      <div class="dtile-row">
+        <a class="dtile" data-daily="wordsearch" data-daily-door href="daily.html" style="--dc:#0b5c2a" aria-label="Daily word search — play free in Pocket">
+          <span class="motif" aria-hidden="true"><span class="mb"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
+          <span class="dname">Word Search</span>
+          <span class="dstatus" data-dstatus="wordsearch">Play · Free</span>
+        </a>
+        <a class="dtile" data-daily="scramble" data-daily-door href="daily.html" style="--dc:#9a3f00" aria-label="Daily word scramble — play free in Pocket">
+          <span class="motif" aria-hidden="true"><span class="big-letters">WROD</span></span>
+          <span class="dname">Word Scramble</span>
+          <span class="dstatus" data-dstatus="scramble">Play · Free</span>
+        </a>
+        <a class="dtile" data-daily="missingvowel" data-daily-door href="daily.html" style="--dc:#9d1457" aria-label="Daily missing vowel — play free in Pocket">
+          <span class="motif" aria-hidden="true"><span class="big-letters">B_N_N_</span></span>
+          <span class="dname">Missing Vowel</span>
+          <span class="dstatus" data-dstatus="missingvowel">Play · Free</span>
+        </a>
+      </div>
 
-    <a class="door door-create" href="create.html" aria-label="I want to create my own books — the CrossCheck puzzle book generator">
-      <span class="bubble" style="width:9cqh;height:9cqh;top:7%;right:8%;"></span>
-      <span class="bubble" style="width:5cqh;height:5cqh;top:24%;left:10%;"></span>
-      <span class="bubble" style="width:7.5cqh;height:7.5cqh;bottom:24%;right:5%;"></span>
-      <span class="door-kicker">Create</span>
-      <span class="door-title">I want to create my own books</span>
-      <ul class="door-hooks">
-        <li><b>13 generators</b> build whole books</li>
-        <li><b>Print-ready for KDP</b> — real large print</li>
-        <li>Every book Publish-Gate checked before export</li>
-      </ul>
-      <span class="door-foot">
-        <span class="door-price">$10.99/mo · $109.99/yr<small>The CrossCheck book generator</small></span>
-        <span class="btn-gold">Make books →</span>
-      </span>
-    </a>
+      <div class="launch-head">
+        <span class="lh-name">All nine games</span>
+      </div>
+      <div class="tile-grid">
+        <a class="gtile" href="play.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
+          <span class="glabel">Word Search</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#2563eb;--ledge:#1a46ad" aria-label="Crossword — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
+          <span class="glabel">Crossword</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#7c3aed;--ledge:#5b21b6" aria-label="Cryptogram — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
+          <span class="glabel">Cryptogram</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#ff6a00;--ledge:#cc5200" aria-label="Word Scramble — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gtxt">WROD</span></span>
+          <span class="glabel">Word Scramble</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#0ea5a4;--ledge:#0b7c7b" aria-label="Maze — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="2" y="2" width="26" height="26"/><path d="M2 10h9v9h9"/><path d="M20 2v9h8"/><path d="M11 28V19"/></svg></span></span>
+          <span class="glabel">Maze</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#e84393;--ledge:#bc2a6f" aria-label="Missing Vowel — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
+          <span class="glabel">Missing Vowel</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#6366f1;--ledge:#484ac4" aria-label="Number Search — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
+          <span class="glabel">Number Search</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#c2512f;--ledge:#9a3d21" aria-label="Hangman — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 27V4h15"/><path d="M21 4v4.5"/><circle cx="21" cy="11.5" r="3"/><path d="M21 14.5V21"/><path d="M21 21l-3.4 4.4M21 21l3.4 4.4"/><path d="M2.5 27h9"/></svg></span></span>
+          <span class="glabel">Hangman</span>
+        </a>
+        <a class="gtile" href="play.html" style="--face:#0e7c9c;--ledge:#0a5d77" aria-label="Sudoku — all games in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>5</i><i></i><i>3</i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></span></span>
+          <span class="glabel">Sudoku</span>
+        </a>
+      </div>
+
+      <div class="launch-head">
+        <span class="lh-name">Make your own books</span>
+      </div>
+      <div class="ctile-row">
+        <a class="ctile" href="puzzle-book-generator.html" style="--face:#ff6a00;--ledge:#cc5500" aria-label="The Puzzle Press — make print-ready puzzle books">
+          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#173a5e" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/></svg></span></span>
+          <span class="clabel">The Puzzle Press</span>
+        </a>
+        <a class="ctile" href="check-your-book.html" style="--face:#2563eb;--ledge:#124bc7" aria-label="The Book Doctor — check and repair any puzzle book">
+          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#173a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 13.5l2 2 3.5-4.5"/></svg></span></span>
+          <span class="clabel">The Book Doctor</span>
+        </a>
+        <a class="ctile" href="handwriting-worksheets.html" style="--face:#e84393;--ledge:#d51a75" aria-label="Little Letters — handwriting worksheets">
+          <span class="cover" aria-hidden="true"><span class="ctxt">Aa</span></span>
+          <span class="clabel">Little Letters</span>
+        </a>
+        <a class="ctile" href="bingo-card-maker.html" style="--face:#7c3aed;--ledge:#5c14d8" aria-label="Bingo Bonanza — custom bingo cards">
+          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="#173a5e" aria-hidden="true"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1" fill="#e3a008"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></svg></span></span>
+          <span class="clabel">Bingo Bonanza</span>
+        </a>
+      </div>
+
+      <a class="plans-strip" href="play-plans.html">See plans <span aria-hidden="true">★</span> 30-day guarantee</a>
+
+    </div>
   </main>
-
 
   <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
+<script src="config.js"></script>
 <script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* The three Daily tiles point at the REAL Pocket daily for their
+     type, built from config.js pocket.baseUrl — the same wiring as
+     daily.html. While the base URL is empty the tiles keep their
+     fallback href to the Daily screen (which itself falls back to
+     the Pocket plans page) — never a dead link, never a guessed URL. */
+  var base = "";
+  try{
+    base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
+  }catch(e){ base = ""; }
+  base = String(base).replace(/\s+$/, "");
+  if(base){
+    document.querySelectorAll("[data-daily]").forEach(function(a){
+      var type = a.getAttribute("data-daily");
+      a.setAttribute("href", base + (base.indexOf("?") === -1 ? "?" : "&") + "daily=" + type);
+    });
+  }
+})();
+</script>
 </body>
 </html>

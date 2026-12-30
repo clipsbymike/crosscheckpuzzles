@@ -16,17 +16,14 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
+  body{--doorbg:#0b5c2a;}
   .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
-  /* short phones: headline, lede, chips, band and BOTH doors must fit —
-     same words, tighter sizes (measured overflow at 375x667) */
+  .stage-play .headline{font-size:clamp(27px,4.6cqh,38px);}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
   @media (max-height:740px){
-    .stage-play .headline{font-size:29px;}
-    .stage-play .lede{font-size:13.5px; padding:.9cqh 12px;}
-    .stage-play .chipgrid{gap:.6cqh;}
-    .stage-play .chipgrid .chip{font-size:12.5px; padding:.5cqh 10px;}
+    .stage-play .headline{font-size:26px;}
     .stage-play .band{padding:1cqh 13px; font-size:15px;}
     .stage-play .band small{display:none;}
-    .stage-play .btn-gold{padding:10px 22px; font-size:15px;}
   }
 </style>
 </head>
@@ -41,25 +38,77 @@
 
   <main class="stage stage-play">
     <div class="page-col">
-      <h1 class="headline">Your puzzles.<br>Your poc<span class="crooked">k</span>et.</h1>
-      <p class="lede">Nine touch puzzle games built for phones and tablets — every puzzle checked before you ever see it. No repeats, no broken boards.</p>
-      <div class="chipgrid">
-        <span class="chip">Word Search</span><span class="chip">Sudoku</span><span class="chip">Cryptogram</span>
-        <span class="chip">Crossword</span><span class="chip">Maze</span><span class="chip">Word Scramble</span>
-        <span class="chip">Hangman</span><span class="chip">Missing Vowel</span><span class="chip">Number Search</span>
-      </div>
-      <a class="band band-green" href="daily.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free every day
-        <small>Three fresh puzzles in CrossCheck Pocket, new at midnight. Finish today's before they vanish.</small>
+      <h1 class="headline">Nine games in your pocket</h1>
+      <a class="band band-green" href="daily.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free today
+        <small>New at midnight</small>
       </a>
-      <a class="btn-gold" href="play-demo.html">Play free demo</a>
-      <a class="btn-gold" href="play-plans.html">Pocket plans</a>
+      <div class="tile-grid tile-grid-lg">
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
+          <span class="glabel">Word Search</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#2563eb;--ledge:#1a46ad" aria-label="Crossword — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
+          <span class="glabel">Crossword</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#7c3aed;--ledge:#5b21b6" aria-label="Cryptogram — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
+          <span class="glabel">Cryptogram</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#ff6a00;--ledge:#cc5200" aria-label="Word Scramble — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gtxt">WROD</span></span>
+          <span class="glabel">Word Scramble</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#0ea5a4;--ledge:#0b7c7b" aria-label="Maze — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="2" y="2" width="26" height="26"/><path d="M2 10h9v9h9"/><path d="M20 2v9h8"/><path d="M11 28V19"/></svg></span></span>
+          <span class="glabel">Maze</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#e84393;--ledge:#bc2a6f" aria-label="Missing Vowel — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
+          <span class="glabel">Missing Vowel</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#6366f1;--ledge:#484ac4" aria-label="Number Search — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
+          <span class="glabel">Number Search</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#c2512f;--ledge:#9a3d21" aria-label="Hangman — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 27V4h15"/><path d="M21 4v4.5"/><circle cx="21" cy="11.5" r="3"/><path d="M21 14.5V21"/><path d="M21 21l-3.4 4.4M21 21l3.4 4.4"/><path d="M2.5 27h9"/></svg></span></span>
+          <span class="glabel">Hangman</span>
+        </a>
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#0e7c9c;--ledge:#0a5d77" aria-label="Sudoku — play in CrossCheck Pocket">
+          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>5</i><i></i><i>3</i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></span></span>
+          <span class="glabel">Sudoku</span>
+        </a>
+      </div>
+      <div class="btn-row">
+        <a class="btn-gold" href="play-demo.html">Play free demo</a>
+        <a class="btn-gold" href="play-plans.html">Pocket plans</a>
+      </div>
     </div>
   </main>
-
 
   <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
+<script src="config.js"></script>
 <script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* Game tiles open CrossCheck Pocket itself, from the ONE base URL
+     in config.js. While it is empty the tiles keep their fallback
+     href to the Pocket plans page — never a dead link. */
+  var base = "";
+  try{
+    base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
+  }catch(e){ base = ""; }
+  base = String(base).replace(/\s+$/, "");
+  if(base){
+    document.querySelectorAll("[data-pocket]").forEach(function(a){
+      a.setAttribute("href", base);
+    });
+  }
+})();
+</script>
 </body>
 </html>

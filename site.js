@@ -8,13 +8,15 @@
 
   var root = document.documentElement;
 
-  /* ---------- locked shell: measured in JS from visualViewport ----------
-     CSS viewport units (svh/cqh/dvh) misreport inside in-app WKWebViews,
-     so site.js gives the shell explicit pixel width/height/left/top from
-     the visual viewport — all four values, at any scale. Inner layout is
-     %/flex/container units of that measured shell. With
-     interactive-widget=resizes-content, opening the keyboard shrinks the
-     layout viewport and this refit recomposes the screen above it. */
+  /* ---------- locked shell: width/position measured in JS ----------
+     The shell's HEIGHT is pure CSS (100vh fallback, then 100svh —
+     Wave 1 Lane 1: content lives in the small-viewport box, door
+     colour rides a separate 100lvh layer). JS still measures the
+     visual viewport for width/left/top, which in-app frames can
+     misreport, and publishes --app-height/--app-width for overlays.
+     With interactive-widget=resizes-content, opening the keyboard
+     shrinks the layout viewport and this refit recomposes the screen
+     above it. */
   var shell = document.querySelector(".shell");
   function fitShell(){
     var vv = window.visualViewport;
@@ -24,7 +26,6 @@
     var oy = vv ? vv.offsetTop : 0;
     if(shell){
       shell.style.width = w + "px";
-      shell.style.height = h + "px";
       shell.style.left = ox + "px";
       shell.style.top = oy + "px";
     }
@@ -193,4 +194,65 @@
       try{ el.scrollIntoView({block:"center", behavior:"smooth"}); }catch(err){}
     }, 120);
   });
+
+  /* ---------- Daily Three state — the site-side display layer ----------
+     Per-door DONE state + per-type streaks, in the exact status format
+     on every door (daily screen + front-door tiles): PLAY · FREE /
+     FINISH BY MIDNIGHT · streak / ✓ DONE · streak, plus the 3-segment
+     "today shape". The TRUTH lives in Pocket, which is a different
+     origin — this layer renders from the site's own store
+     (localStorage "ccDailyV1"), which a Pocket return link can update
+     by landing here with ?done=<type>&streak=<n>. With no return data
+     it shows the honest default — PLAY · FREE, no streak invented —
+     and re-derives whenever the page regains focus (Wave 11 Lane 2). */
+  var CCDaily = (function(){
+    var KEY = "ccDailyV1";
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+    function save(s){ try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
+    try{
+      var q = new URLSearchParams(location.search);
+      var doneType = q.get("done");
+      if(doneType){
+        var st0 = load();
+        var streakN = parseInt(q.get("streak") || "", 10);
+        st0[doneType] = st0[doneType] || {};
+        st0[doneType].doneDate = new Date().toDateString();
+        if(!isNaN(streakN)) st0[doneType].streak = streakN;
+        save(st0);
+        q.delete("done"); q.delete("streak");
+        var rest = q.toString();
+        history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+      }
+    }catch(e){}
+    var FLAME = '<svg class="flame" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.9 3.1-2.1 4.6-2.1 7a2.1 2.1 0 0 0 4.2.4c.6-1.4-.4-2.9-.9-4.3 2.6 1.6 5.1 4.5 5.1 7.6a6.2 6.2 0 0 1-12.4 0c0-4.3 4.3-6.2 6.1-10.7z"/></svg>';
+    function render(){
+      var st = load();
+      var today = new Date().toDateString();
+      var doneCount = 0;
+      document.querySelectorAll("[data-dstatus]").forEach(function(el){
+        var d = st[el.getAttribute("data-dstatus")] || {};
+        var done = d.doneDate === today;
+        if(done) doneCount++;
+        if(done) el.innerHTML = "✓ Done" + (d.streak ? " · " + FLAME + " " + d.streak : "");
+        else if(d.streak) el.innerHTML = "Finish by midnight · " + FLAME + " " + d.streak;
+        else el.textContent = "Play · Free";
+        var door = el.closest ? el.closest("[data-daily-door]") : null;
+        if(door) door.classList.toggle("done", done);
+      });
+      document.querySelectorAll("[data-segs]").forEach(function(wrap){
+        var segs = wrap.querySelectorAll(".seg");
+        for(var i = 0; i < segs.length; i++) segs[i].classList.toggle("on", i < doneCount);
+      });
+      document.querySelectorAll("[data-support-line]").forEach(function(el){
+        var alt = el.getAttribute("data-alldone");
+        if(alt && doneCount === 3) el.textContent = alt;
+      });
+      return doneCount;
+    }
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) render(); });
+    window.addEventListener("pageshow", function(){ render(); });
+    render();
+    return { render: render };
+  })();
+  window.CCDaily = CCDaily;
 })();
