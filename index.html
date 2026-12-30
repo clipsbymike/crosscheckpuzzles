@@ -25,8 +25,8 @@
     text-decoration:none; color:var(--ink);
     padding:2.2cqh 10px 2cqh; gap:1.5cqh;
   }
-  .door-play{background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 52%, var(--green-dark) 100%);}
-  .door-create{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 52%, var(--orange-dark) 100%);}
+  .door-play{background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 52%, var(--green-dark) 100%); --d1:#0e7a38; --d2:#0b5c2a; --d3:#073f1d;}
+  .door-create{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 52%, var(--orange-dark) 100%); --d1:#c25100; --d2:#9a3f00; --d3:#6e2d00;}
   .divider{flex:0 0 8px; background:linear-gradient(90deg,#dfe7ec,#ffffff 45%,#ffffff 55%,#dfe7ec); box-shadow:0 0 14px rgba(23,58,94,.35); z-index:3;}
   .bubble{position:absolute; border-radius:50%; background:rgba(255,255,255,.15);
     box-shadow:inset -6px -8px 14px rgba(255,255,255,.22), inset 4px 6px 10px rgba(255,255,255,.3); pointer-events:none;}
@@ -39,8 +39,10 @@
     font-family:var(--display); font-weight:600; color:var(--ink);
     font-size:clamp(28px,8.6vw,52px); line-height:1.07; letter-spacing:-.01em;
     text-wrap:balance; max-width:13ch;
-    text-shadow:0 2px 0 rgba(255,255,255,.35);
     display:flex; align-items:center; min-height:3.2em;
+    /* chunky 3D bubble depth: straight-down extrusion stack in the door's own
+       field colour, deepened step by step (wave4c craft) */
+    text-shadow:0 1px 0 var(--d1), 0 2px 0 var(--d1), 0 3px 0 var(--d2), 0 4px 0 var(--d2), 0 5px 0 var(--d3), 0 6px 0 var(--d3), 0 10px 14px rgba(10,25,45,.35);
   }
   .door-hooks{list-style:none; display:flex; flex-direction:column; gap:1.1cqh; align-items:center; width:100%;}
   .door-hooks li{
@@ -60,9 +62,31 @@
   }
   .door-price small{display:block; font-family:var(--body); font-weight:800; font-size:12.5px; margin-top:5px; letter-spacing:.02em;}
   @media (max-width:560px){
-    .door{padding-left:7px; padding-right:7px;}
+    .door{padding-left:7px; padding-right:7px; gap:1.1cqh;}
     .door-hooks li{max-width:23ch;}
-    .door-price{font-size:clamp(24px,6.4vw,28px);}
+    /* the price line may wrap at the "·" on phone widths — nowrap here was a
+       min-content bomb that blew the shell's grid column out to 538px */
+    .door-price{font-size:clamp(20px,5.8vw,26px); white-space:normal; line-height:1.18;}
+    .door-price small{margin-top:3px; font-size:11.5px;}
+    /* measured at 360x640: door content ran 22-44px past the doors row
+       (hook chips wrap to 3 lines at this width) — tighter type, same words */
+    .door-title{font-size:25px; min-height:2.9em;}
+    .door-hooks li{font-size:12px; line-height:1.22; padding:.6cqh 10px;}
+    .door-foot{gap:.9cqh;}
+  }
+  @media (max-height:660px){
+    .door-title{min-height:2.6em;}
+    .door-hooks li{padding-top:.45cqh; padding-bottom:.45cqh;}
+  }
+  @media (max-height:500px){
+    .door{padding-top:1.2cqh; padding-bottom:1.2cqh; gap:.9cqh;}
+    .door-kicker{font-size:11px; padding:3px 11px;}
+    .door-title{font-size:23px; min-height:2.15em;}
+    .door-hooks{gap:.7cqh;}
+    .door-hooks li{font-size:11.5px; padding:.5cqh 10px; line-height:1.2;}
+    .door-foot{gap:.8cqh;}
+    .door-price{font-size:20px;}
+    .door-price small{font-size:10.5px; margin-top:2px;}
   }
 </style>
 </head>
@@ -74,7 +98,7 @@
     <div class="screen-name">Cross<span class="check">Chec<span class="crooked">k</span></span> Puzzles</div>
     <div class="top-cluster">
       <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
-        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span>Crystal&nbsp;<span class="state-word">ON</span></span>
+        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
       </button>
       <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
         <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
@@ -122,6 +146,7 @@
   </main>
 
   <div class="crystal-strip" aria-hidden="false">
+    <div class="crystal-stage">
     <div class="floor-shadow" style="left:50%"></div>
     <div class="crystal-actor" id="crystalActor" data-mode="walk" style="left:50%">
       <span class="flipper"><span class="bob">
@@ -130,6 +155,7 @@
       </span></span>
     </div>
     <button class="crystal-tap" id="crystalTap" type="button" style="left:50%" aria-label="Crystal — tap to pause her routine"></button>
+    </div>
     <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
   </div>
 

@@ -28,7 +28,7 @@
     <div class="screen-name">CrossCheck <span class="check">Pocket</span></div>
     <div class="top-cluster">
       <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
-        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span>Crystal&nbsp;<span class="state-word">ON</span></span>
+        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
       </button>
       <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
         <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
@@ -126,6 +126,7 @@
   </main>
 
   <div class="crystal-strip static">
+    <div class="crystal-stage">
     <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
       <span class="flipper"><span class="bob">
         <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
@@ -133,6 +134,7 @@
       </span></span>
     </div>
     <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
+    </div>
     <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
   </div>
 

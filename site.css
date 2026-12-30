@@ -27,9 +27,15 @@ a{-webkit-tap-highlight-color:transparent;}
   position:fixed; left:0; top:0; width:100%;
   height:var(--app-height,100svh);
   display:grid; grid-template-rows:auto minmax(0,1fr) auto auto;
+  /* the single column is CAPPED at the shell width: left implicit (auto) it
+     sized to the widest row's min-content (538px from the doors' nowrap price
+     lines, 484px from the topbar) and every row stretched to it — the page
+     rendered ~1.3x wider than the phone and the right side was clipped. */
+  grid-template-columns:minmax(0,1fr);
   overflow:hidden; touch-action:manipulation;
   container-type:size; container-name:shell;
 }
+.shell > *{min-width:0;}
 
 /* ---------- top bar (48px row of the shell grid, never an overlay) ---------- */
 .topbar{
@@ -53,6 +59,8 @@ a{-webkit-tap-highlight-color:transparent;}
   font-family:var(--display); font-weight:600; color:#fff;
   font-size:20px; line-height:1; letter-spacing:.01em;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  /* chunky straight-down extrusion so the wordmark reads 3D, not flat */
+  text-shadow:0 1px 0 rgba(7,26,48,.6), 0 2px 0 rgba(7,26,48,.5), 0 3px 0 rgba(7,26,48,.4), 0 5px 7px rgba(0,0,0,.35);
 }
 .screen-name .check{color:var(--gold);}
 .top-cluster{flex:0 0 auto; display:flex; align-items:center; gap:8px;}
@@ -92,12 +100,16 @@ a{-webkit-tap-highlight-color:transparent;}
 /* ---------- Crystal stage strip (reserved grid row) ---------- */
 .crystal-strip{
   position:relative; overflow:hidden; pointer-events:none;
+  display:flex; flex-direction:column;
   height:16.5cqh; min-height:92px; max-height:180px;
   background:
     linear-gradient(180deg, rgba(10,20,40,.34) 0, rgba(10,20,40,0) 14px),
     linear-gradient(180deg,#f7f4fd 0%, var(--stage) 55%, #e9e2f8 100%);
   box-shadow:inset 0 10px 18px -12px rgba(10,20,40,.45);
 }
+/* stage: Crystal's figure area — her figure is the only thing in it;
+   the caption lives in its own row beneath the stage, never over her */
+.crystal-stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden;}
 .crystal-strip .floor-shadow{
   position:absolute; bottom:7%; width:120px; height:14px; border-radius:50%;
   background:radial-gradient(ellipse at center, rgba(23,32,68,.3), rgba(23,32,68,0) 70%);
@@ -355,15 +367,20 @@ html[data-crystal="off"] .crystal-strip{display:none;}
 
 /* ---------- Crystal's caption line (subtitle along her stage floor) ---------- */
 .crystal-caption{
-  position:absolute; left:50%; transform:translateX(-50%);
-  bottom:5px; width:min(92%,620px); z-index:4;
+  flex:0 0 auto; align-self:center;
+  width:min(92%,620px); margin:2px 0 5px;
   background:rgba(255,255,255,.95); color:var(--ink);
   font-weight:700; font-size:clamp(12.5px,1.95cqh,15px); line-height:1.32;
   text-align:center; border-radius:12px; padding:6px 12px;
   box-shadow:0 3px 0 rgba(0,0,0,.18);
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+  /* hard cap landing exactly on line 2's bottom edge (top padding + 2 lines,
+     bottom padding folded in) so a clamped line can never peek half-cut */
+  padding-top:7px; padding-bottom:0; max-height:calc(2 * 1.32em + 7px);
 }
 html[data-crystal="off"] .crystal-caption{display:none;}
+/* no line to show = no row: the stage gets the whole strip back */
+.crystal-caption:empty{padding-top:0; padding-bottom:0; margin-top:0; margin-bottom:0; box-shadow:none;}
 
 /* ---------- plans: mobile plan picker + height tiers ---------- */
 .plan-picker{display:none;}
@@ -477,7 +494,48 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .stage-create .band small{display:none;}
 }
 @media (max-height:740px){
-  .crystal-strip{height:10.5cqh; min-height:68px;}
+  .crystal-strip{height:10.5cqh; min-height:78px;}
+  .crystal-caption{-webkit-line-clamp:1; line-clamp:1; font-size:12px; padding:5px 10px 0; margin:1px 0 4px; max-height:calc(1 * 1.32em + 5px);}
+}
+
+/* ---------- narrow phones: top bar breathing room ---------- */
+@media (max-width:560px){
+  .screen-name{font-size:17px;}
+  .topbar{gap:6px;}
+  .top-cluster{gap:6px;}
+  .topbar .slot-back:empty{width:4px;}
+  .pill-crystal .pill{padding-right:8px;}
+}
+/* very narrow: the pill keeps her face + ON/OFF word + colour (her name stays
+   in the button's aria-label) so the wordmark never truncates */
+@media (max-width:480px){
+  .pill-crystal .pill-word{display:none;}
+}
+
+/* ---------- short frames (landscape phones): compact tier ----------
+   Portrait is the primary frame; a turned phone must still fit whole. */
+@media (max-height:500px){
+  .crystal-strip{height:56px; min-height:56px;}
+  .crystal-caption{-webkit-line-clamp:1; line-clamp:1; font-size:11.5px; padding:4px 9px 0; margin:1px 0 3px; max-height:calc(1 * 1.32em + 4px);}
+  .btn-gold{padding:10px 22px; font-size:15px;}
+}
+/* ---------- create showcase: phone-width trims (layout only) ----------
+   Measured: at 390x844 the gold button's centre fell 63px below the screen's
+   bottom edge (headline wraps to 3 lines at the 50px cap). Same words,
+   smaller type and tighter gaps so the whole screen fits its frame. */
+@media (max-width:620px){
+  .stage-create #showcase{gap:.8cqh;}
+  .stage-create #showcase .headline{font-size:30px;}
+  .stage-create #showcase .lede{font-size:14.5px; padding:1cqh 13px;}
+  .stage-create #showcase .chipgrid{gap:.7cqh;}
+  .stage-create #showcase .chipgrid .chip{padding:.5cqh 9px;}
+}
+/* very short frames (360x600 measured 31px over): one more notch */
+@media (max-height:660px){
+  .stage-create #showcase{gap:.6cqh; padding-top:1.2cqh;}
+  .stage-create #showcase .lede{font-size:13.5px; padding:.7cqh 11px;}
+  .stage-create #showcase .chipgrid .chip{padding:.4cqh 8px; font-size:12px;}
+  .stage-create #showcase .band{padding:.8cqh 12px;}
 }
 
 /* ---------- plans final fit trims ---------- */
