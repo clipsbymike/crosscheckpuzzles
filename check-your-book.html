@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Book Doctor — Check Any Book | CrossCheck Puzzles</title>
+<meta name="description" content="Drop in any puzzle book PDF and The Book Doctor checks every page — broken puzzles, missing answers, bad margins — then repairs what it finds and hands back a fixed file.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/check-your-book.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck — The Book Doctor">
+<meta property="og:description" content="Check Any Book: any puzzle book PDF, checked page by page and repaired. Broken puzzles fixed, missing answers added.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/check-your-book.html">
+<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .shell{--bar:#1e3a8a; --legalbg:#1e3a8a;}
+  .crystal-float.stand .crystal-actor{height:11.5cqh;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back"><a class="btn-back" href="create.html" aria-label="Back to the makers">← Makers</a></span>
+    <div class="screen-name">CrossCheck <span class="check">Doctor</span></div>
+    <div class="top-cluster">
+      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
+        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
+      </button>
+      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage stage-doctor">
+    <div class="gen-page">
+      <p class="gen-kicker">THE BOOK DOCTOR</p>
+      <h1 class="headline">Your book, checked page by page.</h1>
+      <div class="chipgrid">
+        <span class="chip">Any publisher's book</span><span class="chip"><b>Repairs included</b></span><span class="chip">Broken puzzles fixed</span><span class="chip">Missing answers added</span><span class="chip">Margins &amp; large print</span><span class="chip">Fixed file back to you</span>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-demo">
+          <div class="doctor-panel">
+            <ul class="check-list" id="checkList">
+              <li>Scanning all 214 pages, front to back…</li>
+              <li>Solving every puzzle to prove it can be solved…</li>
+              <li>Found 2 puzzles with no solution — <span class="fix">repaired</span></li>
+              <li>Found 6 answers missing from the back — <span class="fix">added</span></li>
+              <li>Margins too tight for the trim line — <span class="fix">re-set</span></li>
+            </ul>
+            <div class="stamp" id="doctorStamp" role="status">Book Doctor report — 214 pages checked · 3 repairs made · ready to publish</div>
+            <div class="demo-status" id="doctorStatus">Demo: watch a sample book get its check-up. Your book gets the same treatment.</div>
+            <button class="btn-small" id="doctorRun" type="button">Check the sample book</button>
+          </div>
+        </div>
+        <div class="gen-buy">
+          <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period">
+            <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save 17%</span></button>
+          </div>
+          <div class="plans single">
+            <article class="plan" id="makerCard">
+              <div class="phead"><div class="pname">Maker — Book Doctor included</div><div class="price"><span data-price>$10.99</span><span class="per" data-per>/month</span></div></div>
+              <div class="pmeta" data-meta hidden><span class="was" data-was></span> <span class="save-line" data-save></span></div>
+              <ul>
+                <li>Book Doctor included</li>
+                <li>Unlimited book check-ups</li>
+                <li>Repairs included</li>
+                <li>All 13 book generators too</li>
+              </ul>
+              <button class="buy" type="button" data-buy>Start checking books</button>
+              <div class="soon">Checkout opens soon — no payment is taken today.</div>
+              <p class="facts" data-facts></p>
+            </article>
+          </div>
+          <div class="guarantee">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#1e3a8a"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>30-day money-back guarantee</b><small>First payment, one email, refunded. Prices in Canadian dollars, plus GST/HST where it applies. No other fees. Ever.</small></div>
+          </div>
+          <span class="proofline">Included in every Maker plan — check books from any publisher, not just ours.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="crystal-float stand">
+    <div class="floor-shadow"></div>
+    <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
+      <span class="flipper"><span class="bob">
+        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
+        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
+      </span></span>
+    </div>
+    <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
+    <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
+  </div>
+
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</div>
+<script>
+window.CCLines = {
+  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
+  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
+  doctorDone: "Check-up complete — 3 repairs, zero judgement. Ready to publish!",
+  secondThought: "Change your mind later? Cancel right in your account. No phone call, no guilt trip. I'll wave, that's all.",
+  extras: [
+    "Blue means the Doctor is in. Orange builds the books, blue checks them, pink teaches little hands, purple calls the bingo.",
+    "The Doctor reads books the way doctors read charts — every page, looking for the thing that's quietly wrong.",
+    "Bought a puzzle book somewhere else and it fell apart? No shame. Books come to the Doctor from everywhere.",
+    "One account, both doors, zero passwords written on sticky notes. We hope. Please don't. Be better than the sticky note."
+  ]
+};
+</script>
+<script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  var L = window.CCLines || {};
+
+  /* ---------- pricing (Maker plan — the Doctor rides along) ---------- */
+  var DATA = {
+    monthly: {price:"$10.99", per:"/month", save:"",
+      facts:"$10.99 CAD every month, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
+    yearly: {price:"$109.99", per:"/year", save:"That's $9.17 a month, billed yearly — you save 17%.",
+      facts:"$109.99 CAD/year, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
+  };
+  var card = document.getElementById("makerCard");
+  function paint(billing){
+    var d = DATA[billing];
+    card.querySelector("[data-price]").textContent = d.price;
+    card.querySelector("[data-per]").textContent = d.per;
+    card.querySelector("[data-save]").textContent = d.save || "";
+    var meta = card.querySelector("[data-meta]");
+    if(meta) meta.hidden = !d.save;
+    card.querySelector("[data-facts]").textContent = d.facts;
+  }
+  paint("monthly");
+  var bt = document.getElementById("billingToggle");
+  bt.addEventListener("click", function(e){
+    var b = e.target.closest("[data-billing]"); if(!b) return;
+    bt.querySelectorAll("[data-billing]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    paint(b.getAttribute("data-billing"));
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ if(L.secondThought) CCCaption.flash(L.secondThought, 7000); });
+  });
+
+  /* ---------- the check-up demo: a sample book, examined live ---------- */
+  var items = document.querySelectorAll("#checkList li");
+  var stamp = document.getElementById("doctorStamp");
+  var status = document.getElementById("doctorStatus");
+  var runBtn = document.getElementById("doctorRun");
+  var timers = [];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  runBtn.addEventListener("click", function(){
+    clearTimers();
+    stamp.classList.remove("show");
+    items.forEach(function(li){ li.classList.remove("done"); });
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    status.textContent = "Checking the sample book…";
+    items.forEach(function(li, i){
+      var t = setTimeout(function(){
+        li.classList.add("done");
+        if(i === items.length - 1){
+          stamp.classList.add("show");
+          status.textContent = "Check-up complete — 214 pages, 3 repairs, ready to publish. Your book gets the same treatment.";
+          if(L.doctorDone) CCCaption.flash(L.doctorDone, 7000);
+        }
+      }, reduced ? 0 : 420 * (i + 1));
+      timers.push(t);
+    });
+  });
+
+  if (window.CCCaption) CCCaption.setContext("The Doctor is in — any puzzle book checked page by page, then repaired.");
+})();
+</script>
+</body>
+</html>

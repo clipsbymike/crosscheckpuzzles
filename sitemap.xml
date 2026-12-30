@@ -11,6 +11,46 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://crosscheckpuzzles.com/create.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/play.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/play-demo.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/play-plans.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/puzzle-book-generator.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/bingo-card-maker.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/handwriting-worksheets.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://crosscheckpuzzles.com/check-your-book.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://crosscheckpuzzles.com/alternatives.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

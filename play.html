@@ -38,95 +38,23 @@
   </header>
 
   <main class="stage stage-play">
-    <div class="screens">
-
-      <section class="screen active" id="showcase" data-name="What's inside" data-caption="Welcome in! Nine games, today's Daily Three are free — your brain's warm-up is on us.">
-        <h1 class="headline">Your puzzles.<br>Your poc<span class="crooked">k</span>et.</h1>
-        <p class="lede">Nine touch puzzle games built for phones and tablets — every puzzle checked before you ever see it. No repeats, no broken boards.</p>
-        <div class="chipgrid">
-          <button type="button" class="chip chip-btn" data-joke="wordSearch">Word Search</button><button type="button" class="chip chip-btn" data-joke="sudoku">Sudoku</button><button type="button" class="chip chip-btn" data-joke="cryptogram">Cryptogram</button>
-          <button type="button" class="chip chip-btn" data-joke="crossword">Crossword</button><button type="button" class="chip chip-btn" data-joke="maze">Maze</button><button type="button" class="chip chip-btn" data-joke="wordScramble">Word Scramble</button>
-          <button type="button" class="chip chip-btn" data-joke="hangman">Hangman</button><button type="button" class="chip chip-btn" data-joke="missingVowel">Missing Vowel</button><button type="button" class="chip chip-btn" data-joke="numberSearch">Number Search</button>
-        </div>
-        <div class="band band-green"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free every day
-          <small>Three fresh puzzles for everyone, new at midnight. Finish today's before they vanish.</small>
-        </div>
-        <span class="proofline">Next screen is a real playable puzzle — go try it →</span>
-      </section>
-
-      <section class="screen" id="demo" data-name="Try a puzzle" data-caption="Go ahead, try one right here. Free. If you beat it fast, I never saw anything.">
-        <span class="chip"><b>Try it now</b> — a real word search. Eight animals are hiding in the grid.</span>
-        <div class="ws-panel">
-          <div class="ws-grid" id="wsGrid" role="grid" aria-label="Word search puzzle"></div>
-          <div class="ws-side">
-            <div class="ws-title">Find 8 animals</div>
-            <ul class="ws-words" id="wsWords"></ul>
-            <div class="ws-status" id="wsStatus">Drag across a word, or tap its first and last letter.</div>
-            <button class="btn-small" id="wsReset" type="button">Reset</button>
-          </div>
-        </div>
-        <span class="proofline">Found words turn CrossCheck green — same rules as the full game.</span>
-      </section>
-
-      <section class="screen" id="plans" data-name="Plans" data-caption="Monthly, or yearly and save. The price, the dates, the cancel button — all right there. No fine print, because I can't read fine print either.">
-        <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period">
-          <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
-          <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save up to 33%</span></button>
-        </div>
-        <div class="plan-picker" id="planPicker" role="group" aria-label="Choose a plan">
-          <button type="button" data-plan="pocket" aria-pressed="true">Pocket</button>
-          <button type="button" data-plan="bundle" aria-pressed="false">Both doors</button>
-        </div>
-        <div class="plans">
-          <article class="plan mobile-on" id="pocketCard">
-            <div class="phead"><div class="pname">Pocket — for players</div><div class="price"><span data-price>$4.99</span><span class="per" data-per>/month</span></div></div>
-            <div class="pmeta" data-meta hidden><span class="was" data-was></span> <span class="save-line" data-save></span></div>
-            <ul>
-              <li>All 9 games, unlimited</li>
-              <li>Daily Three, always free</li>
-              <li>Fresh checked puzzles</li>
-              <li>Saves your place</li>
-            </ul>
-            <button class="buy" type="button" data-buy>Go unlimited</button>
-            <div class="soon">Checkout opens soon — no payment is taken today.</div>
-            <p class="facts" data-facts></p>
-          </article>
-          <article class="plan rec" id="bundleCard">
-            <div class="rec-tag">Best value — both doors</div>
-            <div class="phead"><div class="pname">Both Doors — play + make</div><div class="price"><span data-price>$12.99</span><span class="per" data-per>/month</span></div></div>
-            <div class="pmeta" data-meta><span class="was" data-was></span> <span class="save-line" data-save></span></div>
-            <ul>
-              <li>Everything in Pocket</li>
-              <li>Book generator, 13 types</li>
-              <li>One account, both doors</li>
-              <li>Publish-Gate checked</li>
-            </ul>
-            <button class="buy" type="button" data-buy>Get both doors</button>
-            <div class="soon">Checkout opens soon — no payment is taken today.</div>
-            <p class="facts" data-facts></p>
-          </article>
-        </div>
-        <div class="guarantee">
-          <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#0e7a38"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>30-day money-back guarantee</b> — first payment, one email, refunded.
-          <small>Prices in Canadian dollars, plus GST/HST where it applies. No other fees. Ever.</small></div>
-        </div>
-        <span class="proofline">Publish-Gate checked — 13 generators · 0 failures · Proof report CC-CBA02DCA-027</span>
-      </section>
-
+    <div class="page-col">
+      <h1 class="headline">Your puzzles.<br>Your poc<span class="crooked">k</span>et.</h1>
+      <p class="lede">Nine touch puzzle games built for phones and tablets — every puzzle checked before you ever see it. No repeats, no broken boards.</p>
+      <div class="chipgrid">
+        <button type="button" class="chip chip-btn" data-joke="wordSearch">Word Search</button><button type="button" class="chip chip-btn" data-joke="sudoku">Sudoku</button><button type="button" class="chip chip-btn" data-joke="cryptogram">Cryptogram</button>
+        <button type="button" class="chip chip-btn" data-joke="crossword">Crossword</button><button type="button" class="chip chip-btn" data-joke="maze">Maze</button><button type="button" class="chip chip-btn" data-joke="wordScramble">Word Scramble</button>
+        <button type="button" class="chip chip-btn" data-joke="hangman">Hangman</button><button type="button" class="chip chip-btn" data-joke="missingVowel">Missing Vowel</button><button type="button" class="chip chip-btn" data-joke="numberSearch">Number Search</button>
+      </div>
+      <div class="band band-green"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free every day
+        <small>Three fresh puzzles for everyone, new at midnight. Finish today's before they vanish.</small>
+      </div>
+      <a class="btn-gold" href="play-demo.html">Play the free demo →</a>
     </div>
-    <nav class="deck-nav" aria-label="Screens">
-      <button class="btn-next" type="button" data-nav="prev">← Back</button>
-      <span style="display:flex;flex-direction:column;align-items:center;gap:5px;">
-        <span class="dots" id="deckDots"></span>
-        <span class="dots-label" id="deckLabel">Screen 1 of 3</span>
-      </span>
-      <button class="btn-next" type="button" data-nav="next">Next →</button>
-    </nav>
   </main>
 
-  <div class="crystal-strip static">
-    <div class="crystal-stage">
+  <div class="crystal-float stand">
+    <div class="floor-shadow"></div>
     <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
       <span class="flipper"><span class="bob">
         <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
@@ -134,7 +62,6 @@
       </span></span>
     </div>
     <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
-    </div>
     <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
   </div>
 
@@ -145,11 +72,6 @@
 window.CCLines = {
   returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
   backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
-  bundle: "Both doors, one price, and a discount for being decisive. I respect it. Indecision is how puzzles stay unsolved.",
-  yearly: "Yearly's the smart money — a third off. That's a whole lot of puzzles per penny. I did the math so you don't have to. You're welcome.",
-  wordSearch: "The word search hides words in every direction. Even backwards. Sneaky little letters.",
-  hesitating: "No pressure. The puzzles are patient. The Daily Three, less so. Midnight, remember?",
-  secondThought: "Change your mind later? Cancel right in your account. No phone call, no guilt trip. I'll wave, that's all.",
   jokes: {
     wordSearch: "The word search hides words in every direction. Even backwards. Sneaky little letters.",
     sudoku: "Sudoku players: I see you. Nine numbers, total silence, pure focus. I'd talk less, but this is my job.",
@@ -177,203 +99,13 @@ window.CCLines = {
 (function(){
   "use strict";
   var L = window.CCLines || {};
-
-  /* ---------- plans: billing toggle + mobile plan picker ---------- */
-  var DATA = {
-    pocket: {
-      monthly: {price:"$4.99", per:"/month", save:"",
-        facts:"$4.99 CAD every month, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
-      yearly: {price:"$39.99", per:"/year", save:"That's $3.33 a month, billed yearly — you save 33%.",
-        facts:"$39.99 CAD/year, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
-    },
-    bundle: {
-      monthly: {price:"$12.99", per:"/month", was:"Separately <s>$15.98/mo</s>", save:"You save $2.99/mo (19%).",
-        facts:"$12.99 CAD every month for both doors, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
-      yearly: {price:"$119.99", per:"/year", was:"Separately <s>$149.98/yr</s>", save:"You save $29.99/yr (20%).",
-        facts:"$119.99 CAD/year, both doors, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
-    }
-  };
-  var billing = "monthly";
-  function paintCard(id, key){
-    var card = document.getElementById(id), d = DATA[key][billing];
-    card.querySelector("[data-price]").textContent = d.price;
-    card.querySelector("[data-per]").textContent = d.per;
-    var sv = card.querySelector("[data-save]");
-    sv.textContent = d.save || "";
-    var w = card.querySelector("[data-was]");
-    if(w) w.innerHTML = d.was || "";
-    var meta = card.querySelector("[data-meta]");
-    if(meta) meta.hidden = !(d.save || d.was);
-    card.querySelector("[data-facts]").textContent = d.facts;
-  }
-  function paintPlans(){ paintCard("pocketCard","pocket"); paintCard("bundleCard","bundle"); }
-  paintPlans();
-  var bt = document.getElementById("billingToggle");
-  bt.addEventListener("click", function(e){
-    var b = e.target.closest("[data-billing]"); if(!b) return;
-    billing = b.getAttribute("data-billing");
-    bt.querySelectorAll("[data-billing]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    paintPlans();
-    if(billing === "yearly" && L.yearly) CCCaption.flash(L.yearly, 7000);
-  });
-  var picker = document.getElementById("planPicker");
-  picker.addEventListener("click", function(e){
-    var b = e.target.closest("[data-plan]"); if(!b) return;
-    picker.querySelectorAll("[data-plan]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-    document.getElementById("pocketCard").classList.toggle("mobile-on", b.getAttribute("data-plan") === "pocket");
-    document.getElementById("bundleCard").classList.toggle("mobile-on", b.getAttribute("data-plan") === "bundle");
-    if(b.getAttribute("data-plan") === "bundle" && L.bundle) CCCaption.flash(L.bundle, 7000);
-  });
-  document.querySelectorAll("[data-buy]").forEach(function(btn){
-    btn.addEventListener("click", function(){ if(L.secondThought) CCCaption.flash(L.secondThought, 7000); });
-  });
-  /* hesitation line: 25 quiet seconds on the plans screen */
-  var hesTimer = 0;
-  document.addEventListener("cc:screen", function(e){
-    if(hesTimer) clearTimeout(hesTimer);
-    if(e.detail.id === "plans"){
-      hesTimer = setTimeout(function(){ if(L.hesitating) CCCaption.flash(L.hesitating, 7000); }, 25000);
-    }
-  });
-  document.getElementById("plans").addEventListener("pointerdown", function(){
-    if(hesTimer) clearTimeout(hesTimer);
-  }, true);
-
-  /* ---------- type chips: Crystal's name-drop jokes ---------- */
   document.querySelectorAll("[data-joke]").forEach(function(chip){
     chip.addEventListener("click", function(){
       var j = L.jokes && L.jokes[chip.getAttribute("data-joke")];
       if(j) CCCaption.flash(j, 7000);
     });
   });
-
-  /* ---------- playable mini word search (real generator output) ---------- */
-  var MINI = {"grid": [["N", "L", "P", "X", "M", "C", "U", "B", "Y", "G"], ["H", "U", "E", "A", "J", "A", "Y", "Y", "R", "N"], ["S", "T", "T", "N", "N", "C", "R", "O", "A", "I"], ["I", "R", "N", "C", "A", "G", "U", "H", "V", "T"], ["F", "D", "H", "T", "R", "N", "O", "E", "F", "N"], ["E", "C", "C", "U", "D", "A", "O", "L", "E", "U"], ["L", "H", "I", "F", "H", "I", "C", "O", "I", "B"], ["I", "S", "I", "R", "I", "E", "I", "K", "C", "N"], ["T", "S", "D", "O", "T", "T", "E", "R", "E", "L"], ["H", "C", "A", "O", "R", "K", "C", "O", "C", "R"]], "rows": 10, "cols": 10, "placed": [{"word": "GROUNDFISH", "cells": [[0, 9], [1, 8], [2, 7], [3, 6], [4, 5], [5, 4], [6, 3], [7, 2], [8, 1], [9, 0]]}, {"word": "NUTCRACKER", "cells": [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9]]}, {"word": "COCKROACH", "cells": [[9, 8], [9, 7], [9, 6], [9, 5], [9, 4], [9, 3], [9, 2], [9, 1], [9, 0]]}, {"word": "PANGOLIN", "cells": [[0, 2], [1, 3], [2, 4], [3, 5], [4, 6], [5, 7], [6, 8], [7, 9]]}, {"word": "TILEFISH", "cells": [[8, 0], [7, 0], [6, 0], [5, 0], [4, 0], [3, 0], [2, 0], [1, 0]]}, {"word": "DOTTEREL", "cells": [[8, 2], [8, 3], [8, 4], [8, 5], [8, 6], [8, 7], [8, 8], [8, 9]]}, {"word": "BUNTING", "cells": [[6, 9], [5, 9], [4, 9], [3, 9], [2, 9], [1, 9], [0, 9]]}, {"word": "BYCATCH", "cells": [[0, 7], [1, 6], [2, 5], [3, 4], [4, 3], [5, 2], [6, 1]]}]};
-  var gridEl = document.getElementById("wsGrid");
-  var wordsEl = document.getElementById("wsWords");
-  var statusEl = document.getElementById("wsStatus");
-  var R = MINI.rows, C = MINI.cols;
-  var cellEls = [], foundWords = {}, foundCount = 0, flashedWS = false;
-  gridEl.style.gridTemplateColumns = "repeat(" + C + ", var(--cell))";
-  MINI.grid.forEach(function(row, r){
-    row.forEach(function(ch, c){
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "cell"; b.textContent = ch;
-      b.setAttribute("data-r", r); b.setAttribute("data-c", c);
-      b.setAttribute("aria-label", "Row " + (r+1) + " column " + (c+1) + ", letter " + ch);
-      gridEl.appendChild(b); cellEls.push(b);
-    });
-  });
-  var wordLis = {};
-  MINI.placed.forEach(function(p){
-    var li = document.createElement("li");
-    li.textContent = p.word;
-    wordsEl.appendChild(li); wordLis[p.word] = li;
-  });
-  /* fit the grid into whatever box the locked screen gives it */
-  var panel = gridEl.parentElement;
-  var side = panel.querySelector(".ws-side");
-  function fitWS(){
-    var pw = panel.clientWidth - side.offsetWidth - 36;
-    var ph = panel.clientHeight - 20;
-    var cell = Math.max(15, Math.min(30, Math.floor(Math.min(pw - 18, ph - 18) / 10)));
-    gridEl.style.setProperty("--cell", cell + "px");
-  }
-  window.addEventListener("resize", fitWS);
-  document.addEventListener("cc:screen", function(){ fitWS(); });
-  fitWS();
-  function idx(r, c){ return r * C + c; }
-  function lineCells(a, b){
-    var dr = b.r - a.r, dc = b.c - a.c;
-    if(dr === 0 && dc === 0) return [a];
-    if(!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return null;
-    var steps = Math.max(Math.abs(dr), Math.abs(dc));
-    var sr = dr === 0 ? 0 : dr / Math.abs(dr), sc = dc === 0 ? 0 : dc / Math.abs(dc);
-    var out = [];
-    for(var i = 0; i <= steps; i++) out.push({r:a.r + sr * i, c:a.c + sc * i});
-    return out;
-  }
-  function paintSel(cells){
-    cellEls.forEach(function(el){ el.classList.remove("sel"); });
-    if(cells) cells.forEach(function(p){ cellEls[idx(p.r, p.c)].classList.add("sel"); });
-  }
-  function tryWord(cells){
-    if(!cells || cells.length < 3) return false;
-    var s = cells.map(function(p){ return MINI.grid[p.r][p.c]; }).join("");
-    var rev = s.split("").reverse().join("");
-    var hit = null;
-    MINI.placed.forEach(function(p){ if(p.word === s || p.word === rev) hit = p; });
-    if(!hit || foundWords[hit.word]) return false;
-    foundWords[hit.word] = true; foundCount++;
-    hit.cells.forEach(function(rc){ cellEls[idx(rc[0], rc[1])].classList.add("found"); });
-    wordLis[hit.word].classList.add("done");
-    if(foundCount === MINI.placed.length){
-      statusEl.textContent = "You found them all! That's one full game — Pocket has nine, and three are free every day.";
-      confetti();
-    } else {
-      statusEl.textContent = "Found " + hit.word + "! " + foundCount + " of " + MINI.placed.length + ".";
-    }
-    if(!flashedWS && L.wordSearch){ flashedWS = true; CCCaption.flash(L.wordSearch, 7000); }
-    return true;
-  }
-  function confetti(){
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if(document.documentElement.getAttribute("data-crystal") === "off") return;
-    var strip = document.querySelector(".crystal-strip");
-    if(!strip) return;
-    var colors = ["#ffc93c","#25b364","#ff6a00","#173a5e","#ffffff"];
-    for(var i = 0; i < 26; i++){
-      var s = document.createElement("span");
-      s.className = "confetti-bit";
-      s.style.left = (2 + Math.random() * 94) + "%";
-      s.style.background = colors[i % colors.length];
-      s.style.animationDelay = (Math.random() * 0.35) + "s";
-      strip.appendChild(s);
-      (function(el){ setTimeout(function(){ el.remove(); }, 3000); })(s);
-    }
-  }
-  var anchor = null, dragStart = null, dragging = false;
-  function cellFromEvent(e){
-    var t = document.elementFromPoint(e.clientX, e.clientY);
-    var cell = t && t.closest ? t.closest(".cell") : null;
-    if(!cell || !gridEl.contains(cell)) return null;
-    return {r:+cell.getAttribute("data-r"), c:+cell.getAttribute("data-c")};
-  }
-  gridEl.addEventListener("pointerdown", function(e){
-    var p = cellFromEvent(e); if(!p) return;
-    e.preventDefault();
-    if(anchor && !dragging){
-      var cells = lineCells(anchor, p);
-      paintSel(cells);
-      if(tryWord(cells)){ anchor = null; paintSel(null); }
-      else { anchor = p; paintSel([p]); }
-      return;
-    }
-    dragStart = p; dragging = true;
-    paintSel([p]);
-  });
-  gridEl.addEventListener("pointermove", function(e){
-    if(!dragging || !dragStart) return;
-    var p = cellFromEvent(e); if(!p) return;
-    paintSel(lineCells(dragStart, p) || [dragStart]);
-  });
-  function endDrag(e){
-    if(!dragging) return;
-    dragging = false;
-    var p = cellFromEvent(e) || dragStart;
-    var cells = lineCells(dragStart, p);
-    if(cells && cells.length === 1){ anchor = dragStart; paintSel([dragStart]); dragStart = null; return; }
-    if(!tryWord(cells)) paintSel(null); else paintSel(null);
-    anchor = null; dragStart = null;
-  }
-  gridEl.addEventListener("pointerup", endDrag);
-  gridEl.addEventListener("pointercancel", function(){ dragging = false; dragStart = null; paintSel(null); });
-  document.getElementById("wsReset").addEventListener("click", function(){
-    foundWords = {}; foundCount = 0; anchor = null; dragStart = null; dragging = false;
-    cellEls.forEach(function(el){ el.classList.remove("found"); el.classList.remove("sel"); });
-    Object.keys(wordLis).forEach(function(k){ wordLis[k].classList.remove("done"); });
-    statusEl.textContent = "Drag across a word, or tap its first and last letter.";
-  });
+  if (window.CCCaption) CCCaption.setContext("Welcome in! Nine games, today's Daily Three are free — your brain's warm-up is on us.");
 })();
 </script>
 </body>

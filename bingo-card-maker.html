@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bingo Card Maker — Custom Bingo Cards | CrossCheck Puzzles</title>
+<meta name="description" content="Make custom bingo card sets for classrooms, parties, care homes and fundraisers — classic numbers or your own words, every card different, call sheet included.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/bingo-card-maker.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck Bingo Card Maker">
+<meta property="og:description" content="Custom bingo cards for classrooms, parties, care homes and fundraisers. Every card in the set different, call sheet included.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/bingo-card-maker.html">
+<meta property="og:image" content="https://crosscheckpuzzles.com/crystal-greeter.svg">
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('cc-prefs')||'null');if(p&&p.v===1&&p.crystal===false)document.documentElement.setAttribute('data-crystal','off');}catch(e){}})();</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .shell{--bar:#4c1d95; --legalbg:#4c1d95;}
+  .crystal-float.stand .crystal-actor{height:11.5cqh;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back"><a class="btn-back" href="create.html" aria-label="Back to the makers">← Makers</a></span>
+    <div class="screen-name">CrossCheck <span class="check">Bingo</span></div>
+    <div class="top-cluster">
+      <button class="pill-crystal" id="crystalToggle" type="button" aria-pressed="true" aria-label="Crystal host, on">
+        <span class="pill"><span class="facewrap"><img class="face" src="crystal-greeter.svg" alt=""></span><span class="pill-word">Crystal&nbsp;</span><span class="state-word">ON</span></span>
+      </button>
+      <button class="btn-mute" id="muteToggle" type="button" aria-pressed="false" aria-label="Site sound">
+        <svg class="ic-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.2 6a9 9 0 0 1 0 12"/></svg>
+        <svg class="ic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"/><path d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage stage-bingo">
+    <div class="gen-page">
+      <p class="gen-kicker">BINGO BONANZA</p>
+      <h1 class="headline">Bingo cards, made your way.</h1>
+      <div class="chipgrid">
+        <span class="chip">Classrooms &amp; parties</span><span class="chip">Care homes</span><span class="chip">Fundraisers</span><span class="chip"><b>Every card different</b></span><span class="chip">Call sheet included</span><span class="chip">Your words or numbers</span>
+      </div>
+      <div class="gen-layout">
+        <div class="gen-demo">
+          <div class="bingo-panel">
+            <div class="bingo-head" aria-hidden="true"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+            <div class="bingo-grid" id="bingoGrid" role="grid" aria-label="Sample bingo card"></div>
+            <div class="demo-status" id="bingoStatus">This card was generated just now. Tap squares to daub them — five in a row is a bingo.</div>
+            <button class="btn-small" id="bingoNew" type="button">Deal a new card</button>
+          </div>
+        </div>
+        <div class="gen-buy">
+          <div class="billing-toggle" id="billingToggle" role="group" aria-label="Billing period">
+            <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button type="button" data-billing="yearly" aria-pressed="false">Yearly <span class="save-tag">save 17%</span></button>
+          </div>
+          <div class="plans single">
+            <article class="plan" id="makerCard">
+              <div class="phead"><div class="pname">Maker — Bingo included</div><div class="price"><span data-price>$10.99</span><span class="per" data-per>/month</span></div></div>
+              <div class="pmeta" data-meta hidden><span class="was" data-was></span> <span class="save-line" data-save></span></div>
+              <ul>
+                <li>Bingo Card Maker included</li>
+                <li>Unlimited cards + sets</li>
+                <li>Call sheet with every set</li>
+                <li>All 13 book generators too</li>
+              </ul>
+              <button class="buy" type="button" data-buy>Start making cards</button>
+              <div class="soon">Checkout opens soon — no payment is taken today.</div>
+              <p class="facts" data-facts></p>
+            </article>
+          </div>
+          <div class="guarantee">
+            <svg class="shield" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#5b21b6"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>30-day money-back guarantee</b><small>First payment, one email, refunded. Prices in Canadian dollars, plus GST/HST where it applies. No other fees. Ever.</small></div>
+          </div>
+          <span class="proofline">Included in every Maker plan — no per-card fees, ever.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="crystal-float stand">
+    <div class="floor-shadow"></div>
+    <div class="crystal-actor pointing still" id="crystalActor" data-mode="static">
+      <span class="flipper"><span class="bob">
+        <img class="pose-walk" src="crystal-walk.svg" alt="" width="292" height="560">
+        <img class="pose-point" src="crystal-point.svg" alt="" width="231" height="560">
+      </span></span>
+    </div>
+    <button class="crystal-tap" id="crystalTap" type="button" aria-label="Crystal — tap for another line"></button>
+    <div class="crystal-caption" id="crystalCaption" role="status" style="visibility:hidden"></div>
+  </div>
+
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</div>
+<script>
+window.CCLines = {
+  returning: "Oh, you're back! I'd say I missed you, but I say that to all the regulars. Because I mean it. Every time.",
+  backOn: "Miss me? I was just standing in the dark, practicing my pointing. Nailed it.",
+  bingoWin: "BINGO! And that card didn't exist a minute ago. Imagine a room full of them!",
+  secondThought: "Change your mind later? Cancel right in your account. No phone call, no guilt trip. I'll wave, that's all.",
+  extras: [
+    "Purple means bingo. Orange builds the books, blue checks them, pink teaches little hands — purple calls game night.",
+    "Every card in a set is different — checked by the machine, so nobody at the table can cry foul. They'll try. They always try.",
+    "Care-home bingo runs on big print and bigger patience. Our cards bring the big print.",
+    "One account, both doors, zero passwords written on sticky notes. We hope. Please don't. Be better than the sticky note."
+  ]
+};
+</script>
+<script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  var L = window.CCLines || {};
+
+  /* ---------- pricing (Maker plan — Bingo rides along) ---------- */
+  var DATA = {
+    monthly: {price:"$10.99", per:"/month", save:"",
+      facts:"$10.99 CAD every month, renewing on the day you joined until you cancel. Cancel in your account. No call, no email."},
+    yearly: {price:"$109.99", per:"/year", save:"That's $9.17 a month, billed yearly — you save 17%.",
+      facts:"$109.99 CAD/year, renewing on your join date until you cancel. Renewal email 30–60 days ahead; post-renewal cancels refund the unused part in 15 days. Cancel in your account."}
+  };
+  var card = document.getElementById("makerCard");
+  function paint(billing){
+    var d = DATA[billing];
+    card.querySelector("[data-price]").textContent = d.price;
+    card.querySelector("[data-per]").textContent = d.per;
+    card.querySelector("[data-save]").textContent = d.save || "";
+    var meta = card.querySelector("[data-meta]");
+    if(meta) meta.hidden = !d.save;
+    card.querySelector("[data-facts]").textContent = d.facts;
+  }
+  paint("monthly");
+  var bt = document.getElementById("billingToggle");
+  bt.addEventListener("click", function(e){
+    var b = e.target.closest("[data-billing]"); if(!b) return;
+    bt.querySelectorAll("[data-billing]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    paint(b.getAttribute("data-billing"));
+  });
+  document.querySelectorAll("[data-buy]").forEach(function(btn){
+    btn.addEventListener("click", function(){ if(L.secondThought) CCCaption.flash(L.secondThought, 7000); });
+  });
+
+  /* ---------- a real bingo card, generated on the spot ---------- */
+  var grid = document.getElementById("bingoGrid");
+  var status = document.getElementById("bingoStatus");
+  var won = false;
+  function sample(range, n){
+    var pool = range.slice();
+    var out = [];
+    while(out.length < n){
+      out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
+    return out;
+  }
+  function deal(){
+    won = false;
+    grid.innerHTML = "";
+    var cols = [];
+    for(var c = 0; c < 5; c++){
+      var nums = [];
+      for(var i = 1; i <= 15; i++) nums.push(c * 15 + i);
+      cols.push(sample(nums, 5));
+    }
+    for(var r = 0; r < 5; r++){
+      for(var cc = 0; cc < 5; cc++){
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "bingo-cell";
+        if(r === 2 && cc === 2){
+          b.textContent = "FREE";
+          b.classList.add("free", "daub");
+          b.setAttribute("aria-label", "Free space, daubed");
+        } else {
+          b.textContent = cols[cc][r];
+          b.setAttribute("aria-label", "Number " + cols[cc][r]);
+        }
+        b.setAttribute("data-r", r); b.setAttribute("data-c", cc);
+        grid.appendChild(b);
+      }
+    }
+    status.textContent = "Fresh card dealt. Tap squares to daub them — five in a row is a bingo.";
+  }
+  function hasBingo(){
+    var cells = grid.querySelectorAll(".bingo-cell");
+    function d(r, c){ return cells[r * 5 + c].classList.contains("daub"); }
+    for(var i = 0; i < 5; i++){
+      if(d(i,0) && d(i,1) && d(i,2) && d(i,3) && d(i,4)) return true;
+      if(d(0,i) && d(1,i) && d(2,i) && d(3,i) && d(4,i)) return true;
+    }
+    if(d(0,0) && d(1,1) && d(2,2) && d(3,3) && d(4,4)) return true;
+    if(d(0,4) && d(1,3) && d(2,2) && d(3,1) && d(4,0)) return true;
+    return false;
+  }
+  grid.addEventListener("click", function(e){
+    var b = e.target.closest(".bingo-cell"); if(!b || b.classList.contains("free")) return;
+    b.classList.toggle("daub");
+    if(!won && hasBingo()){
+      won = true;
+      status.textContent = "BINGO! A full line. In the maker, a whole set deals this fast.";
+      if(L.bingoWin) CCCaption.flash(L.bingoWin, 7000);
+    }
+  });
+  document.getElementById("bingoNew").addEventListener("click", deal);
+  deal();
+
+  if (window.CCCaption) CCCaption.setContext("Bingo night lives here — fresh cards, no two alike. Daub the sample!");
+})();
+</script>
+</body>
+</html>

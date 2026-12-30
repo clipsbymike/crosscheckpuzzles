@@ -17,7 +17,9 @@ body{
   font-family:var(--body); color:var(--ink);
   background:var(--ink);
   -webkit-text-size-adjust:100%;
+  animation:pageIn .32s ease both;
 }
+@keyframes pageIn{from{opacity:0} to{opacity:1}}
 button{font-family:inherit; cursor:pointer;}
 a{-webkit-tap-highlight-color:transparent;}
 :focus-visible{outline:3px solid #fff; outline-offset:2px; box-shadow:0 0 0 5px var(--ink);}
@@ -26,7 +28,7 @@ a{-webkit-tap-highlight-color:transparent;}
 .shell{
   position:fixed; left:0; top:0; width:100%;
   height:var(--app-height,100svh);
-  display:grid; grid-template-rows:auto minmax(0,1fr) auto auto;
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto;
   /* the single column is CAPPED at the shell width: left implicit (auto) it
      sized to the widest row's min-content (538px from the doors' nowrap price
      lines, 484px from the topbar) and every row stretched to it — the page
@@ -53,7 +55,9 @@ a{-webkit-tap-highlight-color:transparent;}
   box-shadow:0 3px 0 rgba(0,0,0,.28);
   text-decoration:none; white-space:nowrap;
 }
-.btn-back:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28);}
+.btn-back{transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
+.btn-back:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 .screen-name{
   flex:1 1 auto; min-width:0; text-align:center;
   font-family:var(--display); font-weight:600; color:#fff;
@@ -87,7 +91,9 @@ a{-webkit-tap-highlight-color:transparent;}
 }
 .pill-crystal[aria-pressed="false"] .face{filter:grayscale(.85);}
 .pill-crystal[aria-pressed="false"] .facewrap::after{opacity:1;}
-.pill-crystal:active .pill{transform:translateY(2px);}
+.pill-crystal .pill{transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
+.pill-crystal:active .pill{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.3);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 .btn-mute{
   width:44px; height:44px; border:0; border-radius:50%;
   background:rgba(255,255,255,.16); color:#fff;
@@ -95,47 +101,61 @@ a{-webkit-tap-highlight-color:transparent;}
 }
 .btn-mute svg{width:22px; height:22px; display:block;}
 .btn-mute[aria-pressed="true"]{color:rgba(255,255,255,.55);}
-.btn-mute:active{transform:translateY(1px);}
+.btn-mute{transition:transform .18s cubic-bezier(.34,1.45,.64,1), background .18s ease;}
+.btn-mute:active{transform:translateY(1px) scale(.94);
+  transition:transform .05s ease-out;}
 
-/* ---------- Crystal stage strip (reserved grid row) ---------- */
-.crystal-strip{
-  position:relative; overflow:hidden; pointer-events:none;
-  display:flex; flex-direction:column;
-  height:16.5cqh; min-height:92px; max-height:180px;
-  background:
-    linear-gradient(180deg, rgba(10,20,40,.34) 0, rgba(10,20,40,0) 14px),
-    linear-gradient(180deg,#f7f4fd 0%, var(--stage) 55%, #e9e2f8 100%);
-  box-shadow:inset 0 10px 18px -12px rgba(10,20,40,.45);
+/* ---------- Crystal free layer (NO reserved stage/strip — she floats over
+   the page in a pointer-events:none layer; her stopping spots are placed
+   clear of every button/CTA, and her caption plate travels with her,
+   never over her body) ---------- */
+.crystal-float{
+  position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:5;
 }
-/* stage: Crystal's figure area — her figure is the only thing in it;
-   the caption lives in its own row beneath the stage, never over her */
-.crystal-stage{position:relative; flex:1 1 auto; min-height:0; overflow:hidden;}
-.crystal-strip .floor-shadow{
-  position:absolute; bottom:7%; width:120px; height:14px; border-radius:50%;
+.crystal-float .floor-shadow{
+  position:absolute; width:110px; height:13px; border-radius:50%;
   background:radial-gradient(ellipse at center, rgba(23,32,68,.3), rgba(23,32,68,0) 70%);
   transform:translateX(-50%);
 }
 .crystal-actor{
-  position:absolute; bottom:2%; height:94%; aspect-ratio:auto;
+  position:absolute; aspect-ratio:292/560;
   transform:translateX(-50%); will-change:left;
 }
-.crystal-actor img{height:100%; width:auto; display:block;}
-.crystal-actor .pose-point{display:none;}
-.crystal-actor.pointing .pose-point{display:block;}
-.crystal-actor.pointing .pose-walk{display:none;}
+.crystal-actor .flipper{display:block; position:relative; width:100%; height:100%; transition:transform .3s ease;}
 .crystal-actor.flip .flipper{transform:scaleX(-1);}
-.crystal-actor .flipper{display:block; height:100%;}
-.crystal-actor .bob{display:block; height:100%; animation:bob .36s ease-in-out infinite alternate;}
+.crystal-actor .bob{display:block; position:relative; width:100%; height:100%; animation:bob .36s ease-in-out infinite alternate;}
 @keyframes bob{from{transform:translateY(0)} to{transform:translateY(-1.6%)}}
 .crystal-actor.still .bob{animation:none;}
+.crystal-actor img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  display:block; transition:opacity .25s ease;
+}
+.crystal-actor .pose-point{opacity:0;}
+.crystal-actor.pointing .pose-point{opacity:1;}
+.crystal-actor.pointing .pose-walk{opacity:0;}
 .crystal-tap{
-  position:absolute; bottom:0; height:100%; width:110px; transform:translateX(-50%);
+  position:absolute; width:110px; transform:translateX(-50%);
   background:transparent; border:0; pointer-events:auto; padding:0;
 }
-html[data-crystal="off"] .crystal-strip{display:none;}
-/* inner pages: Crystal stands at the right end of her strip */
-.crystal-strip.static .crystal-actor{left:auto; right:2.5%; transform:none;}
-.crystal-strip.static .crystal-tap{left:auto; right:2.5%; transform:none;}
+html[data-crystal="off"] .crystal-float{display:none;}
+
+/* front door: she walks a band across the open middle of the doors — her
+   stops (24% / 50% / 76%) sit clear of the price lines and gold buttons
+   down in the door feet */
+.crystal-float.walk .crystal-actor{bottom:33%; height:15cqh; min-height:80px;}
+.crystal-float.walk .floor-shadow{bottom:32.3%;}
+.crystal-float.walk .crystal-tap{bottom:33%; height:15cqh; min-height:80px;}
+.crystal-float.walk .crystal-caption{top:calc(67% + 6px); transform:translateX(-50%);}
+
+/* inner pages: she stands in the bottom-right corner, in open floor beside
+   the content; her caption plate sits to her LEFT, level with her feet —
+   never over her body, never over a control */
+.crystal-float.stand .crystal-actor{left:auto; right:2.5%; bottom:36px; transform:none; height:13.5cqh; min-height:76px;}
+.crystal-float.stand .floor-shadow{left:auto; right:calc(2.5% + .3cqh); bottom:33px; transform:none; width:6.4cqh; height:11px;}
+.crystal-float.stand .crystal-tap{left:auto; right:2.5%; bottom:36px; transform:none; height:13.5cqh; min-height:76px;}
+.crystal-float.stand .crystal-caption{right:calc(2.5% + 7.2cqh + 8px); bottom:40px; width:min(58vw,470px);}
+/* deck pages (play): the deck nav owns the bottom of the stage, so she
+   stands above it */
 
 /* ---------- legal strip (deepened band — white text legal here) ---------- */
 .legal{
@@ -172,55 +192,38 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   color:var(--ink); background:var(--gold); border-radius:999px; padding:13px 26px;
   box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 5px 0 var(--gold-lip);
 }
-.btn-gold:active{transform:translateY(3px); box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 2px 0 var(--gold-lip);}
-.btn-next{
-  display:inline-flex; align-items:center; gap:8px; border:0;
-  font-weight:900; font-size:16px; letter-spacing:.03em;
-  color:var(--ink); background:#fff; border-radius:999px; padding:12px 22px;
-  box-shadow:0 4px 0 rgba(0,0,0,.22);
-}
-.btn-next:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(0,0,0,.22);}
-.deck-nav{
-  display:flex; align-items:center; justify-content:space-between; gap:10px;
-  width:100%; max-width:560px; margin:0 auto; padding:6px 16px 8px;
-}
-.dots{display:flex; align-items:center; gap:7px;}
-.dots .dot{width:11px; height:11px; border-radius:50%; background:rgba(255,255,255,.45); border:2px solid rgba(23,58,94,.35);}
-.dots .dot.on{background:#fff;}
-.dots-label{font-weight:800; font-size:13px; color:var(--ink); background:rgba(255,255,255,.85); padding:3px 10px; border-radius:999px;}
+.btn-gold{transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
+.btn-gold:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 1px 0 var(--gold-lip);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 .spacer{flex:1 1 auto; min-height:0;}
-
-/* mini Crystal pop-in (reserved flex space beside panels — never an overlay) */
-.crystal-mini{display:flex; align-items:flex-end; gap:8px; pointer-events:none;}
-.crystal-mini img{height:64px; width:auto; display:block;}
-.crystal-mini .tag{
-  background:#fff; color:var(--ink); font-weight:800; font-size:13.5px; line-height:1.3;
-  border-radius:14px; padding:7px 11px; box-shadow:0 3px 0 rgba(0,0,0,.16); max-width:30ch;
-}
 
 @media (prefers-reduced-motion: reduce){
   .crystal-actor .bob{animation:none;}
+  body{animation:none;}
+  .crystal-actor img, .crystal-actor .flipper{transition:none;}
   *{scroll-behavior:auto!important;}
 }
 @media (max-height:500px){
-  .crystal-strip{height:15cqh; min-height:64px;}
+  .crystal-float.walk .crystal-actor{height:13cqh; min-height:70px;}
+  .crystal-float.stand .crystal-actor{height:12cqh; min-height:66px;}
+  .crystal-float.stand .crystal-tap{height:12cqh; min-height:66px;}
   .screen-name{font-size:17px;}
 }
 
 /* ---------- decks (play / create): 3 locked screens, one stage ---------- */
 .stage{display:flex; flex-direction:column;}
-.screens{position:relative; flex:1 1 auto; min-height:0;}
-.stage .deck-nav{flex:0 0 auto; position:relative; z-index:5;}
-.stage-play{background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 46%, var(--green-dark) 88%, var(--green-deep) 100%);}
-.stage-create{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 46%, var(--orange-dark) 88%, var(--orange-deep) 100%);}
-.screen{
-  position:absolute; inset:0; overflow:hidden;
-  display:flex; flex-direction:column; align-items:center;
-  padding:1.7cqh 16px 1.3cqh; gap:1.5cqh;
-  opacity:0; visibility:hidden; transition:opacity .18s ease;
-}
-.screen.active{opacity:1; visibility:visible;}
-.screen > *{flex:0 0 auto;}
+.stage-play{--acc:var(--green); --acc-dark:var(--green-dark); --acc-deep:var(--green-deep);
+  background:linear-gradient(180deg,var(--green-top) 0%, var(--green) 46%, var(--green-dark) 88%, var(--green-deep) 100%);}
+.stage-create{--acc:var(--orange); --acc-dark:var(--orange-dark); --acc-deep:var(--orange-deep);
+  background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 46%, var(--orange-dark) 88%, var(--orange-deep) 100%);}
+/* Bingo Card Maker identity: Royal Purple #7c3aed */
+.stage-doctor{--acc:#2563eb; --acc-dark:#1d4ed8; --acc-deep:#1e3a8a;
+  background:linear-gradient(180deg,#6ea8ff 0%, #2563eb 46%, #1d4ed8 88%, #1e3a8a 100%);}
+.stage-bingo{--acc:#7c3aed; --acc-dark:#5b21b6; --acc-deep:#4c1d95;
+  background:linear-gradient(180deg,#9d6bf5 0%, #7c3aed 46%, #5b21b6 88%, #4c1d95 100%);}
+/* Kids' Worksheets Maker identity: Bubblegum Pink #e84393 */
+.stage-kids{--acc:#e84393; --acc-dark:#b81d68; --acc-deep:#9d1457;
+  background:linear-gradient(180deg,#f76fb1 0%, #e84393 46%, #b81d68 88%, #9d1457 100%);}
 .chipgrid{display:flex; flex-wrap:wrap; gap:1cqh; justify-content:center; max-width:840px;}
 .chipgrid .chip{font-size:clamp(13.5px,2cqh,17px);}
 .band{
@@ -243,6 +246,8 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   font-weight:900; font-size:15px; min-height:44px; padding:8px 20px;
   display:inline-flex; align-items:center; gap:7px;
 }
+.billing-toggle button{transition:transform .16s cubic-bezier(.34,1.45,.64,1), background .18s ease, color .18s ease;}
+.billing-toggle button:active{transform:scale(.95); transition:transform .05s ease-out;}
 .billing-toggle button[aria-pressed="true"]{background:var(--ink); color:#fff;}
 .billing-toggle .save-tag{
   font-size:11.5px; font-weight:900; background:var(--gold); color:var(--ink);
@@ -268,20 +273,19 @@ html[data-crystal="off"] .crystal-strip{display:none;}
 .plan .price .per{font-size:.42em; font-weight:600; color:#47617c;}
 .plan .was{font-weight:800; font-size:14px; color:#47617c;}
 .plan .was s{color:#a33b2e;}
-.plan .save-line{font-weight:900; font-size:14px; color:var(--green-dark);}
-.stage-create .plan .save-line{color:var(--orange-dark);}
+.plan .save-line{font-weight:900; font-size:14px; color:var(--acc-dark, var(--green-dark));}
 .plan ul{list-style:none; display:flex; flex-direction:column; gap:.45cqh;}
 .plan ul li{font-weight:700; font-size:14px; line-height:1.3; padding-left:20px; position:relative;}
-.plan ul li::before{content:"✓"; position:absolute; left:0; color:var(--green-dark); font-weight:900;}
-.stage-create .plan ul li::before{color:var(--orange-dark);}
+.plan ul li::before{content:"✓"; position:absolute; left:0; color:var(--acc-dark, var(--green-dark)); font-weight:900;}
 .plan .buy{
   margin-top:auto; border:0; border-radius:999px; min-height:48px;
   font-weight:900; font-size:16px; letter-spacing:.03em; width:100%;
-  background:var(--green-dark); color:#fff; box-shadow:0 4px 0 var(--green-deep);
+  background:var(--acc-dark, var(--green-dark)); color:#fff; box-shadow:0 4px 0 var(--acc-deep, var(--green-deep));
+  transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);
 }
-.stage-create .plan .buy{background:var(--orange-dark); box-shadow:0 4px 0 var(--orange-deep);}
 .plan.rec .buy{background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);}
-.plan .buy:active{transform:translateY(2px);}
+.plan .buy:active{transform:translateY(3px); box-shadow:0 1px 0 var(--acc-deep, var(--green-deep));
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 .plan .soon{text-align:center; font-weight:800; font-size:12.5px; color:#47617c;}
 .plan .facts{font-size:12.5px; line-height:1.5; font-weight:600; color:#3c4a5a; border-top:2px dashed rgba(23,58,94,.15); padding-top:.8cqh;}
 .guarantee{
@@ -310,6 +314,8 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   font-size:calc(var(--cell)*.54); line-height:1; display:flex; align-items:center; justify-content:center;
   user-select:none; -webkit-user-select:none; touch-action:none;
 }
+.ws-grid .cell{transition:transform .12s cubic-bezier(.34,1.45,.64,1), background .15s ease;}
+.ws-grid .cell:active{transform:scale(.88);}
 .ws-grid .cell.sel{background:#ffe9a8;}
 .ws-grid .cell.found{background:var(--green); color:#fff;}
 .ws-side{display:flex; flex-direction:column; gap:7px; min-width:104px;}
@@ -322,7 +328,9 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   border:0; border-radius:999px; min-height:40px; padding:8px 16px;
   font-weight:900; font-size:14px; background:var(--ink); color:#fff; box-shadow:0 3px 0 rgba(0,0,0,.3);
 }
-.btn-small:active{transform:translateY(2px);}
+.btn-small{transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
+.btn-small:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.3);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 
 /* ---------- create demo (options + sample book) ---------- */
 .opt-panel{
@@ -334,7 +342,11 @@ html[data-crystal="off"] .crystal-strip{display:none;}
 .opt-chip{
   border:3px solid rgba(23,58,94,.16); background:#fff; color:var(--ink);
   border-radius:999px; min-height:44px; padding:8px 18px; font-weight:900; font-size:15px;
+  box-shadow:0 3px 0 rgba(23,58,94,.28);
+  transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1), background .18s ease;
 }
+.opt-chip:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(23,58,94,.28);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 .opt-chip[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink);}
 .sample-frame{
   background:#fff; border-radius:12px; box-shadow:0 8px 24px rgba(10,20,40,.3);
@@ -348,14 +360,6 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   max-width:94%; text-align:left; box-shadow:0 4px 0 var(--green-deep);
 }
 .stamp.show{display:flex;}
-.flip-row{display:flex; align-items:center; gap:10px;}
-.flip-row .pg-label{font-weight:900; font-size:14px; color:#fff; background:rgba(23,58,94,.4); padding:5px 12px; border-radius:999px; min-width:150px; text-align:center;}
-.btn-flip{
-  border:0; border-radius:999px; min-height:44px; padding:8px 18px;
-  font-weight:900; font-size:15px; background:#fff; color:var(--ink); box-shadow:0 3px 0 rgba(0,0,0,.22);
-}
-.btn-flip:active{transform:translateY(2px);}
-.btn-flip:disabled{opacity:.45;}
 
 @media (max-width:620px){
   .plans{flex-direction:column; align-items:center;}
@@ -365,22 +369,20 @@ html[data-crystal="off"] .crystal-strip{display:none;}
   .ws-words{flex-direction:row; flex-wrap:wrap; justify-content:center;}
 }
 
-/* ---------- Crystal's caption line (subtitle along her stage floor) ---------- */
+/* ---------- Crystal's caption line (floating plate that travels with her —
+   under her feet on the door, beside her on inner pages; never over her
+   body, never a speech bubble) ---------- */
 .crystal-caption{
-  flex:0 0 auto; align-self:center;
-  width:min(92%,620px); margin:2px 0 5px;
+  position:absolute; z-index:2; width:min(92%,620px);
   background:rgba(255,255,255,.95); color:var(--ink);
   font-weight:700; font-size:clamp(12.5px,1.95cqh,15px); line-height:1.32;
   text-align:center; border-radius:12px; padding:6px 12px;
   box-shadow:0 3px 0 rgba(0,0,0,.18);
-  display:-webkit-box; -webkit-line-clamp:2; line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-  /* hard cap landing exactly on line 2's bottom edge (top padding + 2 lines,
-     bottom padding folded in) so a clamped line can never peek half-cut */
-  padding-top:7px; padding-bottom:0; max-height:calc(2 * 1.32em + 7px);
+  transition:opacity .25s ease;
 }
+.crystal-caption.bump{animation:capIn .3s ease;}
+@keyframes capIn{from{opacity:.15} to{opacity:1}}
 html[data-crystal="off"] .crystal-caption{display:none;}
-/* no line to show = no row: the stage gets the whole strip back */
-.crystal-caption:empty{padding-top:0; padding-bottom:0; margin-top:0; margin-bottom:0; box-shadow:none;}
 
 /* ---------- plans: mobile plan picker + height tiers ---------- */
 .plan-picker{display:none;}
@@ -394,6 +396,8 @@ html[data-crystal="off"] .crystal-caption{display:none;}
     border:0; border-radius:999px; background:transparent; color:var(--ink);
     font-weight:900; font-size:14px; min-height:40px; padding:7px 16px;
   }
+  .plan-picker button{transition:transform .16s cubic-bezier(.34,1.45,.64,1), background .18s ease, color .18s ease;}
+  .plan-picker button:active{transform:scale(.95); transition:transform .05s ease-out;}
   .plan-picker button[aria-pressed="true"]{background:var(--ink); color:#fff;}
   .plans .plan{display:none;}
   .plans .plan.mobile-on{display:flex;}
@@ -401,10 +405,12 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 @media (max-height:740px){
   .guarantee small{display:none;}
   .plan .facts{font-size:11.8px; line-height:1.42;}
-  .screen{gap:1.1cqh;}
 }
 @media (max-height:660px){
-  .crystal-strip{height:13.5cqh; min-height:84px;}
+  .crystal-float.walk .crystal-actor{height:13.5cqh; min-height:74px; bottom:34%;}
+  .crystal-float.walk .crystal-tap{height:13.5cqh; min-height:74px; bottom:34%;}
+  .crystal-float.walk .floor-shadow{bottom:33.3%;}
+  .crystal-float.walk .crystal-caption{top:calc(66% + 6px);}
   .billing-toggle button{min-height:40px; padding:6px 16px;}
   .plan .price{font-size:32px;}
   .plan ul li{font-size:13px;}
@@ -412,9 +418,7 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 }
 
 /* ---------- demo fit rules (panels flex; JS scales the puzzle to the box) ---------- */
-.screen .ws-panel{flex:1 1 auto; min-height:0; width:100%; max-width:560px; align-items:center;}
 .ws-side{min-width:92px;}
-.screen .sample-frame{flex:1 1 auto; min-height:0; width:min(94%,430px); display:flex; flex-direction:column;}
 .sample-frame .frame-clip{flex:1 1 auto; min-height:0; width:100%; position:relative; overflow:hidden;}
 .frame-scale{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);}
 .sample-frame iframe{transform-origin:top left; display:block; border:0;}
@@ -425,18 +429,20 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .ws-words li{font-size:11.5px; padding:3px 6px;}
 }
 @media (max-height:740px){
-  .crystal-strip{height:12.5cqh; min-height:80px;}
+  .crystal-float.stand .crystal-actor{height:12cqh; min-height:70px;}
+  .crystal-float.stand .crystal-tap{height:12cqh; min-height:70px;}
 }
-.chip-btn{border:0; font:inherit; cursor:pointer; text-align:center;}
-.chip-btn:active{transform:translateY(2px);}
+.chip-btn{border:0; font:inherit; cursor:pointer; text-align:center;
+  transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);}
+.chip-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.18);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
 
 /* ---------- plans rework: name+price row, meta line, mobile 2x2 features ---------- */
 .phead{display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
 .pmeta{font-size:13.5px; line-height:1.35; min-height:1.1em;}
 .pmeta .was{font-weight:800; color:#47617c;}
 .pmeta .was s{color:#a33b2e;}
-.pmeta .save-line{font-weight:900; color:var(--green-dark);}
-.stage-create .pmeta .save-line{color:var(--orange-dark);}
+.pmeta .save-line{font-weight:900; color:var(--acc-dark, var(--green-dark));}
 @media (max-width:620px){
   .plan ul{display:grid; grid-template-columns:1fr 1fr; gap:5px 12px;}
   .plan ul li{font-size:12.5px; line-height:1.25;}
@@ -445,8 +451,8 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .plan .soon{font-size:11.5px;}
 }
 @media (max-height:740px){
-  .crystal-strip{height:11.5cqh; min-height:76px;}
-  .deck-nav{padding-top:3px; padding-bottom:5px;}
+  .crystal-float.walk .crystal-actor{height:12.5cqh; min-height:70px;}
+  .crystal-float.walk .crystal-tap{height:12.5cqh; min-height:70px;}
   .stage-create .band small{display:none;}
   .chipgrid .chip{padding:.55cqh 10px; font-size:12.5px;}
   .plan .facts{font-size:11.5px; line-height:1.38;}
@@ -459,7 +465,7 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 /* ---------- Crystal bits: crooked letter, sway, spin, confetti, paddles ---------- */
 .crooked{display:inline-block; transform:rotate(5deg); transition:transform .45s ease;}
 .crooked.fixed{transform:rotate(0deg);}
-.crystal-strip.static .flipper{animation:sway 5.5s ease-in-out infinite alternate; transform-origin:50% 100%;}
+.crystal-float.stand .crystal-actor .flipper{animation:sway 5.5s ease-in-out infinite alternate; transform-origin:50% 100%;}
 @keyframes sway{from{transform:rotate(-1.1deg)} to{transform:rotate(1.1deg)}}
 .crystal-actor.spin .bob{animation:none; transition:transform .85s cubic-bezier(.3,.7,.4,1); transform:rotate(360deg);}
 .confetti-bit{position:absolute; top:-12px; width:7px; height:11px; border-radius:2px; z-index:3; pointer-events:none; animation:confetti-fall 2.3s ease-in forwards;}
@@ -475,7 +481,7 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 .opt-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center;}
 .opt-head .paddle{transform:rotate(-3deg);}
 @media (prefers-reduced-motion: reduce){
-  .crystal-strip.static .flipper{animation:none;}
+  .crystal-float.stand .crystal-actor .flipper{animation:none;}
   .crooked{transition:none;}
 }
 
@@ -494,8 +500,9 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .stage-create .band small{display:none;}
 }
 @media (max-height:740px){
-  .crystal-strip{height:10.5cqh; min-height:78px;}
-  .crystal-caption{-webkit-line-clamp:1; line-clamp:1; font-size:12px; padding:5px 10px 0; margin:1px 0 4px; max-height:calc(1 * 1.32em + 5px);}
+  .crystal-float.stand .crystal-actor{height:11.5cqh; min-height:68px;}
+  .crystal-float.stand .crystal-tap{height:11.5cqh; min-height:68px;}
+  .crystal-caption{font-size:12px; padding:5px 10px;}
 }
 
 /* ---------- narrow phones: top bar breathing room ---------- */
@@ -515,8 +522,13 @@ html[data-crystal="off"] .crystal-caption{display:none;}
 /* ---------- short frames (landscape phones): compact tier ----------
    Portrait is the primary frame; a turned phone must still fit whole. */
 @media (max-height:500px){
-  .crystal-strip{height:56px; min-height:56px;}
-  .crystal-caption{-webkit-line-clamp:1; line-clamp:1; font-size:11.5px; padding:4px 9px 0; margin:1px 0 3px; max-height:calc(1 * 1.32em + 4px);}
+  .crystal-float.walk .crystal-actor{height:54px; min-height:54px; bottom:36%;}
+  .crystal-float.walk .crystal-tap{height:54px; min-height:54px; bottom:36%;}
+  .crystal-float.walk .floor-shadow{bottom:35.2%;}
+  .crystal-float.walk .crystal-caption{top:calc(64% + 4px);}
+  .crystal-float.stand .crystal-actor{height:54px; min-height:54px;}
+  .crystal-float.stand .crystal-tap{height:54px; min-height:54px;}
+  .crystal-caption{font-size:11.5px; padding:4px 9px;}
   .btn-gold{padding:10px 22px; font-size:15px;}
 }
 /* ---------- create showcase: phone-width trims (layout only) ----------
@@ -547,4 +559,497 @@ html[data-crystal="off"] .crystal-caption{display:none;}
   .plan ul li{font-size:12px;}
   .plan .buy{min-height:42px;}
   .proofline{padding:.35cqh 10px;}
+}
+
+/* ---------- create chooser: three makers stacked top to bottom, each in
+   its OWN identity colour, write-up inside its own section ---------- */
+.gen-list{
+  flex:1 1 auto; min-height:0; width:100%; max-width:920px; margin:0 auto;
+  display:flex; flex-direction:column; gap:10px; padding:12px 12px 17cqh;
+}
+.gen-note{
+  flex:0 0 auto; align-self:center; text-align:center; color:#fff;
+  font-weight:800; font-size:13.5px; line-height:1.35;
+  background:rgba(23,58,94,.35); border-radius:999px; padding:.6cqh 16px;
+}
+.gen-section{
+  flex:1 1 0; min-height:0; position:relative; overflow:hidden;
+  border-radius:22px; text-decoration:none; color:var(--ink);
+  display:grid; grid-template-columns:1fr auto; grid-template-areas:"title go" "card card";
+  align-items:center; align-content:center; column-gap:12px; row-gap:.8cqh;
+  padding:1.2cqh 18px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 5px 0 var(--g3);
+  transition:transform .18s cubic-bezier(.34,1.45,.64,1), filter .2s ease;
+}
+.gen-section:active{transform:scale(.99); filter:brightness(1.06);}
+/* Puzzle Book Generator = the site orange #ff6a00 (the create door's colour) */
+.gen-books{background:linear-gradient(180deg,var(--orange-top) 0%, var(--orange) 55%, var(--orange-dark) 100%); --g1:#c25100; --g2:#9a3f00; --g3:#6e2d00;}
+/* Bingo Card Maker = Royal Purple #7c3aed */
+.gen-bingo{background:linear-gradient(180deg,#9d6bf5 0%, #7c3aed 55%, #5b21b6 100%); --g1:#5b21b6; --g2:#4c1d95; --g3:#3b1478;}
+/* Check Your Book (The Book Doctor) = Cobalt Blue #2563eb */
+.gen-doctor{background:linear-gradient(180deg,#6ea8ff 0%, #2563eb 55%, #1d4ed8 100%); --g1:#1d4ed8; --g2:#1e3a8a; --g3:#16296b;}
+/* Kids' Worksheets Maker = Bubblegum Pink #e84393 */
+.gen-kids{background:linear-gradient(180deg,#f76fb1 0%, #e84393 55%, #b81d68 100%); --g1:#b81d68; --g2:#9d1457; --g3:#7c0f45;}
+.gen-title{
+  grid-area:title;
+  font-family:var(--display); font-weight:600; color:var(--ink);
+  font-size:clamp(24px,4.6cqh,36px); line-height:1.05; letter-spacing:-.01em;
+  text-shadow:0 1px 0 var(--g1), 0 2px 0 var(--g1), 0 3px 0 var(--g2), 0 4px 0 var(--g2), 0 5px 0 var(--g3), 0 8px 12px rgba(10,25,45,.3);
+}
+.gen-card{
+  grid-area:card;
+  background:rgba(255,255,255,.95); color:var(--ink); border-radius:14px;
+  font-weight:700; font-size:clamp(13px,2cqh,16px); line-height:1.38;
+  padding:1.1cqh 14px; box-shadow:0 3px 0 rgba(0,0,0,.16); max-width:64ch;
+}
+.gen-card b{font-weight:900;}
+.gen-go{grid-area:go; padding:9px 20px; font-size:14px;}
+@media (max-width:620px){
+  .gen-section{padding:1.1cqh 13px;}
+  .gen-card{max-width:none;}
+}
+@media (max-height:740px){
+  .gen-list{gap:8px; padding:9px 10px 17cqh;}
+  .gen-note{font-size:12px; padding:.45cqh 12px;}
+  .gen-card{font-size:12.5px; line-height:1.32; padding:.8cqh 11px;}
+  .gen-title{font-size:22px;}
+  .gen-go{padding:8px 16px; font-size:13px;}
+}
+
+/* ---------- one generator, one screen: headline + features + demo +
+   pricing + buy, all on the generator's own page ---------- */
+.gen-page{
+  flex:1 1 auto; min-height:0; width:100%; max-width:1060px; margin:0 auto;
+  display:flex; flex-direction:column; align-items:center;
+  padding:1.3cqh 14px 1.1cqh; gap:1.1cqh; overflow:hidden;
+}
+.gen-page .headline{font-size:clamp(25px,4.6cqh,38px);}
+.gen-layout{
+  flex:1 1 auto; min-height:0; width:100%;
+  display:grid; grid-template-rows:minmax(0,1fr) auto; gap:1.1cqh;
+}
+.gen-demo{display:flex; flex-direction:column; gap:1cqh; min-height:0; align-items:center;}
+.gen-demo .sample-frame{flex:1 1 auto; min-height:0; width:min(94%,430px); display:flex; flex-direction:column;}
+.gen-buy{display:flex; flex-direction:column; gap:1cqh; align-items:center; min-height:0;}
+.plans.single .plan{max-width:520px; width:100%;}
+@media (min-width:920px){
+  .gen-layout{grid-template-rows:none; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); align-items:stretch;}
+  .gen-buy{justify-content:center;}
+}
+@media (max-height:740px){
+  .gen-page{gap:.8cqh; padding-top:1cqh;}
+  .gen-page .headline{font-size:24px;}
+}
+
+/* ---------- generator page extras: kicker, handwriting, book doctor ---------- */
+.gen-kicker{
+  align-self:center; background:#fff; color:var(--acc-deep); border-radius:999px;
+  font-family:var(--display); font-weight:600; letter-spacing:.14em; font-size:12.5px;
+  padding:5px 14px 4px; box-shadow:0 3px 0 rgba(0,0,0,.18); margin:0;
+}
+.trace-row{
+  font-family:var(--display); font-weight:600; font-size:clamp(26px,5cqh,36px);
+  letter-spacing:.12em; text-align:center; color:#8fa2b8; line-height:1.3;
+  padding:2px 4px; border-bottom:2px dotted #c3cedb; white-space:nowrap; overflow:hidden;
+}
+.trace-row.trace{color:transparent; -webkit-text-stroke:1.5px #7d8fa5;}
+.trace-row.try{height:1.35em;}
+.name-row{display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap;}
+.name-input{
+  font:inherit; font-weight:800; font-size:16px; color:var(--ink); text-align:center;
+  border:3px solid var(--acc); border-radius:12px; padding:7px 10px; width:170px; background:#fff;
+}
+.doctor-panel{
+  background:#fff; border-radius:20px; box-shadow:0 5px 0 rgba(0,0,0,.16);
+  padding:1.4cqh 14px; width:100%; max-width:520px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.doctor-panel .stamp{position:static; transform:none; max-width:100%;}
+.check-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:5px; width:100%;}
+.check-list li{
+  background:#eef4ff; border-radius:10px; padding:6px 12px; font-weight:700; font-size:13.5px;
+  color:#33507e; text-align:left; opacity:.35; transition:opacity .3s ease;
+}
+.check-list li.done{opacity:1;}
+.check-list li .fix{color:var(--acc-dark); font-weight:900;}
+
+/* ---------- bingo demo (real generated card, daub it yourself) ---------- */
+.bingo-panel{
+  background:#fff; border-radius:22px; box-shadow:0 6px 0 rgba(0,0,0,.16);
+  padding:12px; display:flex; flex-direction:column; gap:9px; align-items:center;
+  flex:1 1 auto; min-height:0; justify-content:center; width:min(94%,430px);
+}
+.bingo-head{display:grid; grid-template-columns:repeat(5,1fr); gap:4px; width:min(100%,300px);}
+.bingo-head span{font-family:var(--display); font-weight:600; font-size:22px; color:var(--acc-dark); text-align:center;}
+.bingo-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; width:min(100%,300px);}
+.bingo-cell{
+  aspect-ratio:1; border:2px solid rgba(23,58,94,.15); border-radius:9px; padding:0;
+  background:#eef4fb; color:var(--ink); font-weight:900; font-size:16px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 2px 0 rgba(23,58,94,.2);
+  transition:transform .14s cubic-bezier(.34,1.45,.64,1), box-shadow .14s cubic-bezier(.34,1.45,.64,1), background .15s ease;
+}
+.bingo-cell:active{transform:translateY(1px) scale(.94); box-shadow:0 1px 0 rgba(23,58,94,.2);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
+.bingo-cell.daub{background:var(--acc); color:#fff; border-color:var(--acc-dark);}
+.bingo-cell.free{background:var(--gold); border-color:var(--gold-lip); font-size:11px; letter-spacing:.03em;}
+.demo-status{font-weight:800; font-size:13.5px; min-height:1.3em; text-align:center; color:var(--ink);}
+
+/* ---------- kids' worksheet demo (a real little worksheet, generated live) ---------- */
+.sheet-panel{
+  background:#fff; border-radius:22px; box-shadow:0 6px 0 rgba(0,0,0,.16);
+  padding:14px; display:flex; flex-direction:column; gap:10px; align-items:center;
+  flex:1 1 auto; min-height:0; justify-content:center; width:min(94%,430px);
+}
+.sheet-title{font-family:var(--display); font-weight:600; font-size:21px; text-align:center; line-height:1.15;}
+.sheet-stars{
+  font-size:clamp(24px,5cqh,36px); line-height:1.25; letter-spacing:.18em;
+  color:var(--acc); text-align:center; max-width:11em;
+}
+
+/* ---------- generator pages: short-screen fit (all billing states) ---------- */
+@media (max-width:920px) and (max-height:740px){
+  .gen-page{gap:6px;}
+  .chipgrid.types{display:none;}
+  .gen-buy{gap:7px;}
+  .gen-buy .guarantee{padding:7px 10px; font-size:12.5px;}
+  .gen-buy .guarantee small{display:none;}
+  .gen-buy .plan .facts{font-size:11px; line-height:1.35;}
+  .gen-buy .plan ul li{padding:2.5px 0;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:5px; padding-bottom:5px;}
+}
+@media (min-width:920px) and (max-height:840px){
+  .gen-page{gap:8px;}
+  .gen-buy{gap:8px;}
+  .gen-buy .plan{padding:12px 14px;}
+  .gen-buy .plan ul li{padding:3px 0;}
+  .gen-buy .guarantee{padding:8px 12px;}
+  .gen-buy .guarantee small{display:none;}
+  .gen-buy .proofline{font-size:12px;}
+}
+
+/* ---------- round-2 fit fixes (from the QA matrix) ---------- */
+/* door page on phones: Crystal's whole unit (body + caption) rides ~1.5%
+   higher so her caption clears the doors' price lines; on short phones
+   she is a touch smaller too — same top edge, feet higher */
+@media (max-width:480px){
+  .crystal-float.walk .crystal-actor{bottom:35.5%;}
+  .crystal-float.walk .crystal-tap{bottom:35.5%;}
+  .crystal-float.walk .floor-shadow{bottom:34.8%;}
+  .crystal-float.walk .crystal-caption{top:calc(64.5% + 6px); font-size:11.5px;}
+}
+@media (max-width:480px) and (max-height:740px){
+  .crystal-float.walk .crystal-actor{height:12cqh;}
+  .crystal-float.walk .crystal-tap{height:12cqh;}
+}
+/* play deck: slimmer Crystal + caption so the demo's own buttons stay clear */
+/* generator pages at phone widths: a little air back in every state */
+@media (max-width:920px){
+  .gen-page .headline{font-size:clamp(24px,6cqh,34px);}
+  .gen-buy .plan ul li{padding:3px 0;}
+  .gen-buy .guarantee{padding:9px 12px;}
+  .gen-page .chipgrid{gap:6px;}
+}
+/* book doctor on short phones: compact checklist, stamp carries the result */
+@media (max-width:920px) and (max-height:740px){
+  .check-list li{font-size:12.5px; padding:4px 10px;}
+  .doctor-panel{gap:6px; padding:10px 12px;}
+  .doctor-panel .demo-status{display:none;}
+  .doctor-panel .stamp{font-size:12px;}
+}
+/* desktop short screens: buy column trims so plans + guarantee + proof fit */
+@media (min-width:920px) and (max-height:840px){
+  .gen-page .headline{font-size:32px;}
+  .gen-kicker{padding:3px 12px 2px;}
+  .gen-buy{gap:7px;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:5px; padding-bottom:5px;}
+  .gen-buy .plan{padding:10px 12px;}
+  .gen-buy .plan ul li{padding:2px 0;}
+  .gen-buy .plan .price{font-size:25px;}
+  .gen-buy .plan .facts{line-height:1.35;}
+}
+
+/* ---------- round-3 fit fixes ---------- */
+/* play demo on phones: the word-search side row keeps Crystal's corner
+   clear, and her deck caption rides 12px lower, above the deck nav */
+/* bingo on short phones: a slightly smaller card keeps its button clear */
+@media (max-width:920px) and (max-height:740px){
+  .bingo-grid{max-width:252px; margin:0 auto;}
+  .bingo-panel{gap:6px;}
+  .gen-buy .proofline{display:none;}
+  .gen-buy .plan ul li{padding:2px 0;}
+  .gen-buy .plan .facts{line-height:1.3;}
+}
+@media (max-width:920px) and (min-height:741px){
+  .gen-buy .guarantee{padding:7px 10px;}
+  .gen-buy .plan{padding:12px;}
+  .gen-page .headline{font-size:29px;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:6px; padding-bottom:6px;}
+  .gen-buy .proofline{font-size:12px;}
+}
+@media (min-width:920px) and (max-height:840px){
+  .gen-page{gap:6px;}
+  .gen-page .headline{font-size:30px;}
+  .gen-page .chipgrid .chip{padding-top:2px; padding-bottom:2px; font-size:13px;}
+  .gen-buy .plan{gap:6px;}
+  .gen-buy .plan .buy{padding-top:9px; padding-bottom:9px;}
+  .gen-buy .plan .facts{font-size:11.5px;}
+  .gen-buy .guarantee{font-size:12.5px; padding:6px 10px;}
+}
+
+/* ---------- standalone screen column (post-deck pages) ---------- */
+.page-col{
+  flex:1 1 auto; min-height:0; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center;
+  padding:1.7cqh 16px 1.3cqh; gap:1.5cqh;
+}
+.page-col > *{flex:0 0 auto;}
+/* single-plan pages (bingo / doctor / letters): their one card always shows,
+   even where the deck-era picker rule hides unpicked cards */
+.plans.single .plan{display:flex;}
+
+/* ---------- round-4 fit fixes ---------- */
+@media (max-width:920px) and (max-height:740px){
+  .gen-kicker{display:none;}
+  .gen-page .chipgrid{display:none;}
+  .bingo-grid{max-width:150px;}
+  .bingo-panel{gap:4px; padding:8px 10px;}
+  .check-list li{padding:3px 9px;}
+  .trace-row{font-size:22px;}
+  .sheet-panel{gap:6px;}
+  .gen-buy .plan{gap:5px;}
+  .gen-buy .plan ul{font-size:12.5px;}
+  .gen-buy .guarantee{font-size:12px; padding:5px 9px;}
+}
+@media (max-width:920px) and (min-height:741px){
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:4px; padding-bottom:4px;}
+  .gen-page .headline{font-size:27px;}
+  .gen-buy .plan{padding:10px;}
+  .gen-buy .guarantee{padding:5px 10px;}
+}
+@media (min-width:920px) and (max-height:840px){
+  .gen-buy .guarantee{padding:5px 10px;}
+  .gen-kicker{padding:2px 12px 1px;}
+}
+
+/* ---------- round-5 fit fixes ---------- */
+/* demo page: the word-search panel flexes like it did in the deck, so
+   fitWS can shrink the grid to the room the screen actually gives it */
+.page-col .ws-panel{flex:1 1 auto; min-height:0; width:100%; max-width:560px;}
+/* door caption on short phones: a hair smaller so it clears the prices */
+@media (max-width:480px) and (max-height:740px){
+  .crystal-float.walk .crystal-caption{font-size:11px; line-height:1.22;}
+}
+@media (min-width:920px) and (max-height:840px){
+  .gen-buy{gap:6px;}
+  .gen-buy .proofline{font-size:11.5px;}
+}
+
+@media (max-width:480px){
+  .crystal-float.walk .crystal-caption{top:calc(64.5% + 3px); padding-top:4px; padding-bottom:4px;}
+}
+
+/* ---------- round-6 fit fixes: gen pages fit by construction ---------- */
+.gen-demo{overflow:hidden;}
+@media (max-width:620px){
+  .gen-page .chipgrid{display:none;}
+  .gen-page .headline{font-size:24px;}
+  .gen-buy .guarantee small{display:none;}
+  .gen-buy .guarantee{padding:8px 10px;}
+  .gen-buy .plan .facts{font-size:11.5px;}
+  .gen-buy .plan ul li{padding:3px 0;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:6px; padding-bottom:6px;}
+  .bingo-grid{width:min(100%,24cqh); margin:0 auto;}
+  .check-list li{font-size:13px; padding:5px 10px;}
+  .gen-go{display:none;}
+  .gen-title::after{content:" \2192";}
+  .gen-card{font-size:13.5px; line-height:1.35;}
+}
+@media (max-width:620px) and (max-height:740px){
+  .gen-list{padding-bottom:15.5cqh;}
+  .gen-title{font-size:20px;}
+  .gen-title::after{content:" \2192";}
+  .gen-card{font-size:12px; line-height:1.3; padding:.7cqh 10px;}
+  .gen-section{padding:6px 12px; row-gap:6px;}
+  .bingo-panel .bingo-head{display:none;}
+  .bingo-panel .demo-status{display:none;}
+  .sheet-panel .demo-status{display:none;}
+}
+
+/* ---------- round-7: caption reserve band + small-screen compaction ---------- */
+.gen-page{padding-bottom:64px;}
+@media (max-width:920px){
+  .gen-page .chipgrid{display:none;}
+}
+@media (max-width:620px){
+  .crystal-float.stand .crystal-caption{width:min(74vw,470px); font-size:12px;}
+  .gen-buy .plan{padding:12px 14px; gap:6px;}
+  .gen-buy .plan ul li{font-size:12px;}
+  .gen-buy .plan .buy{padding-top:9px; padding-bottom:9px;}
+  .gen-buy .guarantee{padding:7px 10px;}
+  .gen-buy .guarantee svg{width:22px; height:22px;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding:5px 12px; font-size:13px;}
+  .opt-panel{gap:8px; padding:10px 12px;}
+  .opt-head{flex-wrap:nowrap;}
+  .opt-chip{font-size:12.5px; padding:7px 11px;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .gen-page .headline{font-size:20px;}
+  .check-list li:nth-child(n+4){display:none;}
+  .opt-chip{font-size:11.5px; padding:5px 9px;}
+  .bingo-grid{width:min(100%,17.5cqh);}
+  .gen-buy .plan .facts{font-size:10.5px; line-height:1.28;}
+}
+
+/* ---------- round-8: honest panel heights, compact buy at <=920 ---------- */
+.bingo-panel,.doctor-panel,.sheet-panel,.opt-panel{flex-shrink:0;}
+.doctor-panel{position:relative;}
+.doctor-panel .stamp{position:absolute; top:8px; left:10px; right:10px; z-index:3;}
+@media (min-width:920px){
+  .plan ul{column-count:2; column-gap:18px;}
+}
+@media (max-width:920px){
+  .gen-page .proofline{display:none;}
+  .gen-buy .plan{padding:12px 14px; gap:6px;}
+  .gen-buy .plan ul li{font-size:12.5px;}
+  .gen-buy .plan .buy{padding-top:9px; padding-bottom:9px;}
+  .gen-buy .plan .facts{font-size:11.5px;}
+  .gen-buy .guarantee{padding:7px 10px;}
+  .gen-buy .guarantee svg{width:22px; height:22px;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding:5px 12px; font-size:13px; min-height:0; line-height:1.2;}
+}
+@media (max-width:620px){
+  .gen-page .gen-kicker{display:none;}
+  .gen-buy .plan .facts{font-size:10.5px; line-height:1.25;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .bingo-panel .btn-small{display:none;}
+  .sheet-title{display:none;}
+  .gen-page .sample-frame{display:none;}
+}
+
+/* ---------- round-9: measured fit (probe-driven) ---------- */
+@media (min-width:621px){
+  .gen-page{padding-bottom:76px;}
+}
+@media (min-width:920px){
+  .gen-buy .plan{gap:8px; padding:14px 16px;}
+  .gen-buy .plan .price{font-size:26px;}
+  .gen-buy .plan ul li{font-size:13px; line-height:1.3;}
+  .gen-buy .plan .buy{padding-top:10px; padding-bottom:10px;}
+  .gen-buy .plan .soon{font-size:11.5px;}
+  .gen-buy .plan .facts{font-size:12.5px; line-height:1.3;}
+  .gen-buy .proofline{font-size:12px; line-height:1.3;}
+}
+@media (max-width:920px){
+  .plan ul{display:grid; grid-template-columns:1fr 1fr; gap:5px 12px;}
+  .gen-buy .plan .price{font-size:22px;}
+  .gen-buy .guarantee{padding:5px 10px;}
+  .check-list li{padding:4px 8px;}
+  .gen-demo .btn-small{padding-top:7px; padding-bottom:7px;}
+}
+@media (min-width:621px) and (max-width:920px){
+  .bingo-grid{width:min(100%,270px);}
+  .trace-row{font-size:28px; line-height:1.15;}
+}
+@media (max-width:620px){
+  .gen-buy .plan{gap:5px; padding:10px 12px;}
+  .gen-buy .plan ul li{padding:2px 0;}
+  .name-row{flex-wrap:nowrap;}
+  .name-row input{min-width:0; flex:1 1 auto;}
+  .name-row .btn-small{flex:0 0 auto;}
+  .bingo-grid{width:min(100%,165px);}
+  .trace-row{line-height:1.15;}
+  .opt-chip{font-size:11.5px; padding:5px 8px;}
+  #btnGenerate{padding-top:8px; padding-bottom:8px;}
+  .sheet-panel{padding:8px 10px; gap:5px;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .bingo-grid{width:min(100%,118px);}
+}
+
+/* ---------- round-10 ---------- */
+.bingo-grid{aspect-ratio:1; grid-template-rows:repeat(5,minmax(0,1fr));}
+@media (min-width:920px){
+  .gen-buy .phead{flex-direction:row; align-items:center;}
+  .gen-buy .pname{font-size:16px;}
+  .gen-buy .plan .facts{column-count:2; column-gap:16px;}
+  .gen-buy .plan .soon{line-height:1.2;}
+}
+@media (max-width:620px){
+  .gen-page{padding-bottom:56px;}
+  .gen-buy .plan ul li{padding:0;}
+  .gen-buy .plan .buy{padding-top:7px; padding-bottom:7px;}
+  .gen-buy .plan .facts{line-height:1.2;}
+  .gen-buy .plan .price{font-size:20px;}
+  .doctor-panel{padding:8px 10px; gap:6px;}
+  .opt-chip{font-size:10.5px; padding:4px 7px;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .trace-row{font-size:19px;}
+}
+
+/* ---------- round-11: min-height tax removal ---------- */
+@media (max-width:920px){
+  .gen-buy .plan .buy{min-height:0;}
+  .gen-demo .btn-small{min-height:0;}
+}
+@media (min-width:920px){
+  .gen-buy .pmeta{font-size:12.5px; line-height:1.3;}
+}
+@media (max-width:620px){
+  .check-list li{font-size:12.5px; padding:3px 8px;}
+  .opt-panel{padding:8px 10px; gap:6px;}
+  #btnGenerate{min-height:0;}
+}
+@media (min-width:920px){
+  .gen-buy .proofline{font-size:11.5px;}
+}
+/* ---------- round-12 ---------- */
+.gen-buy:has(#billingToggle [data-billing="yearly"][aria-pressed="true"]) .plan .soon{display:none;}
+@media (max-width:920px) and (max-height:740px){
+  .bingo-cell{font-size:11px; line-height:1;}
+}
+@media (max-width:620px){
+  .opt-panel{gap:4px; padding:6px 10px;}
+  .opt-panel .paddle{font-size:9px; padding:2px 7px;}
+}
+
+/* ---------- round-13 ---------- */
+@media (max-width:620px){
+  .gen-buy .pmeta{font-size:11px; line-height:1.25; min-height:0;}
+  .gen-buy .rec-tag{font-size:10px; padding:2px 8px;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .opt-label{display:none;}
+  #btnGenerate{padding-top:6px; padding-bottom:6px;}
+}
+/* ---------- round-14 ---------- */
+@media (max-width:620px){
+  .opt-row{flex-wrap:nowrap;}
+  .opt-chip{white-space:nowrap;}
+  .gen-buy .pmeta{font-size:10px; line-height:1.2;}
+  .gen-buy .plan{gap:4px;}
+}
+@media (max-width:620px){
+  .opt-chip{min-height:0; padding:3px 7px;}
+  #btnGenerate{font-size:12.5px; padding-top:5px; padding-bottom:5px;}
+  .gen-buy .plan .facts{font-size:10px;}
+}
+/* ---------- topbar: nothing in the bar may be squeezed ---------- */
+.btn-back,.pill-crystal,.btn-mute{flex:0 0 auto;}
+@media (max-width:480px){
+  .topbar{gap:6px;}
+  .screen-name{font-size:16px;}
+}
+@media (max-height:740px){
+  .ws-side{gap:5px;}
+  .ws-side .ws-title{font-size:16px;}
+  .ws-words{gap:2px;}
+  .ws-words li{padding:2px 6px; font-size:11px;}
+  .ws-status{font-size:12.5px;}
+  .ws-side .btn-small{min-height:0; padding:6px 12px;}
+}
+@media (max-width:920px) and (max-height:740px){
+  .bingo-cell.free{font-size:8px; letter-spacing:0;}
 }

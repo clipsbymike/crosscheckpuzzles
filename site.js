@@ -1,7 +1,8 @@
-/* CrossCheck Puzzles v2 — shared shell behaviour.
-   Top bar (Crystal pill + site mute), no-scroll guards, deck navigation,
-   Crystal's door routine, and her caption strip (text of the line she is
-   "saying" — ready to sync to the real audio clock when recordings land). */
+/* CrossCheck Puzzles — shared shell behaviour.
+   Top bar (Crystal pill + site mute), no-scroll guards,
+   Crystal's door routine in her free float layer (no reserved stage), and
+   her caption plate (text of the line she is "saying" — ready to sync to
+   the real audio clock when recordings land). */
 (function(){
   "use strict";
 
@@ -118,15 +119,23 @@
     }
   };
 
-  /* ---------- caption strip (inside Crystal's stage; never a bubble) ---------- */
+  /* ---------- caption plate (floats with Crystal; never a bubble, never
+     over her body) ---------- */
   var capEl = document.getElementById("crystalCaption");
   var capCtx = [], capIdx = 0, capFlashText = null, capFlashTimer = 0, capRotateTimer = 0;
+  var lastCapText = null;
   function renderCaption(){
     if(!capEl) return;
-    if(!crystalOn()){ capEl.textContent = ""; capEl.style.visibility = "hidden"; return; }
+    if(!crystalOn()){ capEl.textContent = ""; capEl.style.visibility = "hidden"; lastCapText = null; return; }
     var t = capFlashText || capCtx[capIdx] || "";
     capEl.textContent = t;
     capEl.style.visibility = t ? "visible" : "hidden";
+    if(t && t !== lastCapText){
+      capEl.classList.remove("bump");
+      void capEl.offsetWidth;
+      capEl.classList.add("bump");
+    }
+    lastCapText = t;
   }
   function rotateCaption(){
     if(capCtx.length > 1 && !capFlashText){ capIdx = (capIdx + 1) % capCtx.length; renderCaption(); }
@@ -202,63 +211,10 @@
     paintPill(); paintMute(); renderCaption();
   });
 
-  /* ---------- decks: screens, dots, back ---------- */
-  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen[data-name]"));
-  if(screens.length){
-    var label = document.getElementById("deckLabel");
-    var dotsWrap = document.getElementById("deckDots");
-    var prevBtn = document.querySelector('[data-nav="prev"]');
-    var nextBtn = document.querySelector('[data-nav="next"]');
-    var cur = 0;
-    var dots = screens.map(function(s, i){
-      var d = document.createElement("button");
-      d.type = "button";
-      d.className = "dot";
-      d.setAttribute("aria-label", "Go to screen " + (i + 1) + ": " + s.getAttribute("data-name"));
-      d.addEventListener("click", function(){ go(i); });
-      if(dotsWrap) dotsWrap.appendChild(d);
-      return d;
-    });
-    function captionFor(i){
-      var s = screens[i];
-      var c = s.getAttribute("data-caption");
-      if(!c) return;
-      if(i === 0 && returning && LINES.returning){
-        CCCaption.setContext([LINES.returning, c]);
-      } else {
-        CCCaption.setContext(c);
-      }
-    }
-    function go(i, silent){
-      cur = Math.max(0, Math.min(screens.length - 1, i));
-      screens.forEach(function(s, j){ s.classList.toggle("active", j === cur); });
-      dots.forEach(function(d, j){ d.classList.toggle("on", j === cur); });
-      if(label) label.textContent = "Screen " + (cur + 1) + " of " + screens.length;
-      if(prevBtn) prevBtn.style.visibility = cur === 0 ? "hidden" : "visible";
-      if(nextBtn) nextBtn.style.visibility = cur === screens.length - 1 ? "hidden" : "visible";
-      try{ history.replaceState(null, "", "#" + screens[cur].id); }catch(e){}
-      captionFor(cur);
-      if(!silent) document.dispatchEvent(new CustomEvent("cc:screen", {detail:{index:cur, id:screens[cur].id}}));
-    }
-    if(prevBtn) prevBtn.addEventListener("click", function(){ go(cur - 1); });
-    if(nextBtn) nextBtn.addEventListener("click", function(){ go(cur + 1); });
-    document.querySelectorAll("[data-goto]").forEach(function(b){
-      b.addEventListener("click", function(){ go(parseInt(b.getAttribute("data-goto"), 10) || 0); });
-    });
-    var start = 0;
-    if(location.hash){
-      var hi = screens.findIndex(function(s){ return "#" + s.id === location.hash; });
-      if(hi >= 0) start = hi;
-    }
-    go(start, true);
-    document.dispatchEvent(new CustomEvent("cc:screen", {detail:{index:start, id:screens[start].id}}));
-    window.CCDeck = { go: go, index: function(){ return cur; } };
-  }
   var backBtn = document.getElementById("btnBack");
   if(backBtn){
     backBtn.addEventListener("click", function(){
-      if(window.CCDeck && CCDeck.index() > 0) CCDeck.go(CCDeck.index() - 1);
-      else location.href = "index.html";
+      location.href = "index.html";
     });
   }
 
@@ -288,8 +244,8 @@
   var actor = document.getElementById("crystalActor");
   var tapBtn = document.getElementById("crystalTap");
   if(actor && actor.getAttribute("data-mode") === "walk"){
-    var strip = actor.parentElement;
-    var shadow = strip.querySelector(".floor-shadow");
+    var layer = actor.parentElement;
+    var shadow = layer.querySelector(".floor-shadow");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var WALK = 3400, POINT = 3000, REST = 1600;
     var timers = [], paused = false, destroyed = false;
@@ -303,6 +259,14 @@
       actor.style.left = pct + "%";
       if(shadow) shadow.style.left = pct + "%";
       if(tapBtn) tapBtn.style.left = pct + "%";
+      /* her caption plate travels with her, clamped inside the screen */
+      if(capEl && layer.clientWidth){
+        var lw = layer.clientWidth;
+        var half = capEl.offsetWidth / 2;
+        var cx = (pct / 100) * lw;
+        cx = Math.max(half + 6, Math.min(lw - half - 6, cx));
+        capEl.style.left = (cx / lw * 100) + "%";
+      }
     }
     function pose(mode, flip){
       actor.classList.toggle("pointing", mode === "point");
@@ -320,7 +284,7 @@
       } else if(LINES.playPitch){
         CCCaption.setContext([LINES.playPitch]);
       }
-      actor.style.transition = "left " + WALK + "ms linear";
+      actor.style.transition = "left " + WALK + "ms ease-in-out";
       requestAnimationFrame(function(){ place(24); });
       later(function(){
         pose("point", false);
@@ -364,7 +328,7 @@
           paused = true;
           clearTimers();
           var rect = actor.getBoundingClientRect();
-          var srect = strip.getBoundingClientRect();
+          var srect = layer.getBoundingClientRect();
           var pct = ((rect.left + rect.width / 2 - srect.left) / srect.width) * 100;
           actor.style.transition = "none";
           place(Math.max(6, Math.min(94, pct)));
