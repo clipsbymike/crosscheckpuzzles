@@ -21,6 +21,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://crosscheckpuzzles.com/daily.html</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://crosscheckpuzzles.com/play-demo.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

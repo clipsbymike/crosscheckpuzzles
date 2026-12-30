@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Daily Three — Free Puzzles Every Day | CrossCheck Puzzles</title>
+<meta name="description" content="The Daily Three: three free CrossCheck Pocket puzzles, the same set for everyone, new at midnight. A word search, a scramble and a missing-vowel puzzle — play them right here.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/daily.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck Pocket — Daily Three">
+<meta property="og:description" content="Three fresh puzzles free every day — the same set for everyone, new at midnight.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/daily.html">
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
+  .ws-wrap{display:flex; gap:12px; align-items:center; justify-content:center; width:100%;}
+  .daily-panel .ws-grid{--cell:min(30px,8.2vw,4.4cqh);}
+  /* narrow phones: board on top, word chips in a row beneath it —
+     board + side list side by side measured 43px too wide at 360px */
+  @media (max-width:620px){
+    .ws-wrap{flex-direction:column; gap:8px;}
+    .daily-panel .ws-grid{--cell:min(30px,8.6vw,4.8cqh);}
+    .daily-panel .ws-side{flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:center; min-width:0; gap:6px;}
+    .daily-panel .ws-words{flex-direction:row; flex-wrap:wrap; justify-content:center;}
+    .daily-panel .ws-words li{font-size:11px; padding:2px 6px;}
+    .daily-panel .ws-status{width:100%; text-align:center;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back"><a class="btn-back" href="play.html" aria-label="Back to Pocket">← BACK</a></span>
+    <div class="screen-name">Daily <span class="check">Three</span></div>
+    <div class="top-cluster"></div>
+  </header>
+
+  <main class="stage stage-play">
+    <div class="page-col">
+      <span class="chip"><b>Free every day</b> — same three for everyone, new at midnight. <span id="todayLine"></span></span>
+      <div class="daily-picker" id="dailyPicker" role="group" aria-label="Choose today's puzzle">
+        <button type="button" data-game="ws" aria-pressed="true">Word search</button>
+        <button type="button" data-game="scramble" aria-pressed="false">Scramble</button>
+        <button type="button" data-game="vowel" aria-pressed="false">Missing vowel</button>
+      </div>
+
+      <section class="daily-panel" id="panel-ws" aria-label="Today's word search">
+        <div class="ws-wrap">
+          <div class="ws-grid" id="dGrid" role="grid" aria-label="Daily word search puzzle"></div>
+          <div class="ws-side">
+            <div class="ws-title" id="dTheme">Find 5 words</div>
+            <ul class="ws-words" id="dWords"></ul>
+            <div class="ws-status" id="dStatus">Drag over a word to find it!</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="daily-panel" id="panel-scramble" aria-label="Today's word scramble" hidden>
+        <div class="daily-big" id="scrLetters">—</div>
+        <p class="daily-clue" id="scrClue"></p>
+        <div class="daily-row">
+          <input class="daily-input" id="scrInput" type="text" autocomplete="off" aria-label="Your guess for the scrambled word">
+          <button class="btn-small" id="scrCheck" type="button">Check</button>
+        </div>
+        <div class="daily-status" id="scrStatus">Unscramble the word, then tap Check.</div>
+      </section>
+
+      <section class="daily-panel" id="panel-vowel" aria-label="Today's missing vowel puzzle" hidden>
+        <div class="daily-big" id="vowDisplay">—</div>
+        <p class="daily-clue">The vowels went missing. Type the whole saying, vowels back in.</p>
+        <div class="daily-row">
+          <input class="daily-input" id="vowInput" type="text" autocomplete="off" aria-label="Your guess for the saying">
+          <button class="btn-small" id="vowCheck" type="button">Check</button>
+        </div>
+        <div class="daily-status" id="vowStatus">One saying, zero vowels. Good luck!</div>
+      </section>
+
+      <a class="btn-gold" href="play-plans.html">Pocket plans</a>
+    </div>
+  </main>
+
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</div>
+<script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- one set for everyone today: everything derives from the
+     date with a seeded shuffle, so every visitor gets the same three
+     puzzles and they rotate at midnight — no server, no links out. --- */
+  var now = new Date();
+  var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+  var dayIdx = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  document.getElementById("todayLine").textContent =
+    now.toLocaleDateString("en-CA", {weekday:"long", month:"long", day:"numeric"}) + ".";
+
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var rng = mulberry32(seed);
+  function pick(arr, i){ return arr[((i % arr.length) + arr.length) % arr.length]; }
+  function shuffled(arr, r){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(r() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------- puzzle 1: word search (Pocket rules — drag to select,
+     found words turn CrossCheck green, one fixed board, no reset) ---- */
+  var THEMES = [
+    {name:"ANIMALS", words:["OTTER","BADGER","MOOSE","HERON","LYNX","BEAVER","RACCOON","FALCON"]},
+    {name:"KITCHEN", words:["KETTLE","TOASTER","MIXER","PLATE","SPOON","OVEN","APRON","CUPBOARD"]},
+    {name:"SPACE", words:["COMET","ORBIT","LUNAR","ASTEROID","GALAXY","ROCKET","METEOR","PLANET"]},
+    {name:"GARDEN", words:["TULIP","CARROT","PETAL","SOIL","SEEDS","RAKE","BLOOM","HARVEST"]},
+    {name:"WINTER", words:["FROST","MITTEN","SLED","ICICLE","STORM","BOOTS","CABIN","SKATE"]},
+    {name:"SPORTS", words:["SOCCER","TENNIS","HOCKEY","BOXING","ROWING","ARCHER","SPRINT","GOALIE"]}
+  ];
+  var theme = pick(THEMES, dayIdx);
+  var wsWords = shuffled(theme.words, mulberry32(seed + 7)).slice(0, 5);
+  var N = 9;
+  var grid = [], placed = [];
+  (function buildWS(){
+    var r = mulberry32(seed + 21);
+    var dirs = [[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+    for(var attempt = 0; attempt < 60 && placed.length < wsWords.length; attempt++){
+      grid = Array.from({length:N}, function(){ return Array(N).fill(""); });
+      placed = [];
+      var ok = true;
+      for(var wi = 0; wi < wsWords.length; wi++){
+        var w = wsWords[wi], done = false;
+        for(var t = 0; t < 300 && !done; t++){
+          var d = dirs[Math.floor(r() * dirs.length)];
+          var sr = Math.floor(r() * N), sc = Math.floor(r() * N);
+          var er = sr + d[0] * (w.length - 1), ec = sc + d[1] * (w.length - 1);
+          if(er < 0 || er >= N || ec < 0 || ec >= N) continue;
+          var fits = true, cells = [];
+          for(var k = 0; k < w.length; k++){
+            var rr = sr + d[0] * k, cc = sc + d[1] * k;
+            if(grid[rr][cc] && grid[rr][cc] !== w[k]){ fits = false; break; }
+            cells.push([rr, cc]);
+          }
+          if(!fits) continue;
+          cells.forEach(function(cell, k){ grid[cell[0]][cell[1]] = w[k]; });
+          placed.push({word:w, cells:cells});
+          done = true;
+        }
+        if(!done){ ok = false; break; }
+      }
+      if(!ok) placed = [];
+    }
+    var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    for(var i = 0; i < N; i++) for(var j = 0; j < N; j++)
+      if(!grid[i][j]) grid[i][j] = letters[Math.floor(r() * 26)];
+  })();
+
+  var gridEl = document.getElementById("dGrid");
+  var wordsEl = document.getElementById("dWords");
+  var statusEl = document.getElementById("dStatus");
+  document.getElementById("dTheme").textContent = theme.name + " — find " + placed.length;
+  gridEl.style.gridTemplateColumns = "repeat(" + N + ", var(--cell))";
+  var cellEls = [];
+  grid.forEach(function(row, r){
+    row.forEach(function(ch, c){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "cell"; b.textContent = ch;
+      b.setAttribute("data-r", r); b.setAttribute("data-c", c);
+      b.setAttribute("aria-label", "Row " + (r+1) + " column " + (c+1) + ", letter " + ch);
+      gridEl.appendChild(b); cellEls.push(b);
+    });
+  });
+  var wordLis = {};
+  placed.forEach(function(p){
+    var li = document.createElement("li");
+    li.textContent = p.word;
+    wordsEl.appendChild(li); wordLis[p.word] = li;
+  });
+  function idx(r, c){ return r * N + c; }
+  function lineCells(a, b){
+    var dr = b.r - a.r, dc = b.c - a.c;
+    if(dr === 0 && dc === 0) return [a];
+    if(!(dr === 0 || dc === 0 || Math.abs(dr) === Math.abs(dc))) return null;
+    var steps = Math.max(Math.abs(dr), Math.abs(dc));
+    var sr = dr === 0 ? 0 : dr / Math.abs(dr), sc = dc === 0 ? 0 : dc / Math.abs(dc);
+    var out = [];
+    for(var i = 0; i <= steps; i++) out.push({r:a.r + sr * i, c:a.c + sc * i});
+    return out;
+  }
+  var foundWords = {}, foundCount = 0;
+  function paintSel(cells){
+    cellEls.forEach(function(el){ el.classList.remove("sel"); });
+    if(cells) cells.forEach(function(p){ cellEls[idx(p.r, p.c)].classList.add("sel"); });
+  }
+  function tryWord(cells){
+    if(!cells || cells.length < 3) return false;
+    var s = cells.map(function(p){ return grid[p.r][p.c]; }).join("");
+    var rev = s.split("").reverse().join("");
+    var hit = null;
+    placed.forEach(function(p){ if(p.word === s || p.word === rev) hit = p; });
+    if(!hit || foundWords[hit.word]) return false;
+    foundWords[hit.word] = true; foundCount++;
+    hit.cells.forEach(function(rc){ cellEls[idx(rc[0], rc[1])].classList.add("found"); });
+    wordLis[hit.word].classList.add("done");
+    statusEl.textContent = foundCount === placed.length
+      ? "All found! That's Daily One done — two to go."
+      : "Found " + hit.word + "! " + foundCount + " of " + placed.length + ".";
+    return true;
+  }
+  var anchor = null, dragStart = null, dragging = false;
+  function cellFromEvent(e){
+    var t = document.elementFromPoint(e.clientX, e.clientY);
+    var cell = t && t.closest ? t.closest(".cell") : null;
+    if(!cell || !gridEl.contains(cell)) return null;
+    return {r:+cell.getAttribute("data-r"), c:+cell.getAttribute("data-c")};
+  }
+  gridEl.addEventListener("pointerdown", function(e){
+    var p = cellFromEvent(e); if(!p) return;
+    e.preventDefault();
+    if(anchor && !dragging){
+      var cells = lineCells(anchor, p);
+      paintSel(cells);
+      if(tryWord(cells)){ anchor = null; paintSel(null); }
+      else { anchor = p; paintSel([p]); }
+      return;
+    }
+    dragStart = p; dragging = true;
+    paintSel([p]);
+  });
+  gridEl.addEventListener("pointermove", function(e){
+    if(!dragging || !dragStart) return;
+    var p = cellFromEvent(e); if(!p) return;
+    paintSel(lineCells(dragStart, p) || [dragStart]);
+  });
+  function endDrag(e){
+    if(!dragging) return;
+    dragging = false;
+    var p = cellFromEvent(e) || dragStart;
+    var cells = lineCells(dragStart, p);
+    if(cells && cells.length === 1){ anchor = dragStart; paintSel([dragStart]); dragStart = null; return; }
+    tryWord(cells);
+    paintSel(null);
+    anchor = null; dragStart = null;
+  }
+  gridEl.addEventListener("pointerup", endDrag);
+  gridEl.addEventListener("pointercancel", function(){ dragging = false; dragStart = null; paintSel(null); });
+
+  /* ---------- puzzle 2: word scramble ---------- */
+  var SCRAMBLES = [
+    {w:"PUZZLE", clue:"This whole site runs on them."},
+    {w:"GARDEN", clue:"Where the tulips live."},
+    {w:"ROCKET", clue:"It leaves the ground in a hurry."},
+    {w:"BANJO", clue:"Five strings, endless twang."},
+    {w:"HARBOUR", clue:"Where the boats sleep."},
+    {w:"MITTEN", clue:"A glove with one big room."},
+    {w:"CASTLE", clue:"A house with a moat attitude."},
+    {w:"PENCIL", clue:"A pencil-pusher's best friend."}
+  ];
+  var scr = pick(SCRAMBLES, dayIdx + 3);
+  var scrMix = shuffled(scr.w.split(""), mulberry32(seed + 43)).join("");
+  if(scrMix === scr.w) scrMix = scr.w.split("").reverse().join("");
+  document.getElementById("scrLetters").textContent = scrMix.split("").join(" ");
+  document.getElementById("scrClue").textContent = "Clue: " + scr.clue;
+  var scrStatus = document.getElementById("scrStatus");
+  function checkScramble(){
+    var v = document.getElementById("scrInput").value.trim().toUpperCase();
+    scrStatus.textContent = v === scr.w
+      ? "Got it — " + scr.w + "! That's Daily Two done."
+      : (v ? "Not quite — the letters were " + scrMix + ". Try again!" : "Type your guess first!");
+  }
+  document.getElementById("scrCheck").addEventListener("click", checkScramble);
+  document.getElementById("scrInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkScramble(); } });
+
+  /* ---------- puzzle 3: missing vowel ---------- */
+  var SAYINGS = [
+    "BETTER LATE THAN NEVER",
+    "A STITCH IN TIME SAVES NINE",
+    "THE EARLY BIRD GETS THE WORM",
+    "PRACTICE MAKES PERFECT",
+    "GOOD THINGS TAKE TIME",
+    "HOME IS WHERE THE HEART IS",
+    "LAUGHTER IS THE BEST MEDICINE",
+    "EVERY CLOUD HAS A SILVER LINING"
+  ];
+  var saying = pick(SAYINGS, dayIdx + 5);
+  document.getElementById("vowDisplay").textContent = saying.replace(/[AEIOU]/g, "·");
+  var vowStatus = document.getElementById("vowStatus");
+  function checkVowel(){
+    var v = document.getElementById("vowInput").value.trim().toUpperCase().replace(/\s+/g, " ");
+    vowStatus.textContent = v === saying
+      ? "That's it — " + saying + "! All three dailies done. See you at midnight!"
+      : (v ? "Close, but no. Read the consonants out loud — it helps!" : "Type your guess first!");
+  }
+  document.getElementById("vowCheck").addEventListener("click", checkVowel);
+  document.getElementById("vowInput").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); checkVowel(); } });
+
+  /* ---------- picker: three puzzles, one window ---------- */
+  var picker = document.getElementById("dailyPicker");
+  picker.addEventListener("click", function(e){
+    var b = e.target.closest("[data-game]"); if(!b) return;
+    picker.querySelectorAll("[data-game]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    ["ws","scramble","vowel"].forEach(function(k){
+      document.getElementById("panel-" + k).hidden = k !== b.getAttribute("data-game");
+    });
+  });
+})();
+</script>
+</body>
+</html>

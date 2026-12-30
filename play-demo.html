@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Try a Puzzle — CrossCheck Pocket | CrossCheck Puzzles</title>
 <meta name="description" content="Play a real word search right here, free — one of the nine CrossCheck Pocket games. Eight animals are hiding in the grid.">
 <link rel="canonical" href="https://crosscheckpuzzles.com/play-demo.html">
@@ -23,9 +23,9 @@
 <div class="shell">
 
   <header class="topbar">
-    <span class="slot-back"><a class="btn-back" href="play.html" aria-label="Back to Pocket">← Pocket</a></span>
+    <span class="slot-back"><a class="btn-back" href="play.html" aria-label="Back to Pocket">← BACK</a></span>
     <div class="screen-name">CrossCheck <span class="check">Pocket</span></div>
-    <div class="top-cluster" aria-hidden="true"></div>
+    <div class="top-cluster"></div>
   </header>
 
   <main class="stage stage-play">
@@ -37,11 +37,11 @@
           <div class="ws-title">Find 8 animals</div>
           <ul class="ws-words" id="wsWords"></ul>
           <div class="ws-status" id="wsStatus">Drag over a word to find it!</div>
-          <button class="btn-small" id="wsReset" type="button">Reset</button>
         </div>
       </div>
       <span class="proofline">Found words turn CrossCheck green — same rules as the full game.</span>
-      <a class="btn-gold" href="play-plans.html">See Pocket plans →</a>
+      <a class="btn-gold" href="daily.html">Daily Three</a>
+      <a class="btn-gold" href="play-plans.html">Pocket plans</a>
     </div>
   </main>
 
@@ -156,12 +156,6 @@
   }
   gridEl.addEventListener("pointerup", endDrag);
   gridEl.addEventListener("pointercancel", function(){ dragging = false; dragStart = null; paintSel(null); });
-  document.getElementById("wsReset").addEventListener("click", function(){
-    foundWords = {}; foundCount = 0; anchor = null; dragStart = null; dragging = false;
-    cellEls.forEach(function(el){ el.classList.remove("found"); el.classList.remove("sel"); });
-    Object.keys(wordLis).forEach(function(k){ wordLis[k].classList.remove("done"); });
-    statusEl.textContent = "Drag across a word, or tap its first and last letter.";
-  });
 })();
 </script>
 </body>

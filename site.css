@@ -837,7 +837,8 @@ a{-webkit-tap-highlight-color:transparent;}
   .gen-buy .proofline{font-size:11.5px;}
 }
 /* ---------- round-12 ---------- */
-.gen-buy:has(#billingToggle [data-billing="yearly"][aria-pressed="true"]) .plan .soon{display:none;}
+/* (removed in the fix build: hiding the soon line on yearly made the
+   billing toggle change the card's geometry — digits only, now) */
 @media (max-width:920px) and (max-height:740px){
   .bingo-cell{font-size:11px; line-height:1;}
 }
@@ -884,3 +885,227 @@ a{-webkit-tap-highlight-color:transparent;}
 @media (max-width:920px) and (max-height:740px){
   .bingo-cell.free{font-size:8px; letter-spacing:0;}
 }
+
+/* =====================================================================
+   FIX BUILD 2026-12-30 — Mike's banked catches + research L1–L15.
+   One system over every page: ALL CAPS type, red back buttons, reserved
+   check gutter, decorated-but-quiet backgrounds, ink rules, account
+   window, fixed-geometry money slots. Loaded last — wins on ties.
+   ===================================================================== */
+
+/* ---------- item 2 + 16: ALL CAPS type system ----------
+   Every visible word renders in caps. Tracking widens as type shrinks;
+   display faces sit near zero tracking. Prices/numbers use lining +
+   tabular figures so digits never wobble when a toggle flips them. */
+body{text-transform:uppercase; letter-spacing:.015em;}
+.headline,.door-title,.screen-name,.gen-title,.sheet-title,.ws-title,.plan .pname{
+  letter-spacing:0;}
+.chip,.plan ul li,.plan .facts,.plan .soon,.legal,.ws-words li,.check-list li,
+.gen-card,.lede,.band,.demo-status,.ws-status,.proofline,.guarantee,.pmeta,
+.door-hooks li,.opt-chip,.acct-note,.acct-soon{
+  letter-spacing:.035em;}
+.btn-gold,.buy,.btn-small,.billing-toggle button,.plan-picker button,
+.door-kicker,.gen-kicker,.opt-label,.btn-back,.btn-account{
+  letter-spacing:.06em;}
+.price,.door-price,.pmeta,.plan .facts,.billing-toggle,.sheet-stars{
+  font-variant-numeric:lining-nums tabular-nums;}
+/* the sample-book iframe is a book page, not site writing — leave it alone */
+.sample-frame iframe{text-transform:none;}
+
+/* ---------- item 19: transitions — forward from the right ~300ms
+   ease-out, back reversed ~250ms; taps already answer via :active --- */
+@keyframes pageInFwd{from{opacity:0; transform:translateX(26px)} to{opacity:1; transform:translateX(0)}}
+@keyframes pageInBack{from{opacity:0; transform:translateX(-26px)} to{opacity:1; transform:translateX(0)}}
+body{animation:pageInFwd .3s ease-out both;}
+body.nav-back{animation:pageInBack .25s ease-out both;}
+
+/* ---------- item 18: animation stop control state ---------- */
+body.no-motion *,body.no-motion *::before,body.no-motion *::after{
+  animation:none!important; transition:none!important;}
+
+/* ---------- item 9: back buttons are RED — red means exit/back only.
+   Same top-left seat on every screen (the .slot-back slot). ---------- */
+.btn-back{
+  background:#d92b1f; color:#fff;
+  box-shadow:0 3px 0 #8f1a12;
+  text-transform:uppercase;
+}
+.btn-back:active{box-shadow:0 1px 0 #8f1a12;}
+.topbar .slot-back{width:auto; min-width:44px;}
+
+/* ---------- item 12: account button, top-right utility cluster ------ */
+.top-cluster{flex:0 0 auto; display:flex; align-items:center; justify-content:flex-end; gap:6px; min-width:44px;}
+.btn-account{
+  border:0; border-radius:999px; min-height:44px; padding:0 16px;
+  background:#fff; color:var(--ink); font-weight:900; font-size:14px;
+  text-transform:uppercase; box-shadow:0 3px 0 rgba(0,0,0,.28);
+  transition:transform .16s cubic-bezier(.34,1.45,.64,1), box-shadow .16s cubic-bezier(.34,1.45,.64,1);
+}
+.btn-account:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28);
+  transition:transform .05s ease-out, box-shadow .05s ease-out;}
+.acct-overlay{
+  position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+  background:rgba(10,25,45,.55); padding:18px;
+}
+.acct-overlay[hidden]{display:none;}
+.acct-card{
+  background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+  max-height:calc(var(--app-height,100svh) - 36px); overflow:auto;
+  padding:18px; display:flex; flex-direction:column; gap:11px;
+  box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+}
+.acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-family:var(--display); font-weight:600; font-size:22px;}
+.acct-close{
+  border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+  background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+  box-shadow:0 3px 0 #8f1a12;
+}
+.acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+.acct-form{display:flex; flex-direction:column; gap:9px;}
+.acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+.acct-form input{
+  font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+  border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+  text-transform:none;
+}
+.acct-submit{
+  border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+  background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+.acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+.acct-soon.pulse{animation:soonPulse .45s ease;}
+.plan .soon.pulse{animation:soonPulse .45s ease;}
+@keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+.acct-motion-btn{
+  border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+  background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase;
+}
+
+/* ---------- item 5: checks live in a reserved gutter — the icon gets
+   its own fixed column and text can never slide under it ------------- */
+.plan ul li{
+  display:grid; grid-template-columns:20px minmax(0,1fr); column-gap:2px;
+  padding-left:0; align-items:start;
+}
+.plan ul li::before{position:static; left:auto; justify-self:center;}
+.check-list li{padding-left:12px;}
+
+/* ---------- items 6 + 15: the shell gap system — gaps shrink first,
+   one step-down under ~740px tall, fluid clamp spacing --------------- */
+.page-col{gap:clamp(8px,1.5cqh,16px); padding:clamp(8px,1.7cqh,18px) 16px clamp(8px,1.3cqh,14px);
+  max-width:1200px; margin:0 auto; width:100%;}
+.gen-page{gap:clamp(7px,1.1cqh,14px); padding-top:clamp(7px,1.3cqh,14px);}
+.gen-list{gap:clamp(8px,1.2cqh,12px); padding:12px;}
+.gen-layout{gap:clamp(7px,1.1cqh,14px);}
+.page-col > *, .gen-page > *{flex-shrink:1;}
+@media (max-height:740px){
+  .page-col{gap:8px; padding-top:8px; padding-bottom:7px;}
+  .gen-page{gap:7px;}
+  .gen-list{gap:8px; padding:9px 10px;}
+}
+
+/* ---------- items 10 + 18: decorated backgrounds — same-hue pattern,
+   edge-masked so the zone behind writing stays quiet, plus a soft
+   corner vignette. Transform/opacity only, stop control in Account. - */
+.stage::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(rgba(255,255,255,.22) 2.2px, transparent 2.7px),
+    radial-gradient(rgba(0,0,0,.12) 2.2px, transparent 2.7px);
+  background-size:46px 46px, 46px 46px;
+  background-position:0 0, 23px 23px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 78% at 50% 46%, transparent 46%, #000 92%);
+  mask-image:radial-gradient(ellipse 90% 78% at 50% 46%, transparent 46%, #000 92%);
+}
+.stage::after{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 40%, transparent 62%, rgba(10,25,45,.16) 100%);
+}
+.stage > *{position:relative; z-index:1;}
+.gen-section::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.20) 2px, transparent 2.5px);
+  background-size:38px 38px;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%, transparent 30%, transparent 78%, #000 100%);
+  mask-image:linear-gradient(90deg,#000 0%, transparent 30%, transparent 78%, #000 100%);
+}
+.gen-section > *{position:relative; z-index:1;}
+.door::before{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.16) 2px, transparent 2.5px);
+  background-size:40px 40px;
+  -webkit-mask-image:radial-gradient(ellipse 95% 80% at 50% 45%, transparent 52%, #000 95%);
+  mask-image:radial-gradient(ellipse 95% 80% at 50% 45%, transparent 52%, #000 95%);
+}
+.door > *{position:relative; z-index:1;}
+
+/* ---------- item 17: ink rules — dark ink on orange + pink (kept),
+   WHITE ink on cobalt + purple where text sits on the field -------- */
+.stage-doctor .headline,.stage-bingo .headline{
+  color:#fff;
+  text-shadow:0 1px 0 var(--acc-dark), 0 2px 0 var(--acc-dark), 0 3px 0 var(--acc-deep), 0 4px 0 var(--acc-deep), 0 7px 11px rgba(10,25,45,.3);
+}
+.gen-doctor .gen-title,.gen-bingo .gen-title{color:#fff;}
+.stage-doctor .gen-kicker,.stage-bingo .gen-kicker{color:var(--acc-deep);}
+
+/* ---------- item 20: money windows — fixed price slot, CAD tag inside
+   the price, guarantee line directly under the buy button ----------- */
+.plan .price{display:flex; align-items:baseline; gap:7px; flex-wrap:nowrap; white-space:nowrap;}
+.plan .phead{min-height:2.6em;}
+.plan .pmeta{min-height:2.5em;}
+.plan .price .cad{
+  font-family:var(--body); font-size:11px; font-weight:900; letter-spacing:.06em;
+  background:var(--ink); color:#fff; border-radius:6px; padding:2px 6px; align-self:center;
+}
+.guar-line{
+  text-align:center; font-weight:900; font-size:13px; letter-spacing:.04em;
+  color:var(--acc-dark, var(--green-dark));
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+.guar-line svg{width:17px; height:17px; flex:0 0 auto;}
+/* the meta + facts slots keep their reserved height at EVERY width, so
+   flipping monthly/yearly changes digits and words inside fixed slots —
+   the card's geometry never moves. An empty meta slot stays rendered
+   (invisible) instead of collapsing. */
+.plan .pmeta{min-height:2.7em;}
+.plan [data-meta][hidden]{display:block!important; visibility:hidden;}
+.plan .facts{min-height:6.1em;}
+@media (max-width:620px){ .plan .phead{min-height:0;} }
+
+/* ---------- item 21: inputs never below 16px (no focus squish/zoom),
+   drag capture stays on game boards only ---------------------------- */
+input,textarea,select{font-size:16px;}
+.ws-grid,.bingo-grid{touch-action:none;}
+.shell{touch-action:manipulation;}
+
+/* ---------- daily three window ---------- */
+.daily-picker{display:flex; gap:6px; flex-wrap:wrap; justify-content:center;}
+.daily-picker button{
+  border:0; border-radius:999px; min-height:44px; padding:8px 15px;
+  background:rgba(255,255,255,.92); color:var(--ink); font-weight:900; font-size:13.5px;
+  box-shadow:0 3px 0 rgba(0,0,0,.18); text-transform:uppercase; letter-spacing:.04em;
+}
+.daily-picker button[aria-pressed="true"]{background:var(--ink); color:#fff;}
+.daily-panel[hidden]{display:none;}
+.daily-panel{
+  background:#fff; border-radius:22px; box-shadow:0 6px 0 rgba(0,0,0,.16);
+  padding:12px; width:100%; max-width:560px; flex:1 1 auto; min-height:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+}
+.daily-big{
+  font-family:var(--display); font-weight:600; font-size:clamp(24px,5.4cqh,34px);
+  letter-spacing:.14em; text-align:center; line-height:1.25; word-break:break-word;
+}
+.daily-clue{font-weight:800; font-size:14.5px; text-align:center; line-height:1.4; max-width:40ch;}
+.daily-row{display:flex; gap:8px; justify-content:center; align-items:center; flex-wrap:wrap; width:100%;}
+.daily-input{
+  font:inherit; font-size:16px; font-weight:800; color:var(--ink); text-align:center;
+  border:3px solid var(--green-dark); border-radius:12px; padding:9px 10px; width:min(260px,72vw); background:#fff;
+  text-transform:uppercase;
+}
+.daily-status{font-weight:800; font-size:13.5px; text-align:center; min-height:1.3em; line-height:1.35;}
