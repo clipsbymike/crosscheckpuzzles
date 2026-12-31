@@ -2161,3 +2161,74 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
 .billing-toggle button[aria-pressed="true"],
 .plan-picker button[aria-pressed="true"]{background:var(--acc-dark, var(--ink)); color:#fff;}
 .opt-chip[aria-pressed="true"]{background:var(--acc-dark, var(--ink)); border-color:var(--acc-dark, var(--ink)); color:#fff;}
+
+/* =====================================================================
+   LEAD PAGE = THE PICTURE (Mike, 2026-12-30 ~21:28-21:34 EST,
+   enforcement protocol). The front door IS the approved lead
+   picture (LEAD-PAGE-APPROVED.webp, md5-verified byte-identical):
+   it fills the whole stage — a blurred cover of the same file
+   behind, the exact picture centred WHOLE in front (never cropped:
+   lettering and Crystal stay complete) — and the real buttons are
+   transparent hit areas laid ON TOP of the picture's own drawn
+   tiles, so the picture's chunky buttons are the buttons. A tap
+   presses the drawn tile (plum ring + shade). Daily done-state
+   shows as a small gold check badge on the tile's corner, driven
+   by the same site.js state layer as every other door.
+   ===================================================================== */
+.lead-wrap{
+  position:relative; flex:1 1 auto; min-height:0; width:100%;
+  overflow:hidden; display:flex; align-items:center; justify-content:center;
+  background:var(--ground);
+}
+.lead-blur{
+  position:absolute; inset:-24px;
+  background:url("LEAD-PAGE-APPROVED.webp") center/cover no-repeat;
+  filter:blur(16px) brightness(.82) saturate(1.05);
+}
+.lead-frame{
+  position:relative; flex:0 0 auto;
+  aspect-ratio:1152 / 2016;
+  height:min(100%, 175vw);
+  background:url("LEAD-PAGE-APPROVED.webp") center/100% 100% no-repeat;
+  box-shadow:0 0 44px rgba(10,4,26,.5);
+}
+.lead-hit{
+  position:absolute; display:block; cursor:pointer;
+  border-radius:12px; -webkit-tap-highlight-color:transparent;
+  background:transparent; border:0; padding:0; margin:0;
+  appearance:none; -webkit-appearance:none;
+}
+.lead-hit:active{
+  background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 3px var(--plum), inset 0 0 26px rgba(42,26,74,.4);
+}
+.lead-hit:focus-visible{outline:3px solid var(--gold-pop); outline-offset:1px;}
+.lead-hit .dstatus{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+.lead-hit.done::after{
+  content:"✓"; position:absolute; top:-7px; right:-7px;
+  width:24px; height:24px; border-radius:50%;
+  background:var(--gold-pop); color:var(--plum);
+  border:2.5px solid var(--plum);
+  font-size:14px; font-weight:900; line-height:1;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 3px 0 rgba(20,8,45,.5);
+}
+/* small landscape (Decision 19): the stage scrolls; the picture
+   keeps a viewport-sized stage of its own inside it */
+@media (orientation: landscape) and (max-height: 500px){
+  .lead-wrap{flex:0 0 auto; height:calc(100dvh - 118px); min-height:260px;}
+  .lead-frame{height:100%;}
+}
+
+/* =====================================================================
+   CONSISTENCY LAW (Mike, 2026-12-30 21:33 EST) — supersedes the
+   20:48 per-door button dressing above. Backgrounds vary per page;
+   the BUTTONS never do: one build everywhere, including selected
+   states. Every pressed/selected toggle, picker and chip takes the
+   same plum as the shared outline system, on every page alike.
+   ===================================================================== */
+.billing-toggle button[aria-pressed="true"],
+.plan-picker button[aria-pressed="true"],
+.daily-picker button[aria-pressed="true"]{background:var(--plum); color:#fff;}
+.opt-chip[aria-pressed="true"]{background:var(--plum); border-color:var(--plum); color:#fff;}
+.chip-btn[aria-pressed="true"]{background:var(--plum); border-color:var(--plum); color:#fff;}

@@ -16,13 +16,9 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#472B7A; --bgimg:url("bg-home.webp");}
-  body::before{background-position:50% 12%, 50% 12%;}
-  /* the hero is no longer a framed box (layout law, 2026-12-30):
-     the garden scene is the whole background and this zone is a
-     clear window onto it — Crystal shows through, content floats */
-  .hero-wrap{border:0; box-shadow:none; background:transparent; border-radius:0;}
+  body{--doorbg:#472B7A; --bgimg:url("LEAD-PAGE-APPROVED.webp");}
   .shell{--bar:#2A1A4A; --legalbg:#2A1A4A;}
+  .stage-launch{background:var(--ground); padding:0;}
 </style>
 </head>
 <body>
@@ -35,98 +31,38 @@
   </header>
 
   <main class="stage stage-launch">
-    <div class="launch-col">
+    <!-- THE LEAD PAGE IS THE APPROVED PICTURE (locked 2026-12-30).
+         The picture fills the whole stage; the real buttons are hit
+         areas laid on top of its own drawn tiles. Do not crop it,
+         panel it, or rebuild it out of HTML tiles. -->
+    <div class="lead-wrap">
+      <div class="lead-blur" aria-hidden="true"></div>
+      <div class="lead-frame" role="group" aria-label="CrossCheck Puzzles — the garden door. Crystal in her garden with today's free puzzles, all nine games, and the book tools.">
 
-      <div class="hero-wrap" role="img" aria-label="Crystal throwing the puzzle book like a frisbee in the garden"></div>
+        <button type="button" class="lead-hit" id="leadAccount" style="left:80.5%; top:1.6%; width:18.6%; height:4.8%" aria-label="Account"></button>
 
-      <div class="launch-head">
-        <span class="lh-name">TODAY'S PUZZLES <span class="star">★</span> FREE</span>
-        <span class="today-segs" data-segs aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span></span>
-      </div>
-      <div class="dtile-row">
-        <a class="dtile" data-daily="wordsearch" data-daily-door href="daily.html" style="--dc:#0b5c2a" aria-label="Daily word search — play free in Pocket">
-          <span class="motif" aria-hidden="true"><span class="mb"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
-          <span class="dname">Word Search</span>
-          <span class="dstatus" data-dstatus="wordsearch">Play · Free</span>
-        </a>
-        <a class="dtile" data-daily="scramble" data-daily-door href="daily.html" style="--dc:#9a3f00" aria-label="Daily word scramble — play free in Pocket">
-          <span class="motif" aria-hidden="true"><span class="big-letters">WROD</span></span>
-          <span class="dname">Word Scramble</span>
-          <span class="dstatus" data-dstatus="scramble">Play · Free</span>
-        </a>
-        <a class="dtile" data-daily="missingvowel" data-daily-door href="daily.html" style="--dc:#9d1457" aria-label="Daily missing vowel — play free in Pocket">
-          <span class="motif" aria-hidden="true"><span class="big-letters">B_N_N_</span></span>
-          <span class="dname">Missing Vowel</span>
-          <span class="dstatus" data-dstatus="missingvowel">Play · Free</span>
-        </a>
-      </div>
+        <a class="lead-hit" data-daily="wordsearch" data-daily-door href="daily.html" style="left:10.2%; top:45.6%; width:27.8%; height:12.4%" aria-label="Daily word search — play free in Pocket"><span class="dstatus" data-dstatus="wordsearch">Play · Free</span></a>
+        <a class="lead-hit" data-daily="scramble" data-daily-door href="daily.html" style="left:37.6%; top:45.6%; width:25.6%; height:12.4%" aria-label="Daily word scramble — play free in Pocket"><span class="dstatus" data-dstatus="scramble">Play · Free</span></a>
+        <a class="lead-hit" data-daily="missingvowel" data-daily-door href="daily.html" style="left:62.6%; top:45.6%; width:26.8%; height:12.4%" aria-label="Daily missing vowel — play free in Pocket"><span class="dstatus" data-dstatus="missingvowel">Play · Free</span></a>
 
-      <div class="launch-head">
-        <span class="lh-name">ALL NINE GAMES</span>
-      </div>
-      <div class="tile-grid">
-        <a class="gtile" href="play.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
-          <span class="glabel">Word Search</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#2563eb;--ledge:#1a46ad" aria-label="Crossword — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
-          <span class="glabel">Crossword</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#e8a90c;--ledge:#b57e06" aria-label="Cryptogram — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
-          <span class="glabel">Cryptogram</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#ff6a00;--ledge:#cc5200" aria-label="Word Scramble — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gtxt">WROD</span></span>
-          <span class="glabel">Word Scramble</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#0ea5a4;--ledge:#0b7c7b" aria-label="Maze — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="2" y="2" width="26" height="26"/><path d="M2 10h9v9h9"/><path d="M20 2v9h8"/><path d="M11 28V19"/></svg></span></span>
-          <span class="glabel">Maze</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#e84393;--ledge:#bc2a6f" aria-label="Missing Vowel — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
-          <span class="glabel">Missing Vowel</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#1d3a6e;--ledge:#13294f" aria-label="Number Search — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
-          <span class="glabel">Number Search</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#c2512f;--ledge:#9a3d21" aria-label="Hangman — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="26" height="26" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 27V4h15"/><path d="M21 4v4.5"/><circle cx="21" cy="11.5" r="3"/><path d="M21 14.5V21"/><path d="M21 21l-3.4 4.4M21 21l3.4 4.4"/><path d="M2.5 27h9"/></svg></span></span>
-          <span class="glabel">Hangman</span>
-        </a>
-        <a class="gtile" href="play.html" style="--face:#0e7c9c;--ledge:#0a5d77" aria-label="Sudoku — all games in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>5</i><i></i><i>3</i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></span></span>
-          <span class="glabel">Sudoku</span>
-        </a>
-      </div>
+        <a class="lead-hit" href="play.html" style="left:11.8%; top:60.4%; width:26.8%; height:7.4%" aria-label="Word Search — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:37.6%; top:60.4%; width:25.4%; height:7.4%" aria-label="Crossword — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:62.2%; top:60.4%; width:26.4%; height:7.4%" aria-label="Cryptogram — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:11.8%; top:67.9%; width:26.8%; height:7.4%" aria-label="Word Scramble — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:37.6%; top:67.9%; width:25.4%; height:7.4%" aria-label="Maze — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:62.2%; top:67.9%; width:26.4%; height:7.4%" aria-label="Missing Vowel — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:11.8%; top:75.4%; width:26.8%; height:7.4%" aria-label="Number Search — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:37.6%; top:75.4%; width:25.4%; height:7.4%" aria-label="Hangman — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit" href="play.html" style="left:62.2%; top:75.4%; width:26.4%; height:7.4%" aria-label="Sudoku — all games in CrossCheck Pocket"></a>
 
-      <div class="launch-head">
-        <span class="lh-name">THE BOOK TOOLS</span>
-      </div>
-      <div class="ctile-row">
-        <a class="ctile" href="puzzle-book-generator.html" style="--face:#ff6a00;--ledge:#cc5500" aria-label="The Puzzle Press — make print-ready puzzle books">
-          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#173a5e" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 1 2-2h12"/></svg></span></span>
-          <span class="clabel">The Puzzle Press</span>
-        </a>
-        <a class="ctile" href="check-your-book.html" style="--face:#2563eb;--ledge:#124bc7" aria-label="The Book Doctor — check and repair any puzzle book">
-          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#173a5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9.5 13.5l2 2 3.5-4.5"/></svg></span></span>
-          <span class="clabel">The Book Doctor</span>
-        </a>
-        <a class="ctile" href="handwriting-worksheets.html" style="--face:#e84393;--ledge:#d51a75" aria-label="Little Letters — handwriting worksheets">
-          <span class="cover" aria-hidden="true"><span class="ctxt">Aa</span></span>
-          <span class="clabel">Little Letters</span>
-        </a>
-        <a class="ctile" href="bingo-card-maker.html" style="--face:#e5322d;--ledge:#b31e1a" aria-label="Bingo Bonanza — custom bingo cards">
-          <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="#173a5e" aria-hidden="true"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1" fill="#e3a008"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></svg></span></span>
-          <span class="clabel">Bingo Bonanza</span>
-        </a>
-      </div>
+        <a class="lead-hit" href="puzzle-book-generator.html" style="left:10.8%; top:84.1%; width:20.8%; height:8.2%" aria-label="The Puzzle Press — make print-ready puzzle books"></a>
+        <a class="lead-hit" href="check-your-book.html" style="left:31.6%; top:84.1%; width:19.6%; height:8.2%" aria-label="The Book Doctor — check and repair any puzzle book"></a>
+        <a class="lead-hit" href="handwriting-worksheets.html" style="left:51.4%; top:84.1%; width:18.4%; height:8.2%" aria-label="Little Letters — handwriting worksheets"></a>
+        <a class="lead-hit" href="bingo-card-maker.html" style="left:70.2%; top:84.1%; width:19.4%; height:8.2%" aria-label="Bingo Bonanza — custom bingo cards"></a>
 
-      <a class="plans-strip" href="play-plans.html">See plans <span aria-hidden="true">★</span> 30-day guarantee</a>
+        <a class="lead-hit" href="play-plans.html" style="left:6.5%; top:92.1%; width:87%; height:5.6%" aria-label="See plans — 30-day guarantee"></a>
 
+      </div>
     </div>
   </main>
 
@@ -152,6 +88,15 @@
     document.querySelectorAll("[data-daily]").forEach(function(a){
       var type = a.getAttribute("data-daily");
       a.setAttribute("href", base + (base.indexOf("?") === -1 ? "?" : "&") + "daily=" + type);
+    });
+  }
+  /* The picture's own ACCOUNT pill opens the same account window
+     as the top-bar ACCOUNT button (site.js builds that button). */
+  var pill = document.getElementById("leadAccount");
+  if(pill){
+    pill.addEventListener("click", function(){
+      var b = document.getElementById("btnAccount");
+      if(b) b.click();
     });
   }
 })();
