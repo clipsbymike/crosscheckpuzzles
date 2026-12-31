@@ -2182,14 +2182,15 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
 }
 .lead-blur{
   position:absolute; inset:-24px;
-  background:url("LEAD-PAGE-APPROVED.webp") center/cover no-repeat;
+  background:url("LEAD-VILLAGE.webp") center/cover no-repeat;
   filter:blur(16px) brightness(.82) saturate(1.05);
 }
 .lead-frame{
   position:relative; flex:0 0 auto;
-  aspect-ratio:1152 / 2016;
-  height:min(100%, 175vw);
-  background:url("LEAD-PAGE-APPROVED.webp") center/100% 100% no-repeat;
+  aspect-ratio:2048 / 1152;
+  width:min(100%, calc((100dvh - 118px) * 16 / 9));
+  height:auto;
+  background:url("LEAD-VILLAGE.webp") center/100% 100% no-repeat;
   box-shadow:0 0 44px rgba(10,4,26,.5);
 }
 .lead-hit{
@@ -2217,7 +2218,7 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
    keeps a viewport-sized stage of its own inside it */
 @media (orientation: landscape) and (max-height: 500px){
   .lead-wrap{flex:0 0 auto; height:calc(100dvh - 118px); min-height:260px;}
-  .lead-frame{height:100%;}
+  .lead-frame{height:100%; width:auto;}
 }
 
 /* =====================================================================
