@@ -16,8 +16,13 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#0d2138;}
-  .shell{--bar:#0d2138; --legalbg:#0d2138;}
+  body{--doorbg:#472B7A; --bgimg:url("bg-home.webp");}
+  body::before{background-position:50% 12%, 50% 12%;}
+  /* the hero is no longer a framed box (layout law, 2026-12-30):
+     the garden scene is the whole background and this zone is a
+     clear window onto it — Crystal shows through, content floats */
+  .hero-wrap{border:0; box-shadow:none; background:transparent; border-radius:0;}
+  .shell{--bar:#2A1A4A; --legalbg:#2A1A4A;}
 </style>
 </head>
 <body>
@@ -32,8 +37,10 @@
   <main class="stage stage-launch">
     <div class="launch-col">
 
+      <div class="hero-wrap" role="img" aria-label="Crystal throwing the puzzle book like a frisbee in the garden"></div>
+
       <div class="launch-head">
-        <span class="lh-name">Today's puzzles <span class="star">★</span> Free</span>
+        <span class="lh-name">TODAY'S PUZZLES <span class="star">★</span> FREE</span>
         <span class="today-segs" data-segs aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span></span>
       </div>
       <div class="dtile-row">
@@ -55,7 +62,7 @@
       </div>
 
       <div class="launch-head">
-        <span class="lh-name">All nine games</span>
+        <span class="lh-name">ALL NINE GAMES</span>
       </div>
       <div class="tile-grid">
         <a class="gtile" href="play.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — all games in CrossCheck Pocket">
@@ -66,7 +73,7 @@
           <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
           <span class="glabel">Crossword</span>
         </a>
-        <a class="gtile" href="play.html" style="--face:#7c3aed;--ledge:#5b21b6" aria-label="Cryptogram — all games in CrossCheck Pocket">
+        <a class="gtile" href="play.html" style="--face:#e8a90c;--ledge:#b57e06" aria-label="Cryptogram — all games in CrossCheck Pocket">
           <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
           <span class="glabel">Cryptogram</span>
         </a>
@@ -82,7 +89,7 @@
           <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
           <span class="glabel">Missing Vowel</span>
         </a>
-        <a class="gtile" href="play.html" style="--face:#6366f1;--ledge:#484ac4" aria-label="Number Search — all games in CrossCheck Pocket">
+        <a class="gtile" href="play.html" style="--face:#1d3a6e;--ledge:#13294f" aria-label="Number Search — all games in CrossCheck Pocket">
           <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
           <span class="glabel">Number Search</span>
         </a>
@@ -97,7 +104,7 @@
       </div>
 
       <div class="launch-head">
-        <span class="lh-name">Make your own books</span>
+        <span class="lh-name">THE BOOK TOOLS</span>
       </div>
       <div class="ctile-row">
         <a class="ctile" href="puzzle-book-generator.html" style="--face:#ff6a00;--ledge:#cc5500" aria-label="The Puzzle Press — make print-ready puzzle books">
@@ -112,7 +119,7 @@
           <span class="cover" aria-hidden="true"><span class="ctxt">Aa</span></span>
           <span class="clabel">Little Letters</span>
         </a>
-        <a class="ctile" href="bingo-card-maker.html" style="--face:#7c3aed;--ledge:#5c14d8" aria-label="Bingo Bonanza — custom bingo cards">
+        <a class="ctile" href="bingo-card-maker.html" style="--face:#e5322d;--ledge:#b31e1a" aria-label="Bingo Bonanza — custom bingo cards">
           <span class="cover" aria-hidden="true"><span class="cpanel"><svg width="20" height="20" viewBox="0 0 24 24" fill="#173a5e" aria-hidden="true"><circle cx="5" cy="5" r="2.1"/><circle cx="12" cy="5" r="2.1"/><circle cx="19" cy="5" r="2.1"/><circle cx="5" cy="12" r="2.1"/><circle cx="12" cy="12" r="2.1" fill="#e3a008"/><circle cx="19" cy="12" r="2.1"/><circle cx="5" cy="19" r="2.1"/><circle cx="12" cy="19" r="2.1"/><circle cx="19" cy="19" r="2.1"/></svg></span></span>
           <span class="clabel">Bingo Bonanza</span>
         </a>
@@ -123,7 +130,7 @@
     </div>
   </main>
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0 · <a class="legal-link" href="contact.html">CONTACT</a></div>
 
 </div>
 <script src="config.js"></script>

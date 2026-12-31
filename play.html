@@ -16,9 +16,19 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#0b5c2a;}
-  .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
+  body{--doorbg:#0a3648; --bgimg:url("bg-app.webp");}
+  .shell{--bar:#0a3648; --legalbg:#0a3648;}
   .stage-play .headline{font-size:clamp(27px,4.6cqh,38px);}
+  /* coordinator fix 2026-12-30: the banner is the flexible element on
+     short phones — it yields (cropped, cover) so the plans strip stays
+     on the locked screen at 745/640 */
+  .pocket-banner{width:100%; height:auto;}
+  @media (max-height:800px) and (orientation:portrait){
+    .pocket-banner{height:12.5cqh; object-fit:cover;}
+  }
+  @media (max-height:680px) and (orientation:portrait){
+    .pocket-banner{height:10.5cqh;}
+  }
   .btn-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
   @media (max-height:740px){
     .stage-play .headline{font-size:26px;}
@@ -26,6 +36,7 @@
     .stage-play .band small{display:none;}
   }
 </style>
+<style>.btn-gold[href="play-demo.html"]{background:linear-gradient(180deg,#2bb3c0,#15919e 55%,#0d6e7e); color:#fff; box-shadow:0 5px 0 #084c5e;}</style>
 </head>
 <body>
 <div class="shell">
@@ -51,7 +62,7 @@
           <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
           <span class="glabel">Crossword</span>
         </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#7c3aed;--ledge:#5b21b6" aria-label="Cryptogram — play in CrossCheck Pocket">
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#e8a90c;--ledge:#b57e06" aria-label="Cryptogram — play in CrossCheck Pocket">
           <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
           <span class="glabel">Cryptogram</span>
         </a>
@@ -67,7 +78,7 @@
           <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
           <span class="glabel">Missing Vowel</span>
         </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#6366f1;--ledge:#484ac4" aria-label="Number Search — play in CrossCheck Pocket">
+        <a class="gtile" data-pocket href="play-plans.html" style="--face:#1d3a6e;--ledge:#13294f" aria-label="Number Search — play in CrossCheck Pocket">
           <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
           <span class="glabel">Number Search</span>
         </a>
@@ -87,7 +98,7 @@
     </div>
   </main>
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
 <script src="config.js"></script>

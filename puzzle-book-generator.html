@@ -16,8 +16,45 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#9a3f00;}
+  body{--doorbg:#9a3f00; --bgimg:url("bg-press.webp");}
+  /* coordinator fix 2026-12-30 (iPhone first): the locked banner + lede
+     added for Catch 4 pushed the demo and buy column off the locked
+     phone screen. Banner becomes a capped cover strip, lede compacts;
+     the demo frame gets its room back at every phone height. */
+  .gen-page > img{width:100%; height:15cqh; object-fit:cover; object-position:50% 35%; margin-top:2px;}
+  @media (max-width:919px){
+    .gen-page > img{height:6.5cqh;}
+  }
+  .gen-page > .lede{font-size:12.5px; line-height:1.32; padding:8px 12px;}
+  /* on short phones the lede yields entirely — headline, banner and
+     the working demo carry the description; the lede returns at
+     844/932 heights */
+  @media (max-height:780px){
+    .gen-page > .lede{display:none;}
+  }
+  @media (max-height:680px){
+    .gen-page .headline{font-size:24px;}
+  }
   .shell{--bar:var(--orange-deep); --legalbg:var(--orange-deep);}
+  @media (max-width:919px){
+    /* run state: once the publish-gate stamp lands, the lede and the
+       panel head yield their room so the generated sample page is
+       actually visible in its frame, not a sliver */
+    .gen-page:has(#gateStamp:not(:empty)) .lede{display:none;}
+    .gen-page:has(#gateStamp:not(:empty)) .opt-head{display:none;}
+    .gen-page:has(#gateStamp:not(:empty)) .sample-frame{min-height:104px;}
+  }
+  @media (min-width:920px){
+    .gen-buy{min-width:0; justify-content:flex-start;}
+    .gen-buy .plan{min-width:0;}
+    .gen-buy .phead{flex-wrap:wrap; row-gap:2px;}
+    /* desktop keeps the picker's one-card rule (the site.css version
+       only exists <=919px): both cards side by side cannot fit the
+       buy column and spilled off the right edge */
+    .gen-buy .plans .plan{display:none;}
+    .gen-buy .plans .plan.mobile-on{display:flex;}
+    .gen-page > img{height:11cqh;}
+  }
   @media (min-width:920px){
     .gen-buy .proofline{font-size:11px;}
   }
@@ -27,19 +64,20 @@
     .gen-buy{gap:4px;}
   }
   @media (min-width:920px){
-    .gen-layout{grid-template-columns:minmax(0,1fr) 560px;}
+    .gen-layout{grid-template-columns:minmax(0,1fr) minmax(0,520px);}
   }
   .sample-empty{
     position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
     text-align:center; padding:18px; font-weight:800; font-size:15px; line-height:1.45; color:#47617c;
   }
 </style>
+<style>.gen-page .btn-gold{background:linear-gradient(180deg,#ffa14d,#f07d0a 55%,#e65e00); color:var(--ink); box-shadow:0 5px 0 #9a3f00;}</style>
 </head>
 <body>
 <div class="shell">
 
   <header class="topbar">
-    <span class="slot-back"><a class="btn-back" href="create.html" aria-label="Back to the makers">← BACK</a></span>
+    <span class="slot-back"><a class="btn-back" href="index.html" aria-label="Back to home">← BACK</a></span>
     <div class="screen-name">The Puzzle <span class="check">Press</span></div>
     <div class="top-cluster"></div>
   </header>
@@ -47,7 +85,8 @@
   <main class="stage stage-create">
     <div class="gen-page">
       <p class="gen-kicker">THE PUZZLE PRESS</p>
-      <h1 class="headline">Build the boo<span class="crooked">k</span>. We check them all.</h1>
+      <h1 class="headline">Build the boo<span class="crooked">k.</span> We check them all.</h1>
+      <p class="lede">Thirteen generators build whole print-ready KDP puzzle books — try the free sample below.</p>
       <div class="chipgrid types">
         <span class="chip">Word Search</span><span class="chip">Sudoku</span><span class="chip">Crossword</span>
         <span class="chip">Cryptogram</span><span class="chip">Maze</span><span class="chip">Word Scramble</span>
@@ -94,9 +133,8 @@
                 <li>Real large print</li>
                 <li>Publish-Gate checked</li>
               </ul>
-              <button class="buy" type="button" data-buy>Buy Maker</button>
-          <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
-              <div class="soon">Checkout opens soon — no payment is taken today.</div>
+              <button class="buy" type="button" data-buy>NOTIFY ME — MAKER</button>
+              <div class="soon">Checkout opens soon — no card needed to join the list.</div>
               <p class="facts" data-facts></p>
             </article>
             <article class="plan rec" id="bundleCard">
@@ -109,9 +147,8 @@
                 <li>One account, both doors</li>
                 <li>Daily Three, always free</li>
               </ul>
-              <button class="buy" type="button" data-buy>Buy both doors</button>
-          <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
-              <div class="soon">Checkout opens soon — no payment is taken today.</div>
+              <button class="buy" type="button" data-buy>NOTIFY ME — BOTH DOORS</button>
+              <div class="soon">Checkout opens soon — no card needed to join the list.</div>
               <p class="facts" data-facts></p>
             </article>
           </div>
@@ -121,7 +158,7 @@
   </main>
 
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
 <script src="site.js"></script>
@@ -200,7 +237,8 @@
     return "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>" + GENCSS +
       "html,body{margin:0;padding:0;background:#fff;overflow:hidden;}" +
       ":root{--paper:#ffffff;--paper-ink:#141414;}" +
-      ".page{transform-origin:top left;}</style></head><body>" + pageHtml + "</body></html>";
+      ".page{transform-origin:top left;}</style><style>.gen-page .btn-gold{background:linear-gradient(180deg,#ffa14d,#f07d0a 55%,#e65e00); color:var(--ink); box-shadow:0 5px 0 #9a3f00;}</style>
+</head><body>" + pageHtml + "</body></html>";
   }
   function loadPage(i){
     var book = BOOKS[type];
@@ -241,3 +279,13 @@
 </script>
 </body>
 </html>
+<script>
+document.querySelectorAll("[data-buy]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var card = b.closest(".plan"); if(!card) return;
+    var s = card.querySelector(".soon"); if(!s) return;
+    s.textContent = "Checkout opens soon \u2014 no card needed to join the list.";
+    s.classList.remove("ping"); void s.offsetWidth; s.classList.add("ping");
+  });
+});
+</script>

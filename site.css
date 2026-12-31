@@ -1365,7 +1365,9 @@ input,textarea,select{font-size:16px;}
   .launch-col{gap:5px; padding:8px 10px 10px;}
   .launch-head{margin-top:4px; min-height:17px;}
   .lh-name{font-size:12.5px;}
-  .dtile{height:102px;}
+  .dtile{height:110px;}
+  .dtile .motif{min-height:34px;}
+  .motif .mb i{width:7.5px; height:7.5px; font-size:7px;}
   .dtile .dname{font-size:13px;}
   .dtile .dstatus{font-size:10px;}
   .motif .mb i{width:7.5px; height:7.5px; font-size:7px;}
@@ -1456,3 +1458,706 @@ input,textarea,select{font-size:16px;}
   .gen-buy .plan .pmeta{min-height:2.2em;}
   .gen-buy .plan .facts{min-height:5.2em;}
 }
+
+/* =====================================================================
+   OVERHAUL 2026-12-30 — approved landing-picture style (Lavender Ledger).
+   Chunky cartoon button system replacing the flat Stamped Ledge look,
+   cream section banners, gold plans ribbon, garden front door, and the
+   Decision 19 / Catch 8 landscape fix. Loaded last — wins on ties.
+   No existing class/id/data-attribute renamed or removed.
+   ===================================================================== */
+:root{
+  --plum:#2A1A4A;
+  --ground:#472B7A;
+  --violet:#7B53C4;
+  --lav:#E9E2F8;
+  --gold-pop:#F4B942;
+  --gold-pop-lip:#c78f1d;
+  --cream:#FFF3D6;
+}
+
+/* ---------- brand lettering: gold with plum outline effect ---------- */
+.screen-name{
+  color:var(--gold-pop);
+  text-shadow:
+    0 1px 0 var(--plum), 0 2px 0 var(--plum), 0 3px 0 var(--plum),
+    1px 0 0 var(--plum), -1px 0 0 var(--plum),
+    0 5px 8px rgba(0,0,0,.35);
+}
+.screen-name .check{color:#fff;}
+.headline,.gen-title,.door-title{
+  text-shadow:
+    0 1px 0 rgba(42,26,74,.35), 0 2px 0 rgba(42,26,74,.28),
+    0 3px 0 rgba(42,26,74,.2), 0 6px 10px rgba(20,8,45,.25);
+}
+
+/* ---------- chunky cartoon button system ----------
+   Thick plum outline, puffy radius, glossy top highlight streak,
+   chunky ledge-colour drop shadow, press collapses into the ledge. */
+.dtile,.gtile,.ctile,.plans-strip,.btn-gold,.btn-small,.chip,
+.billing-toggle,.plan-picker,.btn-account,.daily-picker button,
+.opt-chip,.ddoor,.support-bar,.gen-section,.btn-back{
+  border:3px solid var(--plum);
+}
+.dtile,.gtile,.ctile{border-radius:20px;}
+.dtile{
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.65), inset 0 -6px 12px rgba(42,26,74,.06), 0 6px 0 var(--dc,#0b5c2a);
+}
+.dtile:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.65), 0 1px 0 var(--dc,#0b5c2a);}
+.gtile,.ctile{
+  background-image:linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 42%, rgba(255,255,255,0) 62%);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45), 0 6px 0 var(--ledge,#178048);
+}
+.gtile:active,.ctile:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.45), 0 1px 0 var(--ledge,#178048);}
+.btn-gold{
+  background:linear-gradient(180deg,#ffd97a 0%, var(--gold-pop) 55%, #eda91f 100%);
+  border-color:var(--plum); color:var(--plum); border-radius:999px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.6), 0 6px 0 var(--gold-pop-lip);
+}
+.btn-gold:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.6), 0 1px 0 var(--gold-pop-lip);}
+.btn-small{
+  background:var(--plum); border-color:var(--plum);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 4px 0 rgba(20,8,45,.55);
+}
+.btn-small:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 1px 0 rgba(20,8,45,.55);}
+.chip{
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 4px 0 rgba(42,26,74,.35);
+}
+.chip-btn:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 1px 0 rgba(42,26,74,.35);}
+.plan{
+  border:3px solid var(--plum);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.7), 0 6px 0 rgba(42,26,74,.35);
+}
+.plan.rec{border-color:var(--plum); box-shadow:inset 0 3px 0 rgba(255,255,255,.7), 0 6px 0 var(--gold-pop-lip), 0 12px 26px rgba(20,8,45,.25);}
+.plan .rec-tag{border:2px solid var(--plum);}
+.plan .buy{
+  border:3px solid var(--plum);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 5px 0 var(--acc-deep, var(--green-deep));
+}
+.plan .buy:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 1px 0 var(--acc-deep, var(--green-deep));}
+.plan.rec .buy{
+  background:linear-gradient(180deg,#ffd97a 0%, var(--gold-pop) 60%, #eda91f 100%);
+  color:var(--plum); border-color:var(--plum);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.6), 0 5px 0 var(--gold-pop-lip);
+}
+.band{border:3px solid var(--plum); border-radius:22px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.35), 0 6px 0 rgba(20,8,45,.4);}
+.gen-section{border:3px solid var(--plum); box-shadow:inset 0 3px 0 rgba(255,255,255,.4), 0 6px 0 var(--g3);}
+.gen-section:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.4), 0 1px 0 var(--g3);}
+.btn-back{
+  background:#d92b1f; border-color:var(--plum);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 #8f1a12;
+}
+.btn-back:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.4), 0 1px 0 #8f1a12;}
+.btn-account{
+  border-color:var(--plum);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 4px 0 rgba(42,26,74,.4);
+}
+.btn-account:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 1px 0 rgba(42,26,74,.4);}
+.acct-submit{border:3px solid var(--plum);}
+.acct-close{border:3px solid var(--plum);}
+.opt-chip{border:3px solid var(--plum); box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 4px 0 rgba(42,26,74,.35);}
+.opt-chip:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.7), 0 1px 0 rgba(42,26,74,.35);}
+.ddoor{box-shadow:inset 0 3px 0 rgba(255,255,255,.65), 0 6px 0 var(--dc,#0b5c2a);}
+.ddoor:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.65), 0 1px 0 var(--dc,#0b5c2a);}
+.ws-panel,.opt-panel,.bingo-panel,.doctor-panel,.sheet-panel,.daily-panel,.guarantee,.lede{
+  border:3px solid var(--plum);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.7), 0 6px 0 rgba(42,26,74,.3);
+}
+.lede,.guarantee{border-radius:20px;}
+
+/* ---------- cream section banners ---------- */
+.launch-head{
+  background:linear-gradient(180deg,#FFFBEB 0%, var(--cream) 70%, #F7E3B2 100%);
+  border:3px solid var(--plum); border-radius:999px;
+  padding:5px 14px; min-height:30px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 rgba(42,26,74,.45);
+}
+.lh-name{color:var(--plum); font-size:14.5px;}
+.lh-name .star{color:#d9930d;}
+.today-segs .seg{border-color:rgba(42,26,74,.4); background:rgba(42,26,74,.12);}
+.today-segs .seg.on{background:var(--gold-pop); border-color:var(--plum);}
+.gen-kicker{
+  border:3px solid var(--plum); background:var(--cream); color:var(--plum);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9), 0 4px 0 rgba(42,26,74,.4);
+}
+
+/* ---------- plans strip: gold ribbon ---------- */
+.plans-strip{
+  background:linear-gradient(180deg,#FFD97A 0%, var(--gold-pop) 52%, #EDA91F 100%);
+  border:3px solid var(--plum); color:var(--plum); border-radius:999px;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.65), inset 0 -3px 0 rgba(199,143,29,.5), 0 6px 0 var(--gold-pop-lip);
+}
+.plans-strip:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.65), 0 1px 0 var(--gold-pop-lip);}
+.plans-strip.strip-light{
+  background:linear-gradient(180deg,#FFFFFF 0%, var(--lav) 100%);
+  border-color:var(--plum); color:var(--plum);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.8), 0 6px 0 var(--violet);
+}
+.plans-strip.strip-light:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.8), 0 1px 0 var(--violet);}
+
+/* ---------- garden front door (index) ----------
+   Hero artwork up top; below it a violet-dusk garden gradient with
+   soft flower-toned radial glows flowing behind every section, so
+   the door never shows a flat empty ground. */
+.stage-launch{
+  background:
+    radial-gradient(ellipse 70% 34% at 12% 88%, rgba(232,67,147,.28), transparent 70%),
+    radial-gradient(ellipse 70% 34% at 88% 78%, rgba(244,185,66,.22), transparent 70%),
+    radial-gradient(ellipse 90% 40% at 50% 108%, rgba(123,83,196,.55), transparent 72%),
+    linear-gradient(180deg, #6d45b8 0%, var(--violet) 30%, var(--ground) 68%, #33195e 100%);
+}
+.stage-launch::before{
+  background-image:
+    radial-gradient(rgba(255,243,214,.20) 2.2px, transparent 2.7px),
+    radial-gradient(rgba(244,185,66,.16) 2.2px, transparent 2.7px);
+}
+/* sub-pages keep their door-colour grounds; only a violet garden
+   tint in the vignette at the edges */
+.stage::after{
+  background:radial-gradient(ellipse 120% 90% at 50% 40%, transparent 60%, rgba(71,43,122,.28) 100%);
+}
+.hero-wrap{
+  flex:1 1 auto; min-height:64px; width:100%;
+  border:3px solid var(--plum); border-radius:22px; overflow:hidden;
+  box-shadow:0 6px 0 rgba(20,8,45,.5);
+  background:#5b369e;
+}
+.hero-img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 22%;}
+.logo-mark{
+  width:40px; height:40px; flex:0 0 auto; border-radius:50%;
+  object-fit:cover; object-position:50% 18%;
+  border:2px solid var(--plum); box-shadow:0 2px 0 rgba(20,8,45,.45);
+  background:var(--violet);
+}
+.legal a.legal-link{color:var(--gold-pop); text-decoration:underline; text-underline-offset:2px; font-weight:900;}
+
+/* =====================================================================
+   LANDSCAPE FIX — Decision 19 / Catch 8.
+   Portrait stays locked/no-scroll exactly as above. In landscape on
+   a short screen the shell stops clipping: it keeps a 100dvh frame
+   and the STAGE becomes the scroller, so every part of every page is
+   reachable; content flows in a centred, capped-width column.
+   ===================================================================== */
+@media (orientation: landscape) and (max-height: 500px){
+  html,body{height:100%; overflow:hidden;}
+  .shell{
+    position:fixed; inset:0; width:100%;
+    height:100vh; height:100dvh;
+    display:grid; grid-template-rows:auto minmax(0,1fr) auto;
+    overflow:hidden;
+  }
+  .stage{
+    overflow-y:auto; overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  }
+  .stage > *{height:auto; min-height:0;}
+  .launch-col,.page-col,.gen-page,.gen-list{
+    height:auto; min-height:100%;
+    max-width:640px; margin-left:auto; margin-right:auto;
+    overflow:visible; padding-bottom:16px;
+  }
+  .gen-layout{display:flex; flex-direction:column; height:auto;}
+  .gen-demo,.gen-buy{flex:0 0 auto; min-height:0; overflow:visible;}
+  .sample-frame,.bingo-panel,.doctor-panel,.sheet-panel,.opt-panel,.ws-panel,.daily-panel{
+    flex:0 0 auto; min-height:0;
+  }
+  .hero-wrap{flex:0 0 auto; height:180px; min-height:180px;}
+  .plans{flex-wrap:wrap;}
+  .topbar{height:calc(44px + env(safe-area-inset-top,0px));}
+}
+
+/* =====================================================================
+   FULL-SCREEN STRETCH — tablets & desktops (Mike, 2026-12-30 19:25 EST,
+   corrected 19:26: NO wasted screen, NO narrow centred column).
+   At >=768px wide the stage spans the FULL viewport edge to edge:
+   every width cap is lifted, grids gain columns / stretch across the
+   whole width, and the vertical rhythm flexes so content distributes
+   over the full height. Still ONE locked screen, NO scrolling.
+   Portrait phones (<768px) are untouched by this layer. The small-
+   landscape loose fix above (max-height:500px) still governs turned
+   phones; these breakpoints require min-height above that tier where
+   they could collide, via source order + the height guard below.
+   ===================================================================== */
+@media (min-width: 768px){
+  /* lift every centred cap: full-bleed stage, full-width columns */
+  .launch-col,.page-col,.gen-page,.gen-list{max-width:none; width:100%;}
+  .launch-col{padding:16px 20px 18px; gap:12px;}
+  .page-col{padding-left:22px; padding-right:22px;}
+  .plans,.guarantee,.band,.chipgrid,.support-bar,.ddoor,.plans-strip,
+  .daily-panel,.ws-panel,.proofline,.fineprint{max-width:none;}
+  .plan{max-width:none;}
+  .lede{max-width:110ch;}
+  .gen-card{max-width:90ch;}
+  /* typography scales up with the screen */
+  .screen-name{font-size:clamp(22px,3.2vw,34px);}
+  .headline{font-size:clamp(38px,6.2cqh,64px);}
+  .lh-name{font-size:clamp(16px,1.6vw,21px);}
+  .launch-head{min-height:38px; padding:7px 20px;}
+  /* front door: every section flexes so the whole height is used —
+     no huddling at the top, no dead band at the bottom */
+  .hero-wrap{flex:1.15 1 0; min-height:120px;}
+  .dtile-row{flex:1 1 0; min-height:0;}
+  .dtile{height:auto; min-height:118px; border-radius:24px; padding:12px 8px 10px;}
+  .dname{font-size:clamp(16px,1.7vw,22px);}
+  .dstatus{font-size:clamp(11.5px,1.1vw,14px);}
+  .motif{max-width:92px; min-height:52px;}
+  .tile-grid{flex:1.5 1 0; min-height:0; gap:14px;}
+  .gtile{height:auto; min-height:84px; border-radius:24px;}
+  .gtile .glyph{height:auto; flex:1 1 auto;}
+  .gtile .glabel{font-size:clamp(13px,1.35vw,18px);}
+  .glyph .gtxt{font-size:clamp(17px,1.8vw,24px);}
+  .ctile-row{flex:.85 1 0; min-height:0;}
+  .ctile{height:auto; min-height:88px; border-radius:24px;}
+  .ctile .clabel{font-size:clamp(12px,1.25vw,17px);}
+  .ctile .cover{height:auto; flex:1 1 auto;}
+  .plans-strip{height:68px; font-size:clamp(16px,1.6vw,21px); margin-top:0;}
+  .logo-mark{width:44px; height:44px;}
+  /* sub-page furniture stretches too */
+  .gen-list{gap:14px; padding:16px 18px;}
+  .gen-section{border-radius:26px;}
+  .gen-title{font-size:clamp(30px,4.8cqh,44px);}
+  .plans{gap:18px;}
+  .ddoor{height:auto; min-height:132px;}
+  .chip{font-size:clamp(15px,1.5vw,19px);}
+  .band{font-size:clamp(17px,2.6cqh,24px);}
+}
+@media (min-width: 768px) and (max-height: 500px){
+  /* turned-phone landscape keeps the loose/scrollable Decision 19
+     behaviour from the layer above — this stretch layer must not
+     re-lock it */
+  .launch-col,.page-col,.gen-page,.gen-list{max-width:640px;}
+  .dtile,.gtile,.ctile{height:auto; min-height:0;}
+  .tile-grid,.dtile-row,.ctile-row{flex:0 0 auto;}
+  .hero-wrap{flex:0 0 auto;}
+}
+@media (min-width: 1280px){
+  /* wide desktops: the nine games spread in ONE row of nine across
+     the full width; daily + book rows already span full width */
+  .tile-grid{grid-template-columns:repeat(9, minmax(0,1fr)); gap:16px;}
+  .launch-col{padding:20px 26px 22px; gap:14px;}
+  .page-col{padding-left:28px; padding-right:28px;}
+  .gen-list{padding:18px 24px;}
+  .gtile .glabel{font-size:clamp(13px,1vw,17px);}
+}
+
+/* ---------- short-portrait fit for the front door (measured
+   390x640: banner heads + hero pushed the book row off-screen).
+   The hero is the flexible element: it yields first, tiles take
+   one more compact notch, so the locked screen always fits. --- */
+.logo-legal{width:26px; height:26px; vertical-align:-8px; margin-right:2px;}
+.launch-head{min-height:28px;}
+@media (max-height: 740px) and (orientation: portrait){
+  .hero-wrap{flex:1 1 auto; min-height:44px;}
+  .launch-head{min-height:26px; padding:3px 12px;}
+}
+@media (max-height: 660px) and (orientation: portrait){
+  .hero-wrap{min-height:34px;}
+  .launch-head{min-height:23px; padding:2px 11px;}
+  .lh-name{font-size:11.5px;}
+  .dtile{height:84px;}
+  .gtile{height:58px;}
+  .gtile .glyph{height:30px;}
+  .ctile{height:56px;}
+  .ctile .cover{height:19px;}
+  .plans-strip{height:42px;}
+}
+
+/* ---------- tablet/desktop launch grid: definite rows, no spill --
+   (measured 768x1024: the flexed tile grid overflowed its box and
+   the next banner overlapped row 3). The launch column becomes a
+   grid with proportional rows; every section is confined to its
+   row and tiles shrink inside it instead of spilling out. ------- */
+@media (min-width: 768px){
+  .launch-col{
+    display:grid;
+    grid-template-rows:minmax(84px,1.15fr) auto minmax(96px,.95fr) auto minmax(0,1.6fr) auto minmax(72px,.8fr) auto;
+    align-content:stretch;
+  }
+  .launch-col > *{min-height:0; min-width:0;}
+  .hero-wrap{height:auto;}
+  .dtile,.ctile{min-height:0; height:auto; overflow:hidden;}
+  .tile-grid{grid-template-rows:repeat(3, minmax(0,1fr)); height:auto;}
+  .gtile{min-height:0; height:auto; overflow:hidden;}
+  .gtile .glyph{min-height:0; overflow:hidden;}
+  .plans-strip{height:64px;}
+}
+@media (min-width: 1280px){
+  .tile-grid{grid-template-rows:minmax(0,1fr);}
+}
+
+/* wide-but-short screens: daily tile content trims so the status
+   line never clips (measured 1440x900) */
+@media (min-width: 768px){
+  .dtile{gap:2px; padding-top:8px; padding-bottom:7px;}
+  .dtile .motif{min-height:42px;}
+  .dtile .dname{line-height:1.04;}
+}
+
+/* =====================================================================
+   PER-DOOR SCENERY — --bgimg mechanism (Mike, 2026-12-30 19:28 EST).
+   Each page may set --bgimg:url("<file>") in its inline <style> next
+   to --doorbg. The fixed door-colour layer (body::before) paints the
+   scene FULL-BLEED (cover, centred) UNDER everything, washed with a
+   soft door-colour gradient so the page keeps its own colour world
+   (Press orange / Doctor blue / Letters pink / Bingo red / app green)
+   and text stays readable. Stage gradients go slightly translucent
+   so the scene ghosts through the stage too. Pages WITHOUT --bgimg
+   are unchanged: the gradient below is their own door colour over
+   their own door colour, and the image layer is empty. The image is
+   a background layer only — it can never push layout, and all
+   writing keeps sitting on its cream/face surfaces as before.
+   ===================================================================== */
+body::before{
+  background-color:var(--doorbg, var(--ink));
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--doorbg, #472B7A) 62%, transparent) 0%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 78%, transparent) 55%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 88%, transparent) 100%),
+    var(--bgimg, none);
+  background-size:cover, cover;
+  background-position:center, center;
+  background-repeat:no-repeat, no-repeat;
+}
+/* stage colour worlds become a soft overlay over the scene */
+.stage-play{background:linear-gradient(180deg,
+  color-mix(in srgb, var(--green-top) 84%, transparent) 0%,
+  color-mix(in srgb, var(--green) 86%, transparent) 46%,
+  color-mix(in srgb, var(--green-dark) 90%, transparent) 88%,
+  color-mix(in srgb, var(--green-deep) 92%, transparent) 100%);}
+.stage-create{background:linear-gradient(180deg,
+  color-mix(in srgb, var(--orange-top) 84%, transparent) 0%,
+  color-mix(in srgb, var(--orange) 86%, transparent) 46%,
+  color-mix(in srgb, var(--orange-dark) 90%, transparent) 88%,
+  color-mix(in srgb, var(--orange-deep) 92%, transparent) 100%);}
+.stage-doctor{background:linear-gradient(180deg,
+  color-mix(in srgb, #6ea8ff 84%, transparent) 0%,
+  color-mix(in srgb, #2563eb 86%, transparent) 46%,
+  color-mix(in srgb, #1d4ed8 90%, transparent) 88%,
+  color-mix(in srgb, #1e3a8a 92%, transparent) 100%);}
+.stage-bingo{background:linear-gradient(180deg,
+  color-mix(in srgb, #9d6bf5 84%, transparent) 0%,
+  color-mix(in srgb, #7c3aed 86%, transparent) 46%,
+  color-mix(in srgb, #5b21b6 90%, transparent) 88%,
+  color-mix(in srgb, #4c1d95 92%, transparent) 100%);}
+.stage-kids{background:linear-gradient(180deg,
+  color-mix(in srgb, #f76fb1 84%, transparent) 0%,
+  color-mix(in srgb, #e84393 86%, transparent) 46%,
+  color-mix(in srgb, #b81d68 90%, transparent) 88%,
+  color-mix(in srgb, #9d1457 92%, transparent) 100%);}
+
+/* Bingo's colour world is RED (approved picture + 19:28 refinement):
+   stage tint, accents and the create-chooser section follow the
+   bright-red tile, superseding the old royal-purple identity. */
+.stage-bingo{--acc:#e5322d; --acc-dark:#b31e1a; --acc-deep:#7e130f;
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #f2706a 84%, transparent) 0%,
+  color-mix(in srgb, #e5322d 86%, transparent) 46%,
+  color-mix(in srgb, #b31e1a 90%, transparent) 88%,
+  color-mix(in srgb, #7e130f 92%, transparent) 100%);}
+.gen-bingo{background-color:#e5322d; --g1:#b31e1a; --g2:#8f1712; --g3:#7e130f;}
+
+/* =====================================================================
+   UNIQUE COLOUR WORLDS — "don't reuse colours, don't clash"
+   (Mike, 2026-12-30 19:29 EST). The shared STYLE system (chunky
+   plum outlines, cream banners, gold lettering) is identical
+   everywhere; each door's BACKGROUND WORLD is a palette used
+   nowhere else. Worlds are keyed to the stage class / page
+   structure (never a site-wide ground), the scene wash on
+   body::before is re-tinted per world via body:has(...) so a
+   page's own --doorbg can never fight its scene, and the wash
+   is softened so the scenery actually shows while the door
+   gradient still darkens text zones. Tile colours are exempt
+   (they are the approved picture's own tile set).
+   Worlds: index = Lavender Ledger (stage-launch, unchanged) ·
+   app/plans = Midnight Teal · chooser = Emerald Workshop ·
+   Puzzle Press = Amber Paper · Book Doctor = Clinic Blue ·
+   Little Letters = Blossom Pink · Bingo = Bingo Red ·
+   contact = Dawn Peach · 404 keeps its own page gradient.
+   ===================================================================== */
+/* neutral vignette — no hue of its own, cannot clash */
+.stage::after{
+  background:radial-gradient(ellipse 120% 90% at 50% 40%, transparent 60%, rgba(12,6,28,.24) 100%);
+}
+.plans-strip.strip-light{box-shadow:inset 0 3px 0 rgba(255,255,255,.8), 0 6px 0 var(--acc-deep, #0b5c2a);}
+.plans-strip.strip-light:active{box-shadow:inset 0 3px 0 rgba(255,255,255,.8), 0 1px 0 var(--acc-deep, #0b5c2a);}
+
+/* softer scene wash: scenery visible, text zones stay darkened */
+body::before{
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--doorbg, #472B7A) 52%, transparent) 0%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 70%, transparent) 55%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 84%, transparent) 100%),
+    var(--bgimg, none);
+}
+/* per-world scene tints (beat the generic wash above) */
+body:has(.stage-play)::before{
+  background-image:linear-gradient(180deg, rgba(6,52,66,.52) 0%, rgba(5,40,54,.70) 55%, rgba(3,28,40,.86) 100%), var(--bgimg, none);}
+body:has(.stage-doctor)::before{
+  background-image:linear-gradient(180deg, rgba(23,52,122,.52) 0%, rgba(18,40,96,.70) 55%, rgba(12,26,66,.86) 100%), var(--bgimg, none);}
+body:has(.stage-kids)::before{
+  background-image:linear-gradient(180deg, rgba(122,16,66,.52) 0%, rgba(96,11,52,.70) 55%, rgba(66,7,36,.86) 100%), var(--bgimg, none);}
+body:has(.stage-bingo)::before{
+  background-image:linear-gradient(180deg, rgba(126,19,15,.52) 0%, rgba(102,14,11,.70) 55%, rgba(70,9,8,.86) 100%), var(--bgimg, none);}
+body:has(.stage-create):has(.gen-page)::before{
+  background-image:linear-gradient(180deg, rgba(122,52,4,.52) 0%, rgba(96,40,2,.70) 55%, rgba(66,27,1,.86) 100%), var(--bgimg, none);}
+body:has(.stage-create):has(.gen-list)::before{
+  background-image:linear-gradient(180deg, rgba(6,84,50,.55) 0%, rgba(4,66,39,.72) 55%, rgba(3,44,26,.87) 100%), var(--bgimg, none);}
+body:has(.contact-wrap)::before{
+  background-image:linear-gradient(180deg, rgba(146,79,36,.50) 0%, rgba(116,60,26,.68) 55%, rgba(80,40,17,.85) 100%), var(--bgimg, none);}
+
+/* --- APP / PLANS: Midnight Teal (deep teal-navy, aqua, gold lights) --- */
+.stage-play{--acc:#15919e; --acc-dark:#0d6e7e; --acc-deep:#084c5e;
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #1b8a99 80%, transparent) 0%,
+  color-mix(in srgb, #0d5a70 84%, transparent) 46%,
+  color-mix(in srgb, #083a54 89%, transparent) 88%,
+  color-mix(in srgb, #052a40 91%, transparent) 100%);}
+/* dark world: headlines go white with a deep-teal extrusion,
+   never dark-on-dark */
+.stage-play .headline{
+  color:#fff;
+  text-shadow:0 1px 0 var(--acc-dark), 0 2px 0 var(--acc-dark), 0 3px 0 var(--acc-deep), 0 4px 0 var(--acc-deep), 0 7px 11px rgba(3,25,35,.35);
+}
+/* --- CREATE CHOOSER: Emerald Workshop (stage-create carrying a
+       gen-list; the Puzzle Press page carries a gen-page and
+       keeps Amber Paper below) --- */
+.stage-create:has(.gen-list){--acc:#17a566; --acc-dark:#0b7a49; --acc-deep:#065233;
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #2fbb7c 82%, transparent) 0%,
+  color-mix(in srgb, #129a63 85%, transparent) 46%,
+  color-mix(in srgb, #0a6e45 89%, transparent) 88%,
+  color-mix(in srgb, #05472d 91%, transparent) 100%);}
+/* --- PUZZLE PRESS: Amber Paper (burnt orange / amber, cream, rust) --- */
+.stage-create:has(.gen-page){
+  background:linear-gradient(180deg,
+  color-mix(in srgb, var(--orange-top) 82%, transparent) 0%,
+  color-mix(in srgb, var(--orange) 85%, transparent) 46%,
+  color-mix(in srgb, var(--orange-dark) 89%, transparent) 88%,
+  color-mix(in srgb, var(--orange-deep) 91%, transparent) 100%);}
+/* --- BOOK DOCTOR: Clinic Blue (royal blue, sky, pale cyan —
+       a pure blue hue, kept clearly bluer than the app teal) --- */
+.stage-doctor{
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #6db3f2 82%, transparent) 0%,
+  color-mix(in srgb, #2563eb 85%, transparent) 46%,
+  color-mix(in srgb, #1d4ed8 89%, transparent) 88%,
+  color-mix(in srgb, #16296b 91%, transparent) 100%);}
+/* --- LITTLE LETTERS: Blossom Pink (deep rose-plum, pink, cream) --- */
+.stage-kids{
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #f76fb1 82%, transparent) 0%,
+  color-mix(in srgb, #e84393 85%, transparent) 46%,
+  color-mix(in srgb, #b81d68 89%, transparent) 88%,
+  color-mix(in srgb, #9d1457 91%, transparent) 100%);}
+/* --- BINGO: Bingo Red wash matches the red stage above --- */
+.stage-bingo{
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #f2706a 82%, transparent) 0%,
+  color-mix(in srgb, #e5322d 85%, transparent) 46%,
+  color-mix(in srgb, #b31e1a 89%, transparent) 88%,
+  color-mix(in srgb, #7e130f 91%, transparent) 100%);}
+/* --- CONTACT: Dawn Peach (warm peach-brown, peach, cream) --- */
+.stage-play:has(.contact-wrap){--acc:#e09a5f; --acc-dark:#b35f31; --acc-deep:#7e3f1e;
+  background:linear-gradient(180deg,
+  color-mix(in srgb, #f4bc8d 85%, transparent) 0%,
+  color-mix(in srgb, #e09a5f 87%, transparent) 46%,
+  color-mix(in srgb, #c1733a 90%, transparent) 88%,
+  color-mix(in srgb, #7e3f1e 92%, transparent) 100%);}
+.stage-play:has(.contact-wrap) .headline{
+  color:var(--ink); text-shadow:0 1px 0 rgba(255,243,214,.6), 0 2px 0 rgba(179,95,49,.45), 0 5px 9px rgba(90,45,15,.25);
+}
+
+/* wide screens: daily-tile motif trims so PLAY · FREE never clips */
+@media (min-width: 768px){
+  .dtile .motif{height:44px; min-height:44px;}
+  .dtile .motif .mb i{width:7.5px; height:7.5px; font-size:7px;}
+}
+
+/* daily tile at wide sizes: shave the last pixels so the status
+   line sits fully inside the tile (measured 1440x900) */
+@media (min-width: 768px){
+  .dtile{padding-top:6px; padding-bottom:5px;}
+  .dtile .motif{height:40px; min-height:40px;}
+  .dtile .motif .mb i{width:7px; height:7px; font-size:6.5px;}
+  .dtile .dstatus{line-height:1.1;}
+}
+
+/* daily row gets a bigger share and its tiles centre their
+   content with a shrinkable motif — status can no longer clip */
+@media (min-width: 768px){
+  .launch-col{grid-template-rows:minmax(80px,1.02fr) auto minmax(102px,1.1fr) auto minmax(0,1.58fr) auto minmax(72px,.8fr) auto;}
+  .dtile{justify-content:center;}
+  .dtile .motif{flex:0 1 40px; min-height:24px;}
+  .dtile .dstatus{flex:0 0 auto;}
+}
+
+/* =====================================================================
+   INTEGRATION FIX 2 (coordinator, 2026-12-30) — gen tool pages,
+   iPhone first. Measured at 390x844: the buy column + the new
+   banner/ledes starved .gen-demo to 0px tall (demo clipped away,
+   plan-card facts line cut). This tier compacts the buy column and
+   demo furniture on phone widths so the demo — the "show" in
+   describe -> show -> sell — always keeps real room, and on the
+   shortest phones (<=680px tall) the decorative banner and lede
+   hide: headline + working demo + full buy card carry the screen.
+   Prices, guarantee, renewal facts all stay. >=920px two-column
+   layout untouched.
+   ===================================================================== */
+@media (max-width: 919px){
+  .gen-page{gap:7px;}
+  .gen-buy{gap:6px;}
+  .gen-buy .plan{gap:6px; padding:11px 13px;}
+  .gen-buy .pname{font-size:17px; line-height:1.15;}
+  .gen-buy .plan ul li{padding:2px 0;}
+  .gen-buy .billing-toggle button, .gen-buy .plan-picker button{padding-top:5px; padding-bottom:5px;}
+  .gen-buy .plan .facts{font-size:10.5px; line-height:1.2; min-height:0;}
+  .gen-buy .pmeta{margin:0; min-height:0;}
+  .gen-buy .plan ul li{font-size:13px; line-height:1.25;}
+  .gen-buy .buy{padding-top:8px; padding-bottom:8px;}
+  .gen-buy .guarantee{padding:6px 10px; font-size:12px;}
+  .gen-buy .soon{font-size:11.5px;}
+  .opt-panel{gap:6px; padding:8px 10px;}
+  .opt-chip{padding:5px 10px;}
+  .gen-demo .btn-gold{padding-top:8px; padding-bottom:8px;}
+  .doctor-panel{gap:5px; padding:9px 11px; flex-direction:row; flex-wrap:wrap;}
+  .doctor-panel > *{flex:1 1 100%;}
+  .doctor-panel > button{flex:1 1 40%;}
+  .doctor-panel .check-list li{padding:2px 0; font-size:11.5px; line-height:1.25;}
+  .doctor-panel .check-list li:nth-child(n+4){display:none;}
+  .doctor-panel .demo-status{font-size:11px; line-height:1.3;}
+  .doctor-panel .stamp{font-size:11.5px;}
+}
+@media (max-width: 919px) and (max-height: 780px){
+  .opt-head{display:none;}
+}
+@media (max-width: 919px) and (max-height: 680px){
+  .gen-page{gap:5px;}
+  .gen-page .lede{display:none;}
+  .gen-page > img{display:none !important;}
+  .gen-buy .plan{gap:4px; padding:9px 11px;}
+  .gen-buy .pname{font-size:17px;}
+  .gen-buy .plan ul li{font-size:13px; line-height:1.25;}
+  .gen-buy{gap:4px;}
+  .opt-panel{padding:6px 8px; gap:5px;}
+  .opt-chip{padding:4px 8px; font-size:12.5px;}
+  .gen-demo .btn-gold{padding-top:6px; padding-bottom:6px;}
+  .doctor-panel .check-list li:nth-child(n+4){display:none;}
+  /* shortest phones: the two buy toggles share one row so the demo
+     keeps a full panel — the Generate button must never clip */
+  .gen-buy:has(.plan-picker){display:grid; grid-template-columns:1fr 1fr; column-gap:8px; align-items:start;}
+  .gen-buy:has(.plan-picker) .plans{grid-column:1 / -1;}
+  .gen-buy:has(.plan-picker) .billing-toggle, .gen-buy:has(.plan-picker) .plan-picker{width:100%;}
+  .gen-buy:has(.plan-picker) .billing-toggle button, .gen-buy:has(.plan-picker) .plan-picker button{flex:1 1 0; padding-left:4px; padding-right:4px;}
+}
+/* Front-door mid-band tier (coordinator, 2026-12-30):
+   Measured 390x745: the book-tools row was cut and the plans strip sat
+   below the fold; 390x844 overflowed the locked stage by a hair. The
+   661–880px height band fell BETWEEN the existing <=660 compact tier
+   and the full-size layout. This tier gives that band one compact
+   notch: fixed tile heights shrink, the hero flexes and yields, and
+   its crop centres lower so Crystal (not just the title band) shows
+   in the shorter hero. Phones only; tablets/desktops untouched. */
+@media (orientation: portrait) and (max-width: 767px) and (min-height: 661px) and (max-height: 880px){
+  .launch-col{gap:6px; padding-top:8px; padding-bottom:10px;}
+  .hero-wrap{flex:1 1 auto; min-height:44px;}
+  .hero-img{object-position:50% 30%;}
+  .launch-head{min-height:24px; padding:2px 12px;}
+  .dtile{height:110px;}
+  .dtile .motif{min-height:34px;}
+  .motif .mb i{width:7.5px; height:7.5px; font-size:7px;}
+  .gtile{height:70px;}
+  .gtile .glyph{height:34px;}
+  .ctile{height:74px;}
+  .plans-strip{height:46px;}
+}
+
+/* Landscape guard repair (coordinator, 2026-12-30): the >=768 launch
+   GRID layer sits later in this file than the Decision 19 landscape
+   layer, so on a turned phone (844x390) the front door stayed a
+   height-locked grid — tile rows collapsed to 0 and content hid
+   behind the legal bar (Catch 8 pattern). In small landscape the
+   launch column goes back to a natural-height flex column inside
+   the scrolling stage. */
+@media (min-width: 768px) and (max-height: 500px) and (orientation: landscape){
+  .launch-col{display:flex; flex-direction:column; grid-template-rows:none; max-width:640px;}
+  .tile-grid{grid-template-rows:none; height:auto;}
+  .dtile,.gtile,.ctile{height:auto; min-height:0;}
+}
+
+/* Topbar name fit (coordinator, 2026-12-30): on phones the gold
+   screen-name truncated ("CROSSCHECK POC...") between the BACK and
+   ACCOUNT pills. One notch smaller and it fits whole on every page. */
+@media (max-width: 919px){
+  .screen-name{font-size:clamp(12px, 3.55vw, 17px); letter-spacing:0;}
+}
+
+/* Plans pages on big screens (coordinator, 2026-12-30): cards stretch
+   to fill the locked screen's height (no dead band under them), and
+   at tablet widths the two cards sit in a true 2-column grid instead
+   of overflowing at their phone min-content width. Scoped to the
+   plans page column — the tool pages' buy columns are untouched. */
+@media (min-width: 768px){
+  .page-col > .plans{flex:1 1 auto; align-items:stretch;}
+  .page-col > .plans .plan .buy{margin-top:auto;}
+}
+@media (min-width: 768px) and (max-width: 1279px){
+  .page-col > .plans{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .page-col > .plans .plan{min-width:0;}
+  .page-col > .plans .phead{flex-wrap:wrap;}
+}
+
+/* =====================================================================
+   LAYOUT LAW — the picture IS the background (Mike, 2026-12-30 20:26
+   EST, restated verbatim): the picture covers the whole background,
+   buttons and content overlay it and float on top; a different
+   picture for every screen; every picture whimsical and in the
+   approved cartoon style. The door-colour wash over body::before
+   drops to a soft tint and every stage gradient becomes a whisper
+   of its world hue, so each page's own scene shows full-bleed
+   behind the floating cards, tiles and chunky buttons. Bars stay
+   solid; writing keeps sitting on its opaque surfaces.
+   ===================================================================== */
+body::before{
+  background-image:
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--doorbg, #472B7A) 24%, transparent) 0%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 38%, transparent) 55%,
+      color-mix(in srgb, var(--doorbg, #472B7A) 56%, transparent) 100%),
+    var(--bgimg, none);
+}
+body:has(.stage-play)::before{background-image:linear-gradient(180deg, rgba(6,52,66,.24) 0%, rgba(5,40,54,.38) 55%, rgba(3,28,40,.56) 100%), var(--bgimg, none);}
+body:has(.stage-doctor)::before{background-image:linear-gradient(180deg, rgba(23,52,122,.24) 0%, rgba(18,40,96,.38) 55%, rgba(12,26,66,.56) 100%), var(--bgimg, none);}
+body:has(.stage-kids)::before{background-image:linear-gradient(180deg, rgba(122,16,66,.24) 0%, rgba(96,11,52,.38) 55%, rgba(66,7,36,.56) 100%), var(--bgimg, none);}
+body:has(.stage-bingo)::before{background-image:linear-gradient(180deg, rgba(126,19,15,.24) 0%, rgba(102,14,11,.38) 55%, rgba(70,9,8,.56) 100%), var(--bgimg, none);}
+body:has(.stage-create):has(.gen-page)::before{background-image:linear-gradient(180deg, rgba(122,52,4,.24) 0%, rgba(96,40,2,.38) 55%, rgba(66,27,1,.56) 100%), var(--bgimg, none);}
+body:has(.stage-create):has(.gen-list)::before{background-image:linear-gradient(180deg, rgba(6,84,50,.26) 0%, rgba(4,66,39,.40) 55%, rgba(3,44,26,.58) 100%), var(--bgimg, none);}
+body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(146,79,36,.22) 0%, rgba(116,60,26,.36) 55%, rgba(80,40,17,.55) 100%), var(--bgimg, none);}
+.stage-play{background:linear-gradient(180deg, rgba(27,138,153,.20) 0%, rgba(13,90,112,.26) 46%, rgba(5,42,64,.38) 100%);}
+.stage-doctor{background:linear-gradient(180deg, rgba(110,168,255,.20) 0%, rgba(37,99,235,.26) 46%, rgba(30,58,138,.38) 100%);}
+.stage-kids{background:linear-gradient(180deg, rgba(247,111,177,.20) 0%, rgba(232,67,147,.26) 46%, rgba(157,20,87,.38) 100%);}
+.stage-bingo{background:linear-gradient(180deg, rgba(242,112,106,.20) 0%, rgba(229,50,45,.26) 46%, rgba(126,19,15,.38) 100%);}
+.stage-create:has(.gen-page){background:linear-gradient(180deg, rgba(255,138,60,.20) 0%, rgba(230,94,0,.26) 46%, rgba(122,52,4,.38) 100%);}
+.stage-create:has(.gen-list){background:linear-gradient(180deg, rgba(46,160,90,.20) 0%, rgba(20,110,60,.26) 46%, rgba(10,60,34,.38) 100%);}
+.stage-launch{background:linear-gradient(180deg, rgba(123,83,196,.16) 0%, rgba(71,43,122,.22) 55%, rgba(42,26,74,.34) 100%);}
+
+/* plan-card soon line: a soft pulse when NOTIFY ME is tapped
+   (interim state, rulebook §3.7 — the note is the whole action
+   until checkout exists) */
+@keyframes soonping{0%{background:rgba(244,185,66,.0);}30%{background:rgba(244,185,66,.45);}100%{background:rgba(244,185,66,0);}}
+.soon.ping{animation:soonping .6s ease; border-radius:8px;}
+
+/* =====================================================================
+   BUTTON DRESSING (Mike, 2026-12-30 20:48 EST): the button BUILD is
+   the landing page's on every page — chunky shape, plum outline,
+   hard ledge, glossy face, centred padded text — but the DRESS
+   follows the page's own world, so buttons never look stale or
+   identical page to page. Selected toggles, plan pickers and
+   option chips take the door accent instead of one shared navy.
+   ===================================================================== */
+.billing-toggle button[aria-pressed="true"],
+.plan-picker button[aria-pressed="true"]{background:var(--acc-dark, var(--ink)); color:#fff;}
+.opt-chip[aria-pressed="true"]{background:var(--acc-dark, var(--ink)); border-color:var(--acc-dark, var(--ink)); color:#fff;}

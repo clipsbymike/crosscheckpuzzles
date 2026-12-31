@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Contact Us | CrossCheck Puzzles</title>
+<meta name="description" content="Contact CrossCheck Puzzles — send a message or email us directly.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/contact.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck Puzzles — Contact">
+<meta property="og:description" content="Questions about Pocket, the makers or a book? Email us — we read everything.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/contact.html">
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  body{--doorbg:#6b3a22; --bgimg:url("bg-contact.webp");}
+  .shell{--bar:#6b3a22; --legalbg:#6b3a22;}
+  .contact-wrap{display:flex; gap:16px; flex-wrap:wrap; justify-content:center; align-items:flex-start; width:100%;}
+  .contact-wrap form{flex:1 1 16rem;}
+  .contact-side{flex:1 1 13rem; display:flex; flex-direction:column; gap:10px; align-items:center;}
+  .contact-side a{word-break:break-all;}
+  textarea.contact-msg{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none; width:100%; resize:none;
+  }
+  /* coordinator polish 2026-12-30: the email pill keeps the address on
+     ONE line (no mid-word break), and the form stretches to fill the
+     locked screen instead of ending two-thirds down it */
+  #contactEmail{font-size:14.5px; word-break:normal; letter-spacing:.01em; white-space:nowrap;}
+  .contact-wrap{flex:1 1 auto;}
+  .contact-wrap form{display:flex; flex-direction:column;}
+  .contact-wrap form label{flex:0 0 auto;}
+  .contact-wrap form label:has(textarea){flex:1 1 auto; display:flex; flex-direction:column;}
+  textarea.contact-msg{flex:1 1 auto;}
+</style>
+<style>button.btn-gold{background:linear-gradient(180deg,#c98a4b,#b06a35 55%,#8a4f22); color:#fff; box-shadow:0 5px 0 #6b3a22;} a.btn-gold{background:linear-gradient(180deg,#fff6ea,#ffe9c4); color:#6b3a22; box-shadow:0 5px 0 #8a4f22;}</style>
+<style>@media (min-width:768px){.contact-wrap{flex:1 1 auto; align-items:stretch; flex-wrap:nowrap;} .contact-wrap form{display:flex; flex-direction:column;} .contact-wrap form label:has(textarea){flex:1 1 auto; display:flex; flex-direction:column;} .contact-wrap textarea{flex:1 1 auto;} .contact-side{justify-content:center;}} body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(146,79,36,.14) 0%, rgba(116,60,26,.24) 55%, rgba(80,40,17,.42) 100%), var(--bgimg, none);}</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back"><a class="btn-back" href="index.html" aria-label="Back to home">← BACK</a></span>
+    <div class="screen-name">CrossCheck <span class="check">Contact</span></div>
+    <div class="top-cluster"></div>
+  </header>
+
+  <main class="stage stage-play">
+    <div class="page-col">
+      <h1 class="headline">Talk to us</h1>
+      <div class="contact-wrap">
+        <form class="acct-form" id="contactForm" novalidate>
+          <label>Name<input type="text" id="contactName" autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input type="email" id="contactEmailInput" autocomplete="email" placeholder="you@example.com"></label>
+          <label>Message<textarea class="contact-msg" id="contactMessage" rows="4" placeholder="How can we help?"></textarea></label>
+          <button type="submit" class="btn-gold">Send message</button>
+        </form>
+        <div class="contact-side">
+          <span class="proofline">Prefer email? Write to us at</span>
+          <a class="btn-gold" id="contactEmail" href="mailto:">Email us</a>
+          <p class="proofline" id="contactNote" hidden>Email is the way to reach us today — this form opens with checkout, so please email us at the address above and we'll write back.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* The contact address lives in ONE place — config.js
+     (window.CROSSCHECK_CONFIG.contactEmail). Read it at runtime and
+     print it beside the form as a mailto link. */
+  var em = "";
+  try{
+    em = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.contactEmail) || "";
+  }catch(e){ em = ""; }
+  em = String(em).replace(/\s+$/, "");
+  if(em){
+    var link = document.getElementById("contactEmail");
+    link.textContent = em;
+    link.setAttribute("href", "mailto:" + em);
+  }
+
+  /* Form sending is HOOKUP — not wired yet. On submit, hold the
+     message here and point the visitor at email instead of sending
+     anything anywhere. */
+  document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    document.getElementById("contactNote").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

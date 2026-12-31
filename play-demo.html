@@ -16,10 +16,13 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  .shell{--bar:var(--green-deep); --legalbg:var(--green-deep);}
+  body{--doorbg:#7c2d1e; --bgimg:url("bg-demo.webp");}
+  body.pg-demo::before{background-image:linear-gradient(180deg, rgba(133,44,22,.24) 0%, rgba(110,36,18,.38) 55%, rgba(74,24,12,.56) 100%), var(--bgimg, none);}
+  .shell{--bar:#7c2d1e; --legalbg:#7c2d1e;}
 </style>
+<style>#pocketDoor{background:linear-gradient(180deg,#f08355,#e0653a 55%,#b2431f); color:#fff; box-shadow:0 5px 0 #7c2d1e;} .btn-gold[href="daily.html"]{background:linear-gradient(180deg,#fff6ea,#ffe9c4); color:#7c2d1e; box-shadow:0 5px 0 #b2431f;}</style>
 </head>
-<body>
+<body class="pg-demo">
 <div class="shell">
 
   <header class="topbar">
@@ -40,16 +43,37 @@
         </div>
       </div>
       <span class="proofline">Found words turn CrossCheck green — same rules as the full game.</span>
+      <a class="btn-gold" id="pocketDoor" href="play-plans.html">Play in CrossCheck Pocket</a>
       <a class="btn-gold" href="daily.html">Daily Three</a>
       <a class="btn-gold" href="play-plans.html">Pocket plans</a>
     </div>
   </main>
 
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
+<script src="config.js"></script>
 <script src="site.js"></script>
+<script>
+(function(){
+  "use strict";
+  /* The Pocket door opens the REAL CrossCheck Pocket, built from the
+     ONE base URL in config.js (window.CROSSCHECK_CONFIG.pocket.baseUrl)
+     — the same pattern as daily.html's doors. While it is empty the
+     door keeps its fallback href to the Pocket plans page — never a
+     dead link, never a guessed URL. The word search above is a real
+     playable sample on this page; this door is the full Pocket app. */
+  var base = "";
+  try{
+    base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
+  }catch(e){ base = ""; }
+  base = String(base).replace(/\s+$/, "");
+  if(base){
+    document.getElementById("pocketDoor").setAttribute("href", base);
+  }
+})();
+</script>
 <script>
 (function(){
   "use strict";

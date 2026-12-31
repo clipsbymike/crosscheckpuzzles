@@ -16,15 +16,16 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#9d1457;}
+  body{--doorbg:#9d1457; --bgimg:url("bg-letters.webp");}
   .shell{--bar:#9d1457; --legalbg:#9d1457;}
 </style>
+<style>.btn-small{background:linear-gradient(180deg,#f76fb1,#e84393 55%,#b81d68); color:#fff; box-shadow:0 4px 0 #9d1457;}</style>
 </head>
 <body>
 <div class="shell">
 
   <header class="topbar">
-    <span class="slot-back"><a class="btn-back" href="create.html" aria-label="Back to the makers">← BACK</a></span>
+    <span class="slot-back"><a class="btn-back" href="index.html" aria-label="Back to home">← BACK</a></span>
     <div class="screen-name">Little <span class="check">Letters</span></div>
     <div class="top-cluster"></div>
   </header>
@@ -67,9 +68,8 @@
                 <li>Unlimited fresh sets</li>
                 <li>All 13 book generators too</li>
               </ul>
-              <button class="buy" type="button" data-buy>Buy Maker</button>
-          <div class="guar-line"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="M8.5 12.2 11 14.7 15.8 9.4" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>30-day money-back guarantee</div>
-              <div class="soon">Checkout opens soon — no payment is taken today.</div>
+              <button class="buy" type="button" data-buy>NOTIFY ME — MAKER</button>
+              <div class="soon">Checkout opens soon — no card needed to join the list.</div>
               <p class="facts" data-facts></p>
             </article>
           </div>
@@ -79,7 +79,7 @@
   </main>
 
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
 <script src="site.js"></script>
@@ -137,3 +137,13 @@
 </script>
 </body>
 </html>
+<script>
+document.querySelectorAll("[data-buy]").forEach(function(b){
+  b.addEventListener("click", function(){
+    var card = b.closest(".plan"); if(!card) return;
+    var s = card.querySelector(".soon"); if(!s) return;
+    s.textContent = "Checkout opens soon \u2014 no card needed to join the list.";
+    s.classList.remove("ping"); void s.offsetWidth; s.classList.add("ping");
+  });
+});
+</script>

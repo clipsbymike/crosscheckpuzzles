@@ -16,8 +16,13 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#9a3f00;}
-  .shell{--bar:var(--orange-deep); --legalbg:var(--orange-deep);}
+  body{--doorbg:#14532d; --bgimg:url("bg-create.webp");}
+  /* headline sits directly on the workshop scene here — a pale
+     halo behind it keeps the navy lettering readable */
+  .gen-head{text-shadow:0 2px 0 rgba(4,32,16,.35), 0 0 20px rgba(236,248,236,.55), 0 0 6px rgba(236,248,236,.6);}
+  .shell{--bar:#14532d; --legalbg:#14532d;}
+  /* Bingo Bonanza tile — bright red (face #e5322d, ledge #b31e1a) */
+  .gen-bingo{background:linear-gradient(180deg,#f0564f 0%, #e5322d 55%, #b31e1a 100%); background-color:#e5322d; --g1:#b31e1a; --g2:#8f1714; --g3:#6d110e;}
 </style>
 </head>
 <body>
@@ -61,7 +66,7 @@
   </main>
 
 
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
 
 </div>
 <script src="site.js"></script>
