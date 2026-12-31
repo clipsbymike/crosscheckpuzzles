@@ -2179,8 +2179,11 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
   position:relative; flex:1 1 auto; min-height:0; width:100%;
   overflow:hidden; display:flex; align-items:center; justify-content:center;
   background:var(--ground);
+  container-type:size;
 }
 .lead-blur{
+  display:none; /* hazy border killed (Mike, 2026-12-30 ~23:00 EST): the
+     picture sits clean on the site's solid plum ground, no fog frame */
   position:absolute; inset:-24px;
   background:url("LEAD-VILLAGE.webp") center/cover no-repeat;
   filter:blur(16px) brightness(.82) saturate(1.05);
@@ -2250,8 +2253,8 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
 .topbar .slot-back{min-width:0;}
 .top-cluster{min-width:0;}
 .btn-back,.btn-account{
-  height:30px; min-height:30px; min-width:88px;
-  padding:0 10px; font-size:11.5px;
+  height:22px; min-height:22px; min-width:72px;
+  padding:0 8px; font-size:10.5px;
   display:inline-flex; align-items:center; justify-content:center;
 }
 .btn-back{background:#d92b1f; color:#fff; box-shadow:0 3px 0 #8f1a12;}
@@ -2269,6 +2272,14 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
     0 1px 0 #3A2270, 0 2px 0 #32205E, 0 3px 0 #2A1A4A,
     0 4px 0 #221540, 0 5px 0 #1A0F33, 0 8px 13px rgba(8,3,22,.6);
 }
+/* "Puzzles" in the top bar is PINK, matching the picture's banner
+   title (Mike, 2026-12-30 ~22:57 EST) */
+.screen-name .puz{
+  color:#FF8FC7;
+  text-shadow:
+    0 1px 0 #3A2270, 0 2px 0 #32205E, 0 3px 0 #2A1A4A,
+    0 4px 0 #221540, 0 5px 0 #1A0F33, 0 8px 13px rgba(8,3,22,.6);
+}
 @media (max-width:480px){
   .screen-name{font-size:17px;}
   .btn-back,.btn-account{min-width:80px; font-size:11px;}
@@ -2276,12 +2287,14 @@ body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(14
 /* tall lead on portrait screens */
 .hit-tall{display:none;}
 @media (orientation: portrait){
-  .lead-blur{background-image:url("LEAD-VILLAGE-TALL.webp");}
   .lead-frame{
     aspect-ratio:1152 / 2048;
-    width:min(100%, calc((100dvh - 118px) * 1152 / 2048));
+    /* biggest the stage allows at the picture's own shape: full stage
+       height, or full width when the screen is taller than the art */
+    width:min(100%, calc((100dvh - 118px) * 1152 / 2048), 56.25cqh);
     height:auto;
     background-image:url("LEAD-VILLAGE-TALL.webp");
+    box-shadow:none;
   }
   .hit-wide{display:none;}
   .hit-tall{display:block;}
