@@ -5,121 +5,259 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Play Puzzles — CrossCheck Pocket | CrossCheck Puzzles</title>
 <meta name="description" content="Play nine touch puzzle games in CrossCheck Pocket — word search, sudoku, cryptogram, crossword and more. Three fresh puzzles free every day, checked and saved.">
-<link rel="canonical" href="https://crosscheckpuzzles.com/play.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CrossCheck Puzzles">
-<meta property="og:title" content="CrossCheck Pocket — Play Puzzles">
-<meta property="og:description" content="Nine touch puzzle games, checked before you see them. The Daily Three are free every day.">
-<meta property="og:url" content="https://crosscheckpuzzles.com/play.html">
-<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#0a3648; --bgimg:url("bg-app.webp");}
-  .shell{--bar:#0a3648; --legalbg:#0a3648;}
-  .stage-play .headline{font-size:clamp(27px,4.6cqh,38px);}
-  /* coordinator fix 2026-12-30: the banner is the flexible element on
-     short phones — it yields (cropped, cover) so the plans strip stays
-     on the locked screen at 745/640 */
-  .pocket-banner{width:100%; height:auto;}
-  @media (max-height:800px) and (orientation:portrait){
-    .pocket-banner{height:12.5cqh; object-fit:cover;}
+  :root{
+    --ink:#173a5e; --gold:#ffc93c; --gold-lip:#e3a008;
+    --display:'Fredoka','Fredoka Fallback',ui-rounded,system-ui,sans-serif;
+    --app-height:100vh;
   }
-  @media (max-height:680px) and (orientation:portrait){
-    .pocket-banner{height:10.5cqh;}
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Fredoka','Fredoka Fallback','Arial Black',sans-serif;
+    background:#002a1d; overflow:hidden;
   }
-  .btn-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
-  @media (max-height:740px){
-    .stage-play .headline{font-size:26px;}
-    .stage-play .band{padding:1cqh 13px; font-size:15px;}
-    .stage-play .band small{display:none;}
+  .stage {
+    position:fixed; inset:0; height:100vh; height:var(--app-height,100vh);
+    overflow:hidden; container-type:size; background:#002a1d;
+  }
+  .art { position:absolute; inset:0; display:block; }
+  .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
+
+  /* BACK — red, top-left (ruling: rgb(160,25,18) @ alpha .75, mismatch accepted) */
+  .back {
+    position:absolute; top:1.42%; left:3.08%; z-index:30;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
+    font-family:inherit; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    color:#fff6df; background:rgba(160,25,18,.75);
+    border:3px solid #111; border-width:.4cqh; border-radius:999px;
+    padding:0 1cqw; width:36cqw; height:5.4cqh;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .account {
+    position:absolute; top:1.42%; right:3.08%; z-index:30;
+    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .pagetitle {
+    position:absolute; top:8.4%; left:50%; transform:translateX(-50%); z-index:15;
+    width:84cqw; height:auto; display:block; pointer-events:none;
+  }
+  /* DAILY THREE band */
+  .daily {
+    position:absolute; top:49.3%; left:4%; right:4%; z-index:20;
+    display:block; text-align:center; text-decoration:none; cursor:pointer;
+    background:linear-gradient(180deg,#f0563f 0%,#d63a26 55%,#b02a1a 100%);
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    padding:1.35cqh 0 1.2cqh; position:absolute; overflow:hidden; color:#ffffff;
+    box-shadow:0 .71cqh 0 #111; text-transform:uppercase;
+    text-shadow:2px 2px 0 #111;
+  }
+  .daily::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  .daily .big { display:block; font-weight:700; font-size:24px; font-size:6.15cqw; font-size:3.3cqh; letter-spacing:1px; line-height:1; }
+  .daily .small { display:block; font-weight:600; font-size:12px; font-size:3.08cqw; font-size:1.65cqh; letter-spacing:2px; margin-top:.45cqh; }
+  /* Nine game tiles, 3 x 3 on the open floor */
+  .grid {
+    position:absolute; top:59.6%; left:4%; right:4%; z-index:20;
+    display:grid; grid-template-columns:repeat(3,1fr); gap:1.15cqh 2.6cqw;
+  }
+  .gtile {
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    height:8.3cqh; text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    background:linear-gradient(180deg,var(--face) 0%,var(--ledge) 100%);
+    border:4px solid #111; border-width:.4cqh; border-radius:2.2cqh;
+    box-shadow:0 .6cqh 0 #111;
+    font-weight:700; text-transform:uppercase; letter-spacing:.5px; line-height:1.04;
+    font-size:17px; font-size:4.36cqw; font-size:2.12cqh;
+    color:#fff6df; text-shadow:2px 2px 0 #111;
+    padding:0 1.2cqw;
+  }
+  .gtile.long { font-size:14px; font-size:3.75cqw; letter-spacing:0; white-space:nowrap; padding:0 .6cqw; }
+  .gtile::after { content:''; position:absolute; left:8%; top:9%; width:38%; height:30%; background:rgba(255,255,255,.28); border-radius:50%; }
+  /* Bottom row: FREE DEMO + SEE PLANS */
+  .btnrow {
+    position:absolute; bottom:2.1%; left:4%; right:4%; z-index:20;
+    display:flex; gap:2.6cqw;
+  }
+  .btnrow a {
+    flex:1; display:block; text-align:center; text-decoration:none; cursor:pointer;
+    font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#111;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    padding:1.55cqh 0; position:relative; overflow:hidden;
+    box-shadow:0 .71cqh 0 #111;
+  }
+  .btnrow a::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.45); border-radius:50%; }
+  .demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
+  .seeplans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
+
+  /* ---------- account window (visual-only until checkout opens) ---------- */
+  .acct-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,25,45,.55); padding:18px;
+  }
+  .acct-overlay[hidden]{display:none;}
+  .acct-card{
+    background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+    max-height:calc(var(--app-height,100vh) - 36px); overflow:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+    font-family:'Fredoka','Fredoka Fallback',sans-serif;
+  }
+  .acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:22px;}
+  .acct-close{
+    border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+    background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+    box-shadow:0 3px 0 #8f1a12; cursor:pointer;
+  }
+  .acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .acct-form{display:flex; flex-direction:column; gap:9px;}
+  .acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+  .acct-form input{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none;
+  }
+  .acct-submit{
+    border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+    text-transform:uppercase; letter-spacing:.05em; cursor:pointer;
+  }
+  .acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+  .acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+  .acct-soon.pulse{animation:soonPulse .45s ease;}
+  @keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+  .acct-motion-btn{
+    border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
   }
 </style>
-<style>.btn-gold[href="play-demo.html"]{background:linear-gradient(180deg,#2bb3c0,#15919e 55%,#0d6e7e); color:#fff; box-shadow:0 5px 0 #084c5e;}</style>
 </head>
 <body>
-<div class="shell">
+<div class="stage" id="stage">
+  <div class="art"><picture><source srcset="play-arcade.avif" type="image/avif"><img src="play-arcade.webp" alt="" fetchpriority="high"></picture></div>
 
-  <header class="topbar">
-    <span class="slot-back"><button class="btn-back" id="btnBack" type="button" aria-label="Back">← BACK</button></span>
-    <div class="screen-name">CrossCheck <span class="check">Pocket</span></div>
-    <div class="top-cluster"></div>
-  </header>
+  <a class="back" href="index.html" aria-label="Back">&larr; Back</a>
+  <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
 
-  <main class="stage stage-play">
-    <div class="page-col">
-      <h1 class="headline">Nine games in your pocket</h1>
-      <a class="band band-green" href="daily.html" style="text-decoration:none;"><span class="paddle" aria-hidden="true">DAILY THREE</span>Daily Three — free today
-        <small>New at midnight</small>
-      </a>
-      <div class="tile-grid tile-grid-lg">
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>C</i><i>A</i><i>T</i><i>S</i><i>O</i><i>W</i><i>L</i><i>R</i><i>D</i><i>O</i><i>G</i><i>E</i><i>F</i><i>I</i><i>S</i><i>H</i></span></span>
-          <span class="glabel">Word Search</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#2563eb;--ledge:#1a46ad" aria-label="Crossword — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(4,1fr)"><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i><i></i><i></i><i class="blk"></i><i></i><i></i><i></i><i></i><i></i><i class="blk"></i></span></span>
-          <span class="glabel">Crossword</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#e8a90c;--ledge:#b57e06" aria-label="Cryptogram — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>A</i><i>B</i><i>C</i><i>7</i><i>3</i><i>9</i></span></span>
-          <span class="glabel">Cryptogram</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#ff6a00;--ledge:#cc5200" aria-label="Word Scramble — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gtxt">WROD</span></span>
-          <span class="glabel">Word Scramble</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#0ea5a4;--ledge:#0b7c7b" aria-label="Maze — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><rect x="2" y="2" width="26" height="26"/><path d="M2 10h9v9h9"/><path d="M20 2v9h8"/><path d="M11 28V19"/></svg></span></span>
-          <span class="glabel">Maze</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#e84393;--ledge:#bc2a6f" aria-label="Missing Vowel — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gtxt">B_N_N_</span></span>
-          <span class="glabel">Missing Vowel</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#1d3a6e;--ledge:#13294f" aria-label="Number Search — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb mb4" style="grid-template-columns:repeat(4,1fr)"><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i><i>7</i><i>3</i><i>6</i><i>0</i><i>4</i><i>8</i><i>1</i><i>5</i><i>9</i><i>2</i></span></span>
-          <span class="glabel">Number Search</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#c2512f;--ledge:#9a3d21" aria-label="Hangman — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="gpanel"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#173a5e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 27V4h15"/><path d="M21 4v4.5"/><circle cx="21" cy="11.5" r="3"/><path d="M21 14.5V21"/><path d="M21 21l-3.4 4.4M21 21l3.4 4.4"/><path d="M2.5 27h9"/></svg></span></span>
-          <span class="glabel">Hangman</span>
-        </a>
-        <a class="gtile" data-pocket href="play-plans.html" style="--face:#0e7c9c;--ledge:#0a5d77" aria-label="Sudoku — play in CrossCheck Pocket">
-          <span class="glyph" aria-hidden="true"><span class="mb" style="grid-template-columns:repeat(3,1fr)"><i>5</i><i></i><i>3</i><i></i><i>7</i><i></i><i>6</i><i></i><i>9</i></span></span>
-          <span class="glabel">Sudoku</span>
-        </a>
-      </div>
-      <div class="btn-row">
-        <a class="btn-gold" href="play-demo.html">Play free demo</a>
-        <a class="btn-gold" href="play-plans.html">Pocket plans</a>
-      </div>
-    </div>
-  </main>
+  <img class="pagetitle" src="play-title.webp" alt="Play">
 
-  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+  <a class="daily" href="daily.html">
+    <span class="big">Daily Three</span>
+    <span class="small">Free today &middot; New at midnight</span>
+  </a>
 
+  <nav class="grid" aria-label="CrossCheck Pocket games">
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#25b364;--ledge:#178048" aria-label="Word Search — play in CrossCheck Pocket">Word<br>Search</a>
+    <a class="gtile long" data-pocket href="play-plans.html" style="--face:#2563eb;--ledge:#1a46ad" aria-label="Crossword — play in CrossCheck Pocket">Crossword</a>
+    <a class="gtile long" data-pocket href="play-plans.html" style="--face:#e8a90c;--ledge:#b57e06" aria-label="Cryptogram — play in CrossCheck Pocket">Cryptogram</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#ff6a00;--ledge:#cc5200" aria-label="Word Scramble — play in CrossCheck Pocket">Word<br>Scramble</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#0ea5a4;--ledge:#0b7c7b" aria-label="Maze — play in CrossCheck Pocket">Maze</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#e84393;--ledge:#bc2a6f" aria-label="Missing Vowel — play in CrossCheck Pocket">Missing<br>Vowel</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#1d3a6e;--ledge:#13294f" aria-label="Number Search — play in CrossCheck Pocket">Number<br>Search</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#c2512f;--ledge:#9a3d21" aria-label="Hangman — play in CrossCheck Pocket">Hangman</a>
+    <a class="gtile" data-pocket href="play-plans.html" style="--face:#0e7c9c;--ledge:#0a5d77" aria-label="Sudoku — play in CrossCheck Pocket">Sudoku</a>
+  </nav>
+
+  <div class="btnrow">
+    <a class="demo" href="play-demo.html">Free Demo</a>
+    <a class="seeplans" href="play-plans.html">See Plans</a>
+  </div>
 </div>
+
 <script src="config.js"></script>
-<script src="site.js"></script>
 <script>
-(function(){
-  "use strict";
+  /* Shell height from the visual viewport (layout research §3). */
+  (function(){
+    function fit(){
+      var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
+    window.addEventListener('resize', fit);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    fit();
+  })();
+
   /* Game tiles open CrossCheck Pocket itself, from the ONE base URL
      in config.js. While it is empty the tiles keep their fallback
      href to the Pocket plans page — never a dead link. */
-  var base = "";
-  try{
-    base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
-  }catch(e){ base = ""; }
-  base = String(base).replace(/\s+$/, "");
-  if(base){
-    document.querySelectorAll("[data-pocket]").forEach(function(a){
-      a.setAttribute("href", base);
+  (function(){
+    var base = "";
+    try{
+      base = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.pocket && window.CROSSCHECK_CONFIG.pocket.baseUrl) || "";
+    }catch(e){ base = ""; }
+    base = String(base).replace(/\s+$/, "");
+    if(base){
+      document.querySelectorAll("[data-pocket]").forEach(function(a){
+        a.setAttribute("href", base);
+      });
+    }
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
     });
-  }
-})();
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
 </script>
 </body>
 </html>
