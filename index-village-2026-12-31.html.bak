@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>CrossCheck Puzzles — Play Free Puzzles or Make Puzzle Books</title>
+<meta name="description" content="Play nine touch puzzle games with the Daily Three free every day, or make print-ready KDP puzzle books with thirteen checked generators.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck Puzzles — Play Free Puzzles or Make Puzzle Books">
+<meta property="og:description" content="Nine touch puzzle games with three free every day, or make print-ready puzzle books with thirteen checked generators.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/">
+<meta property="og:image" content="https://crosscheckpuzzles.com/LEAD-VILLAGE.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  body{--doorbg:#472B7A; --bgimg:url("LEAD-VILLAGE.webp");}
+  .shell{--bar:#2A1A4A; --legalbg:#2A1A4A;}
+  .stage-launch{background:var(--ground); padding:0;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back" aria-hidden="true"></span>
+    <div class="screen-name">Cross<span class="check">Chec<span class="crooked">k</span></span> <span class="puz">Puzzles</span></div>
+    <div class="top-cluster"></div>
+  </header>
+
+  <main class="stage stage-launch">
+    <!-- THE LEAD PAGE IS THE APPROVED VILLAGE PICTURE (Mike, 2026-12-30 ~22:38 EST).
+         That exact picture fills the whole stage; the real buttons are hit
+         areas laid on top of its own drawn buttons (PLAY / MAKE A BOOK /
+         DAILY THREE / PLANS), measured from the actual picture.
+         Do not crop it, panel it, or rebuild it out of HTML tiles. -->
+    <div class="lead-wrap">
+      <div class="lead-blur" aria-hidden="true"></div>
+      <div class="lead-frame" role="group" aria-label="CrossCheck Puzzles — the puzzle village. Play free puzzles, make a puzzle book, the Daily Three, and plans.">
+
+        <a class="lead-hit hit-wide" href="play.html" style="left:36.5%; top:31.5%; width:27.7%; height:12.8%" aria-label="Play — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit hit-wide" href="puzzle-book-generator.html" style="left:35.5%; top:48.2%; width:28.9%; height:13.1%" aria-label="Make a Book — make print-ready puzzle books"></a>
+        <a class="lead-hit hit-wide" href="daily.html" style="left:35.5%; top:65.5%; width:29.5%; height:11.8%" aria-label="Daily Three — today's free puzzles"></a>
+        <a class="lead-hit hit-wide" href="play-plans.html" style="left:36.0%; top:80.8%; width:28.1%; height:12.2%" aria-label="Plans — see plans, 30-day guarantee"></a>
+
+        <a class="lead-hit hit-tall" href="play.html" style="left:26.5%; top:25.4%; width:48.0%; height:7.0%" aria-label="Play — all games in CrossCheck Pocket"></a>
+        <a class="lead-hit hit-tall" href="puzzle-book-generator.html" style="left:25.2%; top:34.7%; width:49.5%; height:7.0%" aria-label="Make a Book — make print-ready puzzle books"></a>
+        <a class="lead-hit hit-tall" href="daily.html" style="left:25.3%; top:44.0%; width:50.3%; height:6.9%" aria-label="Daily Three — today's free puzzles"></a>
+        <a class="lead-hit hit-tall" href="play-plans.html" style="left:26.1%; top:53.1%; width:47.9%; height:7.0%" aria-label="Plans — see plans, 30-day guarantee"></a>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0 · <a class="legal-link" href="contact.html">CONTACT</a></div>
+
+</div>
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
