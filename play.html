@@ -95,6 +95,22 @@
   .demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
   .seeplans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
 
+  /* ---------- wider than a phone: chrome sized from frame height ---------- */
+  @media (min-aspect-ratio: 660/1000) {
+    .back, .account { width:19cqh; }
+    .pagetitle { width:47cqh; }
+  }
+  /* ---------- landscape: the stack centres on the open floor ---------- */
+  @media (min-aspect-ratio: 1101/1000) {
+    .pagetitle { top:5.5%; width:44cqh; }
+    .daily { top:57%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; }
+    .grid { top:67.5%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:.95cqh 1.4cqh; }
+    .gtile { height:6.6cqh; }
+    .gtile.long { font-size:2.12cqh; }
+    .back, .account { white-space:nowrap; }
+    .btnrow { left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:1.4cqh; }
+  }
+
   /* ---------- account window (visual-only until checkout opens) ---------- */
   .acct-overlay{
     position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
@@ -142,7 +158,22 @@
 </head>
 <body>
 <div class="stage" id="stage">
-  <div class="art"><picture><source srcset="play-arcade.avif" type="image/avif"><img src="play-arcade.webp" alt="" fetchpriority="high"></picture></div>
+  <div class="art"><picture>
+    <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="play-arcade.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="play-arcade-ptab.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 71/50)" srcset="play-arcade-l43.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 33/20)" srcset="play-arcade-l32.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 2/1)" srcset="play-arcade-w169.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 131/50)" srcset="play-arcade-w219.avif">
+    <source type="image/avif" srcset="play-arcade-swide.avif">
+    <source type="image/webp" media="(max-aspect-ratio: 659/1000)" srcset="play-arcade.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 11/10)" srcset="play-arcade-ptab.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 71/50)" srcset="play-arcade-l43.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 33/20)" srcset="play-arcade-l32.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 2/1)" srcset="play-arcade-w169.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 131/50)" srcset="play-arcade-w219.webp">
+    <img src="play-arcade-swide.webp" alt="" fetchpriority="high">
+  </picture></div>
 
   <a class="back" href="index.html" aria-label="Back">&larr; Back</a>
   <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
