@@ -51,7 +51,7 @@
   .title picture { display:block; }
   .title img { width:100%; display:block; }
   .stack {
-    position:absolute; top:50.71%; right:0; width:67.18%; z-index:20;
+    position:absolute; top:auto; bottom:20.10%; right:0; width:67.18%; z-index:20;
     padding:0 3.59% 0 3.08%;
     display:flex; flex-direction:column; gap:24px; gap:2.84vh; gap:2.84cqh;
   }
@@ -59,18 +59,18 @@
     display:block; text-align:center; text-decoration:none;
     font-family:inherit; cursor:pointer; width:100%;
     font-weight:700; letter-spacing:1px; text-transform:uppercase;
-    border:4px solid #111; border-width:1.03vw; border-width:1.03cqw; border-radius:999px;
-    padding:16px 0; padding:4.10vw 0; padding:4.10cqw 0;
+    border:4px solid #111; border-width:1.03vw; border-width:1.03cqw; border-width:.47cqh; border-radius:999px;
+    padding:16px 0; padding:4.10vw 0; padding:4.10cqw 0; padding:1.90cqh 0;
     position:relative; overflow:hidden; color:#111;
     box-shadow:0 6px 0 #111; box-shadow:0 1.54vw 0 #111; box-shadow:0 1.54cqw 0 #111;
   }
   .stack a::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.45); border-radius:50%; }
-  .play { background:linear-gradient(180deg,#3ed97e 0%,#1fae54 55%,#128a3e 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; }
-  .create { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; }
-  .plans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:26px; font-size:6.67vw; font-size:6.67cqw; }
+  .play { background:linear-gradient(180deg,#3ed97e 0%,#1fae54 55%,#128a3e 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; font-size:3.91cqh; }
+  .create { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; font-size:3.91cqh; }
+  .plans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:26px; font-size:6.67vw; font-size:6.67cqw; font-size:3.08cqh; }
   .faces {
-    position:absolute; right:3.08%; bottom:4.03%; z-index:30;
-    display:flex; gap:10px; gap:2.56vw; gap:2.56cqw;
+    position:absolute; left:3.08%; right:auto; bottom:5.50%; z-index:30;
+    display:flex; flex-direction:column; gap:10px; gap:2.56vw; gap:2.56cqw;
   }
   .face {
     width:48px; height:48px; width:12.31vw; height:12.31vw; width:12.31cqw; height:12.31cqw;
@@ -93,7 +93,7 @@
      the frame height so the stack always ends inside the frame
      (composition law: stack ends ≤ 88–93% of frame height). */
   @media (min-aspect-ratio: 660/1000) and (max-aspect-ratio: 11/10) {
-    .stack { top:52%; width:60%; gap:2.84vh; gap:2.84cqh; }
+    .stack { top:52%; bottom:auto; width:60%; gap:2.84vh; gap:2.84cqh; }
     .stack a {
       font-size:3.91vh; font-size:3.91cqh;
       padding:1.90vh 0; padding:1.90cqh 0;
