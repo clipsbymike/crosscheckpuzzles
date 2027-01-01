@@ -46,7 +46,7 @@
   }
   .pagetitle {
     position:absolute; top:5.4%; left:50%; transform:translateX(-50%); z-index:15;
-    width:76cqw; height:auto; display:block; pointer-events:none;
+    width:90.26cqw; height:auto; display:block; pointer-events:none;
   }
 
   /* ---------- the sell stack — a SALES page for the Puzzle Press.
@@ -168,13 +168,12 @@
   /* ---------- wider than a phone: chrome sized from frame height ---------- */
   @media (min-aspect-ratio: 660/1000) {
     .back, .account { width:19cqh; }
-    .pagetitle { width:47cqh; }
     .face { width:6.6cqh; height:6.6cqh; }
     .plan .price .per { display:inline; margin-top:0; }
   }
   /* ---------- landscape: the sell stack centres, faces keep bottom-left ---------- */
   @media (min-aspect-ratio: 1101/1000) {
-    .pagetitle { top:5.5%; width:44cqh; }
+    .pagetitle { top:5.5%; width:min(46%,720px); }
     .sell {
       right:auto; left:50%; transform:translateX(-50%);
       width:118cqh; max-width:90cqw; bottom:4%;
