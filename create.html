@@ -3,72 +3,274 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
-<title>Create — Four Makers | CrossCheck Puzzles</title>
-<meta name="description" content="Four makers under one roof: The Puzzle Press builds print-ready KDP puzzle books, The Book Doctor checks and repairs any book, Little Letters makes handwriting worksheets, and Bingo Bonanza makes custom bingo cards.">
-<link rel="canonical" href="https://crosscheckpuzzles.com/create.html">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CrossCheck Puzzles">
-<meta property="og:title" content="CrossCheck Puzzles — Pick a Maker">
-<meta property="og:description" content="Puzzle books, book check-ups, handwriting worksheets, bingo cards — four makers, one account. Pick one and step into its room.">
-<meta property="og:url" content="https://crosscheckpuzzles.com/create.html">
-<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
+<title>Create Puzzle Books — CrossCheck Puzzles</title>
+<meta name="description" content="Make your own puzzle books with CrossCheck: the Puzzle Press book generator, Book Doctor, Little Letters handwriting worksheets and Bingo Bonanza.">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#14532d; --bgimg:url("bg-create.webp");}
-  /* headline sits directly on the workshop scene here — a pale
-     halo behind it keeps the navy lettering readable */
-  .gen-head{text-shadow:0 2px 0 rgba(4,32,16,.35), 0 0 20px rgba(236,248,236,.55), 0 0 6px rgba(236,248,236,.6);}
-  .shell{--bar:#14532d; --legalbg:#14532d;}
-  /* Bingo Bonanza tile — bright red (face #e5322d, ledge #b31e1a) */
-  .gen-bingo{background:linear-gradient(180deg,#f0564f 0%, #e5322d 55%, #b31e1a 100%); background-color:#e5322d; --g1:#b31e1a; --g2:#8f1714; --g3:#6d110e;}
+  :root{
+    --ink:#173a5e; --gold:#ffc93c; --gold-lip:#e3a008;
+    --display:'Fredoka','Fredoka Fallback',ui-rounded,system-ui,sans-serif;
+    --app-height:100vh;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Fredoka','Fredoka Fallback','Arial Black',sans-serif;
+    background:#7a2d0d; overflow:hidden;
+  }
+  .stage {
+    position:fixed; inset:0; height:100vh; height:var(--app-height,100vh);
+    overflow:hidden; container-type:size; background:#7a2d0d;
+  }
+  .art { position:absolute; inset:0; display:block; }
+  .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
+
+  /* BACK — red, top-left (same box as Play) */
+  .back {
+    position:absolute; top:1.42%; left:3.08%; z-index:30;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
+    font-family:inherit; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    color:#fff6df; background:rgba(160,25,18,.75);
+    border:3px solid #111; border-width:.4cqh; border-radius:999px;
+    padding:0 1cqw; width:36cqw; height:5.4cqh;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .account {
+    position:absolute; top:1.42%; right:3.08%; z-index:30;
+    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .pagetitle {
+    position:absolute; top:5.4%; left:50%; transform:translateX(-50%); z-index:15;
+    width:86cqw; height:auto; display:block; pointer-events:none;
+  }
+
+  /* The four doors — glossy Bingo Pills, stacked, WHITE text filling the
+     button (Mike's ruling, 2027-01-01). Stack sits right, like the landing,
+     so the face pair keeps its bottom-left home. */
+  .doors {
+    position:absolute; right:4.5%; bottom:3.4%; z-index:20;
+    width:73cqw; display:flex; flex-direction:column; gap:1.5cqh;
+  }
+  .door {
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    height:7.1cqh; text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    box-shadow:0 .71cqh 0 #111;
+    font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1;
+    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
+    color:#ffffff; text-shadow:2px 2px 0 #111; white-space:nowrap;
+    padding:0 2cqw;
+  }
+  .door::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  /* Puzzle Press — BINGO RED (Mike's ruling, 2027-01-01: changed from orange) */
+  .door.press  { background:linear-gradient(180deg,#f0563f 0%,#d63a26 55%,#b02a1a 100%); }
+  .door.doctor { background:linear-gradient(180deg,#5b8cff 0%,#2563eb 55%,#1a46ad 100%); }
+  .door.letters{ background:linear-gradient(180deg,#ff6fb5 0%,#e84393 55%,#bc2a6f 100%); }
+  .door.bingo  { background:linear-gradient(180deg,#9d63ff 0%,#7c3aed 55%,#5b21b6 100%); }
+
+  /* Crystal + Loofie face pair — bottom-left, same as the landing
+     (every page gets them: Mike's ruling, 2027-01-01) */
+  .faces {
+    position:absolute; left:3.08%; bottom:3.4%; z-index:30;
+    display:flex; flex-direction:column; gap:10px; gap:2.56cqw; gap:1.3cqh;
+  }
+  .face {
+    width:48px; height:48px; width:12.31cqw; height:12.31cqw;
+    max-width:84px; max-height:84px;
+    border-radius:50%; overflow:hidden; cursor:pointer;
+    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
+    background:#fff6df; padding:0; font-family:inherit;
+  }
+  .face.off { border-color:#d92b1f; }
+  .face img { width:100%; height:100%; object-fit:cover; display:block; }
+  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
+  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
+
+  /* ---------- wider than a phone: chrome sized from frame height ---------- */
+  @media (min-aspect-ratio: 660/1000) {
+    .back, .account { width:19cqh; }
+    .pagetitle { width:47cqh; }
+    .face { width:6.6cqh; height:6.6cqh; }
+  }
+  /* ---------- landscape: stack centres, faces keep bottom-left ---------- */
+  @media (min-aspect-ratio: 1101/1000) {
+    .pagetitle { top:5.5%; width:44cqh; }
+    .doors { right:auto; left:50%; transform:translateX(-50%); width:100cqh; bottom:4%; }
+    .door { font-size:3.35cqh; }
+    .back, .account { white-space:nowrap; }
+    .face { width:6.6cqh; height:6.6cqh; }
+  }
+
+  /* ---------- account window (visual-only until checkout opens) ---------- */
+  .acct-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,25,45,.55); padding:18px;
+  }
+  .acct-overlay[hidden]{display:none;}
+  .acct-card{
+    background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+    max-height:calc(var(--app-height,100vh) - 36px); overflow:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+    font-family:'Fredoka','Fredoka Fallback',sans-serif;
+  }
+  .acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:22px;}
+  .acct-close{
+    border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+    background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+    box-shadow:0 3px 0 #8f1a12; cursor:pointer;
+  }
+  .acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .acct-form{display:flex; flex-direction:column; gap:9px;}
+  .acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+  .acct-form input{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none;
+  }
+  .acct-submit{
+    border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+    text-transform:uppercase; letter-spacing:.05em; cursor:pointer;
+  }
+  .acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+  .acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+  .acct-soon.pulse{animation:soonPulse .45s ease;}
+  @keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+  .acct-motion-btn{
+    border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
+  }
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="stage" id="stage">
+  <div class="art"><picture>
+    <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="create-press.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="create-press-ptab.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 71/50)" srcset="create-press-l43.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 33/20)" srcset="create-press-l32.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 2/1)" srcset="create-press-w169.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 131/50)" srcset="create-press-w219.avif">
+    <source type="image/avif" srcset="create-press-swide.avif">
+    <source type="image/webp" media="(max-aspect-ratio: 659/1000)" srcset="create-press.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 11/10)" srcset="create-press-ptab.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 71/50)" srcset="create-press-l43.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 33/20)" srcset="create-press-l32.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 2/1)" srcset="create-press-w169.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 131/50)" srcset="create-press-w219.webp">
+    <img src="create-press-swide.webp" alt="" fetchpriority="high">
+  </picture></div>
 
-  <header class="topbar">
-    <span class="slot-back"><button class="btn-back" id="btnBack" type="button" aria-label="Back">← BACK</button></span>
-    <div class="screen-name">CrossCheck <span class="check">Create</span></div>
-    <div class="top-cluster"></div>
-  </header>
+  <a class="back" href="index.html" aria-label="Back">&larr; Back</a>
+  <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
 
-  <main class="stage stage-create">
-    <div class="gen-list">
-      <h1 class="headline gen-head">Make your own books</h1>
+  <img class="pagetitle" src="create-title.webp" alt="Create">
 
-      <a class="gen-section gen-books" href="puzzle-book-generator.html" aria-label="The Puzzle Press — the Puzzle Book Generator, make print-ready puzzle books">
-        <span class="gen-title">The Puzzle Press</span>
-        <span class="gen-card">I want to make a book</span>
-        <span class="btn-gold gen-go">Make a book</span>
-      </a>
+  <nav class="doors" aria-label="Create a puzzle book">
+    <a class="door press" href="puzzle-book-generator.html">Puzzle Press</a>
+    <a class="door doctor" href="check-your-book.html">Book Doctor</a>
+    <a class="door letters" href="handwriting-worksheets.html">Little Letters</a>
+    <a class="door bingo" href="bingo-card-maker.html">Bingo Bonanza</a>
+  </nav>
 
-      <a class="gen-section gen-doctor" href="check-your-book.html" aria-label="The Book Doctor — Check Any Book, drop in an existing book PDF and get it checked and repaired">
-        <span class="gen-title">The Book Doctor</span>
-        <span class="gen-card">My book needs fixing</span>
-        <span class="btn-gold gen-go">Check my book</span>
-      </a>
-
-      <a class="gen-section gen-kids" href="handwriting-worksheets.html" aria-label="Little Letters — kids' handwriting and name-tracing worksheets maker">
-        <span class="gen-title">Little Letters</span>
-        <span class="gen-card">My child is learning letters</span>
-        <span class="btn-gold gen-go">Make worksheets</span>
-      </a>
-
-      <a class="gen-section gen-bingo" href="bingo-card-maker.html" aria-label="Bingo Bonanza — the Bingo Card Maker, make custom bingo card sets">
-        <span class="gen-title">Bingo Bonanza</span>
-        <span class="gen-card">I need cards for my group</span>
-        <span class="btn-gold gen-go">Make cards</span>
-      </a>
-
-    </div>
-  </main>
-
-
-  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
-
+  <div class="faces">
+    <button class="face crystal" id="faceCrystal" type="button" aria-label="Crystal and Loofie animations on or off" aria-pressed="false"><img src="landing-face-crystal.webp" alt=""></button>
+    <button class="face loofie" id="faceLoofie" type="button" aria-label="Sound on or off" aria-pressed="false"><img src="landing-face-loofie.webp" alt=""></button>
+  </div>
 </div>
-<script src="site.js"></script>
+
+<script>
+  /* Shell height from the visual viewport (layout research §3). */
+  (function(){
+    function fit(){
+      var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
+    window.addEventListener('resize', fit);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    fit();
+  })();
+
+  /* Face toggles — green ring = on, red ring = off, no words (landing design). */
+  (function(){
+    [["faceCrystal","cc-hosts"],["faceLoofie","cc-sound"]].forEach(function(pair){
+      var btn = document.getElementById(pair[0]);
+      if(!btn) return;
+      try{ if(sessionStorage.getItem(pair[1]) === "off"){ btn.classList.add("off"); btn.setAttribute("aria-pressed","true"); } }catch(e){}
+      btn.addEventListener("click", function(){
+        var off = btn.classList.toggle("off");
+        btn.setAttribute("aria-pressed", off ? "true" : "false");
+        try{ sessionStorage.setItem(pair[1], off ? "off" : "on"); }catch(e){}
+      });
+    });
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
+    });
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
+</script>
 </body>
 </html>

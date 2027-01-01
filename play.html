@@ -50,7 +50,7 @@
   }
   /* DAILY THREE band */
   .daily {
-    position:absolute; top:49.3%; left:4%; right:4%; z-index:20;
+    position:absolute; top:40%; left:4%; right:4%; z-index:20;
     display:block; text-align:center; text-decoration:none; cursor:pointer;
     background:linear-gradient(180deg,#f0563f 0%,#d63a26 55%,#b02a1a 100%);
     border:4px solid #111; border-width:.47cqh; border-radius:999px;
@@ -63,12 +63,12 @@
   .daily .small { display:block; font-weight:600; font-size:12px; font-size:3.08cqw; font-size:1.65cqh; letter-spacing:2px; margin-top:.45cqh; }
   /* Nine game tiles, 3 x 3 on the open floor */
   .grid {
-    position:absolute; top:59.6%; left:4%; right:4%; z-index:20;
+    position:absolute; top:51.5%; left:4%; right:4%; z-index:20;
     display:grid; grid-template-columns:repeat(3,1fr); gap:1.15cqh 2.6cqw;
   }
   .gtile {
     display:flex; align-items:center; justify-content:center; text-align:center;
-    height:8.3cqh; text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    height:7.6cqh; text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
     background:linear-gradient(180deg,var(--face) 0%,var(--ledge) 100%);
     border:4px solid #111; border-width:.4cqh; border-radius:2.2cqh;
     box-shadow:0 .6cqh 0 #111;
@@ -81,7 +81,7 @@
   .gtile::after { content:''; position:absolute; left:8%; top:9%; width:38%; height:30%; background:rgba(255,255,255,.28); border-radius:50%; }
   /* Bottom row: FREE DEMO + SEE PLANS */
   .btnrow {
-    position:absolute; bottom:2.1%; left:4%; right:4%; z-index:20;
+    position:absolute; bottom:2.1%; left:25cqw; right:4%; z-index:20;
     display:flex; gap:2.6cqw;
   }
   .btnrow a {
@@ -95,20 +95,45 @@
   .demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
   .seeplans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
 
+  /* Crystal + Loofie face pair — bottom-left, same as the landing
+     (every page gets them: Mike's ruling, 2027-01-01) */
+  .faces {
+    position:absolute; left:3.08%; bottom:3.4%; z-index:30;
+    display:flex; flex-direction:column; gap:10px; gap:2.56cqw; gap:1.3cqh;
+  }
+  .face {
+    width:48px; height:48px; width:12.31cqw; height:12.31cqw;
+    max-width:84px; max-height:84px;
+    border-radius:50%; overflow:hidden; cursor:pointer;
+    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
+    background:#fff6df; padding:0; font-family:inherit;
+  }
+  .face.off { border-color:#d92b1f; }
+  .face img { width:100%; height:100%; object-fit:cover; display:block; }
+  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
+  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
+
   /* ---------- wider than a phone: chrome sized from frame height ---------- */
   @media (min-aspect-ratio: 660/1000) {
     .back, .account { width:19cqh; }
     .pagetitle { width:47cqh; }
+    .face { width:6.6cqh; height:6.6cqh; }
   }
   /* ---------- landscape: the stack centres on the open floor ---------- */
   @media (min-aspect-ratio: 1101/1000) {
     .pagetitle { top:5.5%; width:44cqh; }
-    .daily { top:57%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; }
-    .grid { top:67.5%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:.95cqh 1.4cqh; }
-    .gtile { height:6.6cqh; }
+    .daily { top:48%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; }
+    .grid { top:58%; left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:.95cqh 1.4cqh; }
+    .gtile { height:6cqh; }
     .gtile.long { font-size:2.12cqh; }
     .back, .account { white-space:nowrap; }
+    .btnrow { left:25cqw; }
+    .face { width:6.6cqh; height:6.6cqh; }
     .btnrow { left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:1.4cqh; }
+  }
+  /* narrow landscape only: nudge the centred row right so it clears the face pair */
+  @media (min-aspect-ratio: 1101/1000) and (max-aspect-ratio: 71/50) {
+    .btnrow { transform:translateX(calc(-50% + 3.5cqw));
   }
 
   /* ---------- account window (visual-only until checkout opens) ---------- */
@@ -201,9 +226,84 @@
     <a class="demo" href="play-demo.html">Free Demo</a>
     <a class="seeplans" href="play-plans.html">See Plans</a>
   </div>
+  <div class="faces">
+    <button class="face crystal" id="faceCrystal" type="button" aria-label="Crystal and Loofie animations on or off" aria-pressed="false"><img src="landing-face-crystal.webp" alt=""></button>
+    <button class="face loofie" id="faceLoofie" type="button" aria-label="Sound on or off" aria-pressed="false"><img src="landing-face-loofie.webp" alt=""></button>
+  </div>
 </div>
 
-<script src="config.js"></script>
+<script src="config.js">  /* Face toggles — green ring = on, red ring = off, no words (landing design). */
+  (function(){
+    [["faceCrystal","cc-hosts"],["faceLoofie","cc-sound"]].forEach(function(pair){
+      var btn = document.getElementById(pair[0]);
+      if(!btn) return;
+      try{ if(sessionStorage.getItem(pair[1]) === "off"){ btn.classList.add("off"); btn.setAttribute("aria-pressed","true"); } }catch(e){}
+      btn.addEventListener("click", function(){
+        var off = btn.classList.toggle("off");
+        btn.setAttribute("aria-pressed", off ? "true" : "false");
+        try{ sessionStorage.setItem(pair[1], off ? "off" : "on"); }catch(e){}
+      });
+    });
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
+    });
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
+</script>
 <script>
   /* Shell height from the visual viewport (layout research §3). */
   (function(){
