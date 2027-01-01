@@ -12,52 +12,270 @@
 <meta property="og:title" content="CrossCheck Puzzles — Play Free Puzzles or Make Puzzle Books">
 <meta property="og:description" content="Nine touch puzzle games with three free every day, or make print-ready puzzle books with thirteen checked generators.">
 <meta property="og:url" content="https://crosscheckpuzzles.com/">
-<meta property="og:image" content="https://crosscheckpuzzles.com/LEAD-VILLAGE.webp">
+<meta property="og:image" content="https://crosscheckpuzzles.com/landing-p16.webp">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="site.css">
 <style>
-  body{--doorbg:#472B7A; --bgimg:url("LEAD-VILLAGE.webp");}
-  .shell{--bar:#2A1A4A; --legalbg:#2A1A4A;}
-  .stage-launch{background:var(--ground); padding:0;}
+  :root{
+    --ink:#173a5e; --gold:#ffc93c; --gold-lip:#e3a008;
+    --display:'Fredoka','Fredoka Fallback',ui-rounded,system-ui,sans-serif;
+    --app-height:100vh;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Fredoka','Fredoka Fallback','Arial Black',sans-serif;
+    background:#002a1d; overflow:hidden;
+  }
+  .stage {
+    position:fixed; inset:0; height:100vh; height:var(--app-height,100vh);
+    overflow:hidden; container-type:size; background:#002a1d;
+  }
+  .art { position:absolute; inset:0; display:block; }
+  .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
+  /* Portrait tablets: the tall piece rides top-anchored (~30%). */
+  @media (min-aspect-ratio: 660/1000) and (max-aspect-ratio: 11/10) {
+    .art img { object-position:50% 30%; }
+  }
+  .account {
+    position:absolute; top:1.42%; right:3.08%; z-index:30;
+    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59vw; font-size:3.59cqw;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    border-radius:999px; padding:7px 16px 8px; cursor:pointer;
+    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .title {
+    position:absolute; top:5.21%; left:50%; transform:translateX(-50%); z-index:10;
+    width:90.26%;
+  }
+  .title picture { display:block; }
+  .title img { width:100%; display:block; }
+  .stack {
+    position:absolute; top:50.71%; right:0; width:67.18%; z-index:20;
+    padding:0 3.59% 0 3.08%;
+    display:flex; flex-direction:column; gap:24px; gap:2.84vh; gap:2.84cqh;
+  }
+  .stack a {
+    display:block; text-align:center; text-decoration:none;
+    font-family:inherit; cursor:pointer; width:100%;
+    font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    border:4px solid #111; border-width:1.03vw; border-width:1.03cqw; border-radius:999px;
+    padding:16px 0; padding:4.10vw 0; padding:4.10cqw 0;
+    position:relative; overflow:hidden; color:#111;
+    box-shadow:0 6px 0 #111; box-shadow:0 1.54vw 0 #111; box-shadow:0 1.54cqw 0 #111;
+  }
+  .stack a::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.45); border-radius:50%; }
+  .play { background:linear-gradient(180deg,#3ed97e 0%,#1fae54 55%,#128a3e 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; }
+  .create { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; }
+  .plans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:26px; font-size:6.67vw; font-size:6.67cqw; }
+  .faces {
+    position:absolute; right:3.08%; bottom:4.03%; z-index:30;
+    display:flex; gap:10px; gap:2.56vw; gap:2.56cqw;
+  }
+  .face {
+    width:48px; height:48px; width:12.31vw; height:12.31vw; width:12.31cqw; height:12.31cqw;
+    max-width:84px; max-height:84px;
+    border-radius:50%; overflow:hidden; cursor:pointer;
+    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
+    background:#fff6df; padding:0;
+  }
+  .face img { width:100%; height:100%; object-fit:cover; display:block; }
+  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
+  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
+  .footer {
+    position:absolute; left:50%; transform:translateX(-50%); bottom:1.18%; z-index:20; text-align:center;
+    font-size:11px; font-size:2.82vw; font-size:2.82cqw; font-weight:600; letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
+    color:#fff6df; background:#111; border:2px solid #111; border-radius:999px; padding:6px 16px 7px;
+    box-shadow:0 3px 0 rgba(17,17,17,.55);
+  }
+  .footer a { color:#fff6df; text-decoration:none; }
+  /* Portrait tablets: same right-side stack as the phone, but sized from
+     the frame height so the stack always ends inside the frame
+     (composition law: stack ends ≤ 88–93% of frame height). */
+  @media (min-aspect-ratio: 660/1000) and (max-aspect-ratio: 11/10) {
+    .stack { top:52%; width:60%; gap:2.84vh; gap:2.84cqh; }
+    .stack a {
+      font-size:3.91vh; font-size:3.91cqh;
+      padding:1.90vh 0; padding:1.90cqh 0;
+      border-width:.47vh; border-width:.47cqh;
+      box-shadow:0 .71vh 0 #111; box-shadow:0 .71cqh 0 #111;
+    }
+    .stack a.plans { font-size:3.08vh; font-size:3.08cqh; }
+  }
+  /* Landscape pieces: the sanctioned centre-stack arrangement, sitting in
+     the art's centre clearing — chair bottom-left stays clear. */
+  @media (min-aspect-ratio: 11/10) {
+    .title { width:min(46%, 720px); top:4%; }
+    .stack {
+      top:auto; bottom:7.5%; left:50%; right:auto; transform:translateX(-50%);
+      width:27%; padding:0; gap:20px; gap:2.6vh; gap:2.6cqh;
+    }
+    .stack a {
+      border-width:4px;
+      font-size:clamp(20px, 5.4vh, 58px); font-size:clamp(20px, 5.4cqh, 58px);
+      padding:clamp(10px, 2.7vh, 30px) 0; padding:clamp(10px, 2.7cqh, 30px) 0;
+      box-shadow:0 6px 0 #111;
+    }
+    .stack a.plans { font-size:clamp(16px, 4.26vh, 46px); font-size:clamp(16px, 4.26cqh, 46px); }
+    .account { font-size:18px; padding:12px 26px 13px; }
+    .footer { font-size:14px; }
+  }
+  /* ---------- account window (visual-only until checkout opens) ----------
+     Same window the rest of the site opens from its Account button:
+     submitting never attempts a login and never takes a payment. */
+  .acct-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,25,45,.55); padding:18px;
+  }
+  .acct-overlay[hidden]{display:none;}
+  .acct-card{
+    background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+    max-height:calc(var(--app-height,100vh) - 36px); overflow:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+    font-family:'Fredoka','Fredoka Fallback',sans-serif;
+  }
+  .acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:22px;}
+  .acct-close{
+    border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+    background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+    box-shadow:0 3px 0 #8f1a12; cursor:pointer;
+  }
+  .acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .acct-form{display:flex; flex-direction:column; gap:9px;}
+  .acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+  .acct-form input{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none;
+  }
+  .acct-submit{
+    border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+    text-transform:uppercase; letter-spacing:.05em; cursor:pointer;
+  }
+  .acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+  .acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+  .acct-soon.pulse{animation:soonPulse .45s ease;}
+  @keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+  .acct-motion-btn{
+    border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
+  }
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="stage" id="stage">
+  <picture class="art">
+    <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="landing-p16.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="landing-ptab.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 71/50)" srcset="landing-l43.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 33/20)" srcset="landing-l32.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 2/1)" srcset="landing-w169.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 131/50)" srcset="landing-w219.avif">
+    <source type="image/avif" srcset="landing-swide.avif">
+    <source type="image/webp" media="(max-aspect-ratio: 659/1000)" srcset="landing-p16.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 11/10)" srcset="landing-ptab.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 71/50)" srcset="landing-l43.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 33/20)" srcset="landing-l32.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 2/1)" srcset="landing-w169.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 131/50)" srcset="landing-w219.webp">
+    <img src="landing-swide.webp" alt="" fetchpriority="high">
+  </picture>
 
-  <header class="topbar">
-    <span class="slot-back" aria-hidden="true"></span>
-    <div class="screen-name">Cross<span class="check">Chec<span class="crooked">k</span></span> <span class="puz">Puzzles</span></div>
-    <div class="top-cluster"></div>
-  </header>
+  <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
 
-  <main class="stage stage-launch">
-    <!-- THE LEAD PAGE IS THE APPROVED VILLAGE PICTURE (Mike, 2026-12-30 ~22:38 EST).
-         That exact picture fills the whole stage; the real buttons are hit
-         areas laid on top of its own drawn buttons (PLAY / MAKE A BOOK /
-         DAILY THREE / PLANS), measured from the actual picture.
-         Do not crop it, panel it, or rebuild it out of HTML tiles. -->
-    <div class="lead-wrap">
-      <div class="lead-blur" aria-hidden="true"></div>
-      <div class="lead-frame" role="group" aria-label="CrossCheck Puzzles — the puzzle village. Play free puzzles, make a puzzle book, the Daily Three, and plans.">
+  <div class="title"><picture>
+    <source type="image/avif" srcset="landing-title.avif">
+    <img src="landing-title.webp" alt="CrossCheck Puzzles">
+  </picture></div>
 
-        <a class="lead-hit hit-wide" href="play.html" style="left:36.5%; top:31.5%; width:27.7%; height:12.8%" aria-label="Play — all games in CrossCheck Pocket"></a>
-        <a class="lead-hit hit-wide" href="puzzle-book-generator.html" style="left:35.5%; top:48.2%; width:28.9%; height:13.1%" aria-label="Make a Book — make print-ready puzzle books"></a>
-        <a class="lead-hit hit-wide" href="daily.html" style="left:35.5%; top:65.5%; width:29.5%; height:11.8%" aria-label="Daily Three — today's free puzzles"></a>
-        <a class="lead-hit hit-wide" href="play-plans.html" style="left:36.0%; top:80.8%; width:28.1%; height:12.2%" aria-label="Plans — see plans, 30-day guarantee"></a>
+  <nav class="stack" aria-label="CrossCheck Puzzles">
+    <a class="play" href="play.html">Play</a>
+    <a class="create" href="create.html">Create</a>
+    <a class="plans" href="play-plans.html">See Plans</a>
+  </nav>
 
-        <a class="lead-hit hit-tall" href="play.html" style="left:26.5%; top:25.4%; width:48.0%; height:7.0%" aria-label="Play — all games in CrossCheck Pocket"></a>
-        <a class="lead-hit hit-tall" href="puzzle-book-generator.html" style="left:25.2%; top:34.7%; width:49.5%; height:7.0%" aria-label="Make a Book — make print-ready puzzle books"></a>
-        <a class="lead-hit hit-tall" href="daily.html" style="left:25.3%; top:44.0%; width:50.3%; height:6.9%" aria-label="Daily Three — today's free puzzles"></a>
-        <a class="lead-hit hit-tall" href="play-plans.html" style="left:26.1%; top:53.1%; width:47.9%; height:7.0%" aria-label="Plans — see plans, 30-day guarantee"></a>
+  <div class="faces">
+    <button class="face crystal" type="button" aria-label="Crystal and Loofie on/off"><img src="landing-face-crystal.webp" alt=""></button>
+    <button class="face loofie" type="button" aria-label="Mute"><img src="landing-face-loofie.webp" alt=""></button>
+  </div>
 
-      </div>
-    </div>
-  </main>
-
-  <div class="legal">Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0 · <a class="legal-link" href="contact.html">CONTACT</a></div>
-
+  <div class="footer"><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; © CrossCheck Puzzles</div>
 </div>
-<script src="config.js"></script>
-<script src="site.js"></script>
+
+<script>
+  /* Shell height from the visual viewport (layout research §3). */
+  (function(){
+    function fit(){
+      var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
+    window.addEventListener('resize', fit);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    fit();
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
+    });
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
+</script>
 </body>
 </html>
