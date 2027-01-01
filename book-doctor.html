@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Book Doctor — We Check Your Puzzle Book | CrossCheck Puzzles</title>
+<meta name="description" content="The Book Doctor reads every page of your puzzle book — margins, bleed, puzzle grids and answer keys — and flags every problem, page by page. One flat price: $24.99 per book.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --ink:#173a5e; --gold:#ffc93c; --gold-lip:#e3a008;
+    --display:'Fredoka','Fredoka Fallback',ui-rounded,system-ui,sans-serif;
+    --app-height:100vh;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Fredoka','Fredoka Fallback','Arial Black',sans-serif;
+    background:#1a46ad; overflow:hidden;
+  }
+  .stage {
+    position:fixed; inset:0; height:100vh; height:var(--app-height,100vh);
+    overflow:hidden; container-type:size; background:#1a46ad;
+  }
+  .art { position:absolute; inset:0; display:block; }
+  .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
+
+  /* BACK — red, top-left (same box as Create/Play) */
+  .back {
+    position:absolute; top:1.42%; left:3.08%; z-index:30;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
+    font-family:inherit; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    color:#fff6df; background:rgba(160,25,18,.75);
+    border:3px solid #111; border-width:.4cqh; border-radius:999px;
+    padding:0 1cqw; width:36cqw; height:5.4cqh;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .account {
+    position:absolute; top:1.42%; right:3.08%; z-index:30;
+    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:2px; text-transform:uppercase;
+    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .pagetitle {
+    position:absolute; top:5.4%; left:50%; transform:translateX(-50%); z-index:15;
+    width:90.26cqw; height:auto; display:block; pointer-events:none;
+  }
+
+  /* ---------- the sell stack — a SALES page for the Book Doctor.
+     Bottom-anchored and sized from frame height (cqh), indented from
+     the left so it always clears the face pair (Play's fix). ------- */
+  .sell {
+    position:absolute; right:4%; bottom:3.4%; z-index:20;
+    width:73.5cqw; display:flex; flex-direction:column; gap:.95cqh;
+  }
+
+  /* Pitch panel — glossy cobalt sticker panel, WHITE lettering
+     (Mike's ruling, 2027-01-01: the cream panels go coloured + white text) */
+  .pitch {
+    background:linear-gradient(180deg,#f0563f 0%,#d63a26 55%,#b02a1a 100%); color:#ffffff;
+    border:4px solid #111; border-width:.47cqh; border-radius:2.2cqh;
+    box-shadow:0 .6cqh 0 #111; position:relative; overflow:hidden;
+    text-shadow:1px 1px 0 #111;
+    padding:1.05cqh 3cqw; text-align:center; text-transform:uppercase;
+  }
+  .pitch::after { content:''; position:absolute; left:5%; top:6%; width:50%; height:22%; background:rgba(255,255,255,.20); border-radius:50%; pointer-events:none; }
+  .pitch .big {
+    display:block; font-weight:700; color:#ffd21f; text-shadow:2px 2px 0 #111; line-height:1.15; letter-spacing:.5px;
+    font-size:15px; font-size:4.4cqw; font-size:1.95cqh;
+  }
+  .pitch .line {
+    display:block; font-weight:600; line-height:1.3; margin-top:.45cqh;
+    font-size:12px; font-size:3.7cqw; font-size:1.6cqh;
+  }
+
+  /* Price card — ONE flat price (the Doctor is a one-off service,
+     not a plan: no billing toggle, no plan cards) */
+  .cards { display:flex; gap:2.6cqw; }
+  .plan {
+    flex:1; min-width:0; text-align:center; text-transform:uppercase;
+    background:linear-gradient(180deg,#5b8cff 0%,#2563eb 55%,#1a46ad 100%); color:#ffffff;
+    border:4px solid #111; border-width:.47cqh; border-radius:2.2cqh;
+    box-shadow:0 .6cqh 0 #111; position:relative; overflow:hidden;
+    text-shadow:1px 1px 0 #111;
+    padding:1.05cqh 2.4cqw 1.2cqh;
+    display:flex; flex-direction:column; align-items:center; gap:.5cqh;
+  }
+  .plan::after { content:''; position:absolute; left:5%; top:5%; width:55%; height:20%; background:rgba(255,255,255,.20); border-radius:50%; pointer-events:none; }
+  .plan .pname { font-weight:700; line-height:1.1; font-size:13px; font-size:4cqw; font-size:1.95cqh; }
+  .plan .price { font-weight:700; line-height:1; color:#ffd21f; text-shadow:2px 2px 0 #111; font-size:26px; font-size:7.5cqw; font-size:3.6cqh; }
+  /* phones: the period sits on its own line under the price — a
+     deliberate stack, never a mid-phrase wrap in the narrow card */
+  .plan .price .per { display:block; margin-top:.3cqh; color:#ffffff; font-size:12px; font-size:3.4cqw; font-size:1.65cqh; }
+
+  /* Buttons — FREE DEMO + CHECK MY BOOK stacked full-width at the exact
+     Create-door spec (Mike's ruling, 2027-01-01: sale buttons match
+     the other pages) */
+  .btnrow { display:flex; flex-direction:column; gap:1.1cqh; }
+  .pillbtn {
+    height:7.1cqh; display:flex; align-items:center; justify-content:center; text-align:center;
+    text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    box-shadow:0 .71cqh 0 #111;
+    font-family:inherit; font-weight:700; text-transform:uppercase; letter-spacing:-.03em; line-height:1;
+    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
+    color:#ffffff; text-shadow:2px 2px 0 #111; white-space:nowrap;
+    /* the Doctor's buy label is longer than any Create-door label:
+       zero side padding + a whisper off the word spacing is what lets
+       it fit at the mandated 3.35cqh without clipping (measured) */
+    padding:0; word-spacing:-.12em;
+  }
+  .pillbtn::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  .pillbtn.demo { background:linear-gradient(180deg,#2dd4bf 0%,#0ea5a4 55%,#0b7c7b 100%); }
+  .pillbtn.buy  { background:linear-gradient(180deg,#ff9a3d 0%,#f97316 55%,#c2410c 100%); }
+  /* Mike 2027-01-01: snug the long buy label in — a touch smaller and the
+     squeeze eased off, so the text breathes instead of kissing the edges */
+  .pillbtn.buy { font-size:2.86cqh; letter-spacing:-.01em; word-spacing:-.03em; }
+
+  /* Launch-list line (mirrors the generator's data-buy .soon behaviour) */
+  .soon {
+    text-align:center; text-transform:uppercase; font-weight:600; letter-spacing:1px;
+    color:#fff6df; text-shadow:1px 1px 0 #111; line-height:1.3;
+    font-size:11px; font-size:3.3cqw; font-size:1.55cqh;
+    /* indented so the wrapped lines start right of the face pair —
+       the pair is always the top layer and text never slides under it */
+    padding-left:7cqw;
+  }
+  .soon.ping { animation:soonPing .45s ease; }
+  @keyframes soonPing { 0%{transform:scale(1)} 40%{transform:scale(1.04)} 100%{transform:scale(1)} }
+
+  /* Guarantee — cream letters on a solid black pill (landing footer style) */
+  .guarantee {
+    align-self:center; background:#111; color:#fff6df;
+    border:2px solid #111; border-radius:999px;
+    padding:.9cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
+    font-weight:600; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; line-height:1;
+    font-size:11px; font-size:3.3cqw; font-size:1.55cqh;
+  }
+
+  /* Crystal + Loofie face pair — bottom-left, same as the landing
+     (every page gets them: Mike's ruling, 2027-01-01) */
+  .faces {
+    position:absolute; left:3.08%; bottom:3.4%; z-index:30;
+    display:flex; flex-direction:column; gap:10px; gap:2.56cqw; gap:1.3cqh;
+  }
+  .face {
+    width:48px; height:48px; width:12.31cqw; height:12.31cqw;
+    max-width:84px; max-height:84px;
+    border-radius:50%; overflow:hidden; cursor:pointer;
+    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
+    background:#fff6df; padding:0; font-family:inherit;
+  }
+  .face.off { border-color:#d92b1f; }
+  .face img { width:100%; height:100%; object-fit:cover; display:block; }
+  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
+  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
+
+  /* ---------- wider than a phone: chrome sized from frame height ---------- */
+  @media (min-aspect-ratio: 660/1000) {
+    .back, .account { width:19cqh; }
+    .face { width:6.6cqh; height:6.6cqh; }
+    .plan .price .per { display:inline; margin-top:0; }
+  }
+  /* ---------- landscape: the sell stack centres, faces keep bottom-left ---------- */
+  @media (min-aspect-ratio: 1101/1000) {
+    .pagetitle { top:5.5%; width:min(46%,720px); }
+    .sell {
+      right:auto; left:50%; transform:translateX(-50%);
+      width:118cqh; max-width:90cqw; bottom:4%;
+    }
+    .cards { gap:1.4cqh; }
+    .btnrow { gap:1.4cqh; }
+    .pillbtn { font-size:3.35cqh; letter-spacing:1px; }
+    .back, .account { white-space:nowrap; }
+    .face { width:6.6cqh; height:6.6cqh; }
+  }
+  /* narrow landscape only: cap the stack and nudge it right so its
+     bottom row clears the face pair (Play's btnrow fix) */
+  @media (min-aspect-ratio: 1101/1000) and (max-aspect-ratio: 71/50) {
+    .sell { width:112cqh; max-width:84cqw; transform:translateX(calc(-50% + 3.5cqw)); }
+  }
+
+  /* ---------- account window (visual-only until checkout opens) ---------- */
+  .acct-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,25,45,.55); padding:18px;
+  }
+  .acct-overlay[hidden]{display:none;}
+  .acct-card{
+    background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+    max-height:calc(var(--app-height,100vh) - 36px); overflow:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+    font-family:'Fredoka','Fredoka Fallback',sans-serif;
+  }
+  .acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:22px;}
+  .acct-close{
+    border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+    background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+    box-shadow:0 3px 0 #8f1a12; cursor:pointer;
+  }
+  .acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .acct-form{display:flex; flex-direction:column; gap:9px;}
+  .acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+  .acct-form input{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none;
+  }
+  .acct-submit{
+    border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+    text-transform:uppercase; letter-spacing:.05em; cursor:pointer;
+  }
+  .acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+  .acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+  .acct-soon.pulse{animation:soonPulse .45s ease;}
+  @keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+  .acct-motion-btn{
+    border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="art"><picture>
+    <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="doctor-desk.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="doctor-desk-ptab.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 71/50)" srcset="doctor-desk-l43.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 33/20)" srcset="doctor-desk-l32.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 2/1)" srcset="doctor-desk-w169.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 131/50)" srcset="doctor-desk-w219.avif">
+    <source type="image/avif" srcset="doctor-desk-swide.avif">
+    <source type="image/webp" media="(max-aspect-ratio: 659/1000)" srcset="doctor-desk.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 11/10)" srcset="doctor-desk-ptab.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 71/50)" srcset="doctor-desk-l43.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 33/20)" srcset="doctor-desk-l32.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 2/1)" srcset="doctor-desk-w169.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 131/50)" srcset="doctor-desk-w219.webp">
+    <img src="doctor-desk-swide.webp" alt="" fetchpriority="high">
+  </picture></div>
+
+  <a class="back" href="create.html" aria-label="Back">&larr; Back</a>
+  <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
+
+  <img class="pagetitle" src="doctor-title.webp" alt="Book Doctor">
+
+  <div class="sell">
+    <div class="pitch">
+      <span class="big">We read every page of your book</span>
+      <span class="line">Margins · Bleed · Puzzle Grids · Answer Keys</span>
+      <span class="line">Books up to 500 pages · Files to 100 MB</span>
+      <span class="line">Every problem flagged, page by page</span>
+    </div>
+
+    <div class="cards">
+      <article class="plan">
+        <div class="pname">One Flat Price</div>
+        <div class="price">$24.99 <span class="per">Per Book</span></div>
+      </article>
+    </div>
+
+    <div class="btnrow">
+      <a class="pillbtn demo" href="check-your-book.html">Free Demo</a>
+      <button class="pillbtn buy" type="button" data-buy>Check My Book — $24.99</button>
+    </div>
+    <p class="soon" id="buySoon">Checkout opens soon — no card needed to join the list.</p>
+
+    <div class="guarantee">30-Day Money-Back Guarantee</div>
+  </div>
+
+  <div class="faces">
+    <button class="face crystal" id="faceCrystal" type="button" aria-label="Crystal and Loofie animations on or off" aria-pressed="false"><img src="landing-face-crystal.webp" alt=""></button>
+    <button class="face loofie" id="faceLoofie" type="button" aria-label="Sound on or off" aria-pressed="false"><img src="landing-face-loofie.webp" alt=""></button>
+  </div>
+</div>
+
+<script>
+  /* Shell height from the visual viewport (layout research §3). */
+  (function(){
+    function fit(){
+      var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
+    window.addEventListener('resize', fit);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    fit();
+  })();
+
+  /* Face toggles — green ring = on, red ring = off, no words (landing design). */
+  (function(){
+    [["faceCrystal","cc-hosts"],["faceLoofie","cc-sound"]].forEach(function(pair){
+      var btn = document.getElementById(pair[0]);
+      if(!btn) return;
+      try{ if(sessionStorage.getItem(pair[1]) === "off"){ btn.classList.add("off"); btn.setAttribute("aria-pressed","true"); } }catch(e){}
+      btn.addEventListener("click", function(){
+        var off = btn.classList.toggle("off");
+        btn.setAttribute("aria-pressed", off ? "true" : "false");
+        try{ sessionStorage.setItem(pair[1], off ? "off" : "on"); }catch(e){}
+      });
+    });
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
+    });
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
+
+  /* CHECK MY BOOK is visual-only until checkout opens: it pulses the
+     launch-list line, exactly like the generator page's data-buy
+     buttons and the Press page's BUY. */
+  document.querySelectorAll("[data-buy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = document.getElementById("buySoon"); if(!s) return;
+      s.textContent = "Checkout opens soon \u2014 no card needed to join the list.";
+      s.classList.remove("ping"); void s.offsetWidth; s.classList.add("ping");
+    });
+  });
+</script>
+</body>
+</html>
