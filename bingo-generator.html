@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Bingo Bonanza — Bingo Card Maker | CrossCheck Puzzles</title>
+<meta name="description" content="Make a full bingo set in minutes — numbers 75 or 90, your own words, or a ready-made theme. Every card checked different, call sheet and calling cards included, plus a speaking caller with patterns and win-check.">
+<link rel="canonical" href="https://crosscheckpuzzles.com/bingo-card-maker.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CrossCheck Puzzles">
+<meta property="og:title" content="CrossCheck — Bingo Bonanza">
+<meta property="og:description" content="Bingo card maker — full sets, verified-unique cards, call sheet, calling cards and a speaking caller.">
+<meta property="og:url" content="https://crosscheckpuzzles.com/bingo-card-maker.html">
+<meta property="og:image" content="https://crosscheckpuzzles.com/favicon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  body{--doorbg:#4c1d95; --bgimg:url("bg-bingo.webp");}
+  .shell{--bar:#4c1d95; --legalbg:#4c1d95;}
+  /* Bingo Bonanza's room colour for this generator is royal purple
+     #7c3aed (build brief, 2027-01-01). site.css currently carries a
+     later red re-theme of .stage-bingo for the old demo page, so the
+     purple identity is re-asserted here, page-local only. */
+  .stage-bingo{
+    --acc:#7c3aed; --acc-dark:#5b21b6; --acc-deep:#4c1d95;
+    background:linear-gradient(180deg,#9d6bf5 0%, #7c3aed 46%, #5b21b6 88%, #4c1d95 100%);
+  }
+  body:has(.stage-bingo)::before{
+    background-image:linear-gradient(180deg, rgba(76,29,149,.52) 0%, rgba(62,20,122,.70) 55%, rgba(42,12,84,.86) 100%), var(--bgimg, none);
+  }
+</style>
+<style>.btn-small{background:linear-gradient(180deg,#9d6bf5,#7c3aed 55%,#5b21b6); color:#fff; box-shadow:0 4px 0 #4c1d95;}</style>
+<style>
+/* ===== Bingo Bonanza generator (preview build) =====
+   One panel of controls + live preview, print architecture like
+   Little Letters: the printable set is built into #printArea
+   (parked off-screen, never display:none, so text-fit can measure)
+   and @media print swaps it in. All on-screen writing is CAPS. */
+.bingo-page{gap:.9cqh;}
+.bingo-layout{
+  flex:1 1 auto; min-height:0; width:100%;
+  display:grid; grid-template-rows:minmax(0,1.05fr) minmax(0,.95fr); gap:10px;
+}
+@media (min-width:920px){
+  .bingo-layout{grid-template-rows:none; grid-template-columns:minmax(0,5fr) minmax(0,6fr);}
+}
+.bpanel{
+  background:#fff; border-radius:22px; box-shadow:0 6px 0 rgba(0,0,0,.16);
+  padding:13px 14px; overflow-y:auto; min-height:0;
+  display:flex; flex-direction:column; gap:10px; align-items:stretch;
+}
+.bpanel > *{flex:0 0 auto;}
+.caller-box > *{flex:0 0 auto;}
+.bpanel-title{font-family:var(--display); font-weight:600; font-size:19px; text-align:center; color:var(--acc-deep); line-height:1.1;}
+.opt-row{display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:center; align-items:flex-end; width:100%;}
+.opt-field{display:flex; flex-direction:column; gap:3px; font-weight:900; font-size:11px; letter-spacing:.06em; color:var(--acc-deep); text-align:left;}
+.opt-field select,.opt-field input[type=text],.opt-field input[type=number]{
+  font:inherit; font-weight:800; font-size:16px; color:var(--ink);
+  border:3px solid var(--acc); border-radius:12px; padding:6px 8px; background:#fff; cursor:pointer;
+}
+.opt-field input[type=text],.opt-field input[type=number]{cursor:text;}
+.opt-field input[type=color]{
+  width:56px; height:40px; border:3px solid var(--acc); border-radius:12px;
+  padding:2px; background:#fff; cursor:pointer;
+}
+.opt-field[hidden]{display:none;}
+.opt-field.grow{flex:1 1 180px;}
+.opt-field.grow input{width:100%;}
+#cardsInput{width:96px;}
+#codeInput{width:130px; text-transform:uppercase;}
+#freeWordInput{width:110px;}
+#listInput{
+  width:100%; font:inherit; font-weight:700; font-size:14.5px; color:var(--ink);
+  border:3px solid var(--acc); border-radius:12px; padding:8px 10px; background:#fff;
+  resize:vertical; min-height:110px; line-height:1.35;
+}
+.list-status{font-weight:800; font-size:13px; text-align:center; color:#33507e; min-height:1.3em;}
+.list-status.warn{color:#a33b2e;}
+.chk-field{
+  display:flex; align-items:center; gap:8px; font-weight:900; font-size:12px;
+  letter-spacing:.05em; color:var(--acc-deep); cursor:pointer; justify-content:center;
+}
+.chk-field input{width:20px; height:20px; accent-color:var(--acc-dark);}
+.btn-big{
+  border:0; border-radius:999px; min-height:50px; padding:12px 22px; width:100%;
+  font-weight:900; font-size:17px; letter-spacing:.04em; text-transform:uppercase;
+  background:var(--gold); color:var(--ink); box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 5px 0 var(--gold-lip);
+  transition:transform .18s cubic-bezier(.34,1.45,.64,1), box-shadow .18s cubic-bezier(.34,1.45,.64,1);
+}
+.btn-big:active{transform:translateY(4px); box-shadow:inset 0 2px 0 rgba(255,255,255,.55), 0 1px 0 var(--gold-lip);}
+.btn-row{display:flex; gap:8px; flex-wrap:wrap; justify-content:center;}
+.btn-row .btn-small{flex:1 1 auto;}
+.setcode-line{text-align:center; font-weight:900; font-size:15px; color:#33507e;}
+.setcode-big{
+  font-family:var(--display); font-weight:600; font-size:34px; letter-spacing:.14em;
+  color:var(--acc-deep); text-align:center; line-height:1;
+}
+.set-status{font-weight:800; font-size:13.5px; min-height:1.3em; text-align:center; color:var(--ink);}
+.set-status.warn{color:#a33b2e;}
+.preview-cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px;}
+.preview-note{font-weight:700; font-size:12.5px; color:#47617c; text-align:center;}
+.sub-title{font-weight:900; font-size:12px; letter-spacing:.08em; color:var(--acc-deep); text-align:center; border-top:2px dashed rgba(76,29,149,.25); padding-top:9px;}
+
+/* ===== bingo cards (screen preview + print share the builder) ===== */
+.bcard{
+  background:#fff; border:3px solid #111; border-radius:14px; padding:3.5% 3.5% 2.5%;
+  display:flex; flex-direction:column; gap:.18em;
+  font-size:12px; --numink:#111;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.bcard-title{
+  font-family:var(--display); font-weight:600; text-align:center; color:#111;
+  font-size:1.02em; letter-spacing:.05em; line-height:1.1; text-transform:uppercase;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.bcard-head{display:grid; gap:.12em;}
+.bcard-head span{
+  font-family:var(--display); font-weight:600; text-align:center;
+  font-size:1.35em; line-height:1; color:var(--numink);
+}
+.bgrid{display:grid; gap:.12em;}
+.bcell{
+  border:2px solid #111; border-radius:.45em; aspect-ratio:1; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:1px; background:#fff;
+  color:var(--numink); font-weight:800; line-height:1.04; text-transform:uppercase;
+}
+.bcell .cell-word{font-size:.95em; word-break:normal; overflow-wrap:normal;}
+.bcell .cell-num{font-size:1.55em; font-weight:900;}
+.bcell .cell-emoji{font-size:1.85em; line-height:1.05;}
+.bcell .cell-emoji + .cell-word{font-size:.8em;}
+.bcell.free{background:var(--freecell,#fff); color:#111; font-size:.8em; letter-spacing:.02em;}
+.bcard-foot{text-align:center; font-weight:800; font-size:.66em; color:#444; letter-spacing:.07em;}
+/* house styles */
+.bcard.style-party .bcard-title{
+  background:repeating-linear-gradient(45deg,#7c3aed 0 12px,#9d6bf5 12px 24px);
+  color:#fff; border-radius:.4em; padding:.12em .2em;
+}
+.bcard.style-school .bcell{
+  border-color:#5b21b6;
+  background-image:linear-gradient(rgba(124,58,237,.14) 1px, transparent 1px);
+  background-size:100% 26%;
+}
+.bcard.style-inksaver{border-width:1.5px;}
+.bcard.style-inksaver .bcell{border-width:1px;}
+.bcard.style-inksaver .bcell.free{background:#fff;}
+.bcard.style-largeprint .bcell .cell-word{font-size:1.18em;}
+.bcard.style-largeprint .bcell .cell-num{font-size:1.95em;}
+.bcard.lam{padding:5.5% 5.5% 4%; outline:2px dashed #999; outline-offset:4px; border-radius:18px;}
+
+/* ===== caller view ===== */
+#callerView{
+  position:fixed; inset:0; z-index:60; overflow-y:auto; color:#fff;
+  --acc:#7c3aed; --acc-dark:#5b21b6; --acc-deep:#4c1d95;
+  background:linear-gradient(180deg,#9d6bf5 0%, #7c3aed 46%, #5b21b6 88%, #4c1d95 100%);
+  padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px));
+}
+#callerView[hidden]{display:none;}
+.caller-top{display:flex; align-items:center; gap:8px; max-width:1060px; margin:0 auto 10px;}
+.caller-name{flex:1 1 auto; text-align:center; font-family:var(--display); font-weight:600; font-size:21px; text-shadow:0 2px 0 rgba(7,26,48,.45);}
+.caller-main{display:grid; gap:12px; max-width:1060px; margin:0 auto;}
+@media (min-width:920px){ .caller-main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);} }
+.caller-box{background:#fff; color:var(--ink); border-radius:22px; box-shadow:0 6px 0 rgba(0,0,0,.2); padding:13px 14px; display:flex; flex-direction:column; gap:10px; align-items:stretch;}
+.now-call{
+  background:#fdfaff; border:3px solid #111; border-radius:18px; min-height:118px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+  padding:10px; text-align:center;
+}
+.now-ball{font-family:var(--display); font-weight:600; font-size:58px; line-height:1; color:#4c1d95;}
+.now-sub{font-weight:900; font-size:14px; color:#a33b2e; letter-spacing:.03em;}
+.now-hint{font-weight:800; font-size:15px; color:#47617c;}
+.last-calls{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; min-height:30px;}
+.last-calls .lc{
+  background:var(--gold); color:#111; font-weight:900; font-size:14px;
+  border-radius:999px; padding:4px 11px; border:2px solid #111;
+}
+.caller-btns{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:flex-end;}
+.caller-btns .btn-small{min-height:44px; font-size:15px;}
+.board-title{font-weight:900; font-size:13px; letter-spacing:.08em; color:var(--acc-deep); text-align:center;}
+.board{display:flex; flex-direction:column; gap:3px;}
+.board .brow{display:grid; gap:3px; align-items:stretch;}
+.board .blab{
+  font-family:var(--display); font-weight:600; font-size:15px; color:var(--acc-deep);
+  display:flex; align-items:center; justify-content:center;
+}
+.board .n{
+  background:#ece5fb; color:#7a6aa8; border-radius:6px; text-align:center;
+  font-weight:800; font-size:12.5px; padding:3px 0; line-height:1.15;
+}
+.board .n.on{background:var(--gold); color:#111; box-shadow:inset 0 0 0 2px #111;}
+.board-chips{display:flex; flex-wrap:wrap; gap:5px;}
+.board-chips .n{
+  background:#ece5fb; color:#7a6aa8; border-radius:999px; font-weight:800;
+  font-size:12.5px; padding:3px 10px;
+}
+.board-chips .n.on{background:var(--gold); color:#111; box-shadow:inset 0 0 0 2px #111;}
+.pattern-pic{display:grid; gap:3px; width:170px; margin:0 auto;}
+.pattern-pic i{aspect-ratio:1; border:2px solid #111; border-radius:5px; background:#fff; display:block;}
+.pattern-pic i.on{background:var(--acc); border-color:#111;}
+.pattern-pic i.free{background:var(--freecell,#fff);}
+.tool-box{border-top:2px dashed rgba(76,29,149,.25); padding-top:9px; display:flex; flex-direction:column; gap:6px;}
+.tool-result{font-weight:900; font-size:15px; text-align:center; min-height:1.25em; color:var(--acc-deep);}
+.tool-result.win{color:#0e7a38;}
+.tool-result.no{color:#a33b2e;}
+#handoverText{
+  width:100%; font:inherit; font-weight:700; font-size:12.5px; color:var(--ink);
+  border:3px solid var(--acc); border-radius:12px; padding:7px 9px; min-height:74px; resize:vertical;
+}
+/* big-board audience mode: current call huge, board + pattern, no tools */
+#callerView.bigboard .hide-bb{display:none !important;}
+#callerView.bigboard .now-call{min-height:44vh; overflow:hidden;}
+#callerView.bigboard .now-ball{font-size:min(16vw,175px); white-space:nowrap;}
+#callerView.bigboard .now-sub{font-size:min(6vw,34px);}
+#callerView.bigboard .board .n{font-size:clamp(13px,2.4vw,22px); padding:6px 0;}
+#callerView.bigboard .pattern-pic{width:min(34vw,240px);}
+#exitBoardBtn{
+  position:fixed; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px)); z-index:61;
+  opacity:.55;
+}
+#exitBoardBtn[hidden]{display:none;}
+
+/* ===== print area (parked off-screen on screen; the only thing
+   that prints) ===== */
+#printArea{position:absolute; left:-12000px; top:0; width:190mm; visibility:hidden;}
+.p-page{width:100%;}
+.p-cards{display:grid; gap:6mm; justify-items:center; align-content:start;}
+.p-cards.pp1{grid-template-columns:1fr;}
+.p-cards.pp2{grid-template-columns:1fr;}
+.p-cards.pp4{grid-template-columns:1fr 1fr;}
+.p-cards .bcard{width:100%; break-inside:avoid;}
+.p-cards.pp1 .bcard{max-width:158mm; font-size:21px;}
+.p-cards.pp2 .bcard{max-width:112mm; font-size:15px;}
+.p-cards.pp4 .bcard{max-width:90mm; font-size:12.5px;}
+.p-head{
+  font-family:var(--display); font-weight:600; font-size:20pt; color:#111;
+  text-align:center; margin-bottom:5mm; text-transform:uppercase;
+}
+.p-sub{text-align:center; font-weight:800; font-size:11pt; color:#333; margin-bottom:5mm; text-transform:uppercase;}
+.p-callsheet{columns:3; column-gap:8mm; font-size:11.5pt; font-weight:700; color:#111;}
+.p-callsheet div{break-inside:avoid; padding:1.2mm 0; border-bottom:.4pt solid #ccc;}
+.p-slips{display:grid; grid-template-columns:repeat(4,1fr);}
+.slip{
+  border:1.4pt dashed #888; min-height:34mm; padding:3mm 2mm;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1mm;
+  text-align:center; color:#111; -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.slip .slip-main{font-weight:900; font-size:14pt; text-transform:uppercase; line-height:1.1;}
+.slip .slip-sub{font-weight:700; font-size:9.5pt; color:#a33b2e; text-transform:uppercase;}
+.slip .slip-emoji{font-size:20pt; line-height:1;}
+.p-patterns{display:grid; grid-template-columns:1fr 1fr; gap:7mm 10mm;}
+.pat-block{display:flex; gap:4mm; align-items:center;}
+.pat-grid{display:grid; gap:1mm; flex:0 0 auto;}
+.pat-grid i{width:7mm; height:7mm; border:1.2pt solid #111; display:block; background:#fff;}
+.pat-grid i.on{background:#7c3aed;}
+.pat-grid i.free{background:var(--freecell,#fff);}
+.pat-name{font-weight:900; font-size:12.5pt; color:#111; text-transform:uppercase;}
+.pat-how{font-weight:700; font-size:10pt; color:#333; text-transform:uppercase;}
+.p-markers{display:grid; grid-template-columns:repeat(10,1fr); gap:3mm;}
+.marker{
+  border:1.6pt solid #111; border-radius:50%; aspect-ratio:1;
+  display:flex; align-items:center; justify-content:center;
+  font-size:15pt; color:#7c3aed; font-weight:900;
+}
+@media print{
+  html,body{height:auto !important; overflow:visible !important; background:#fff !important;}
+  body{animation:none !important;}
+  body::before{display:none !important;}
+  .shell,#callerView,#exitBoardBtn{display:none !important;}
+  #printArea{position:static !important; left:auto !important; width:100% !important; visibility:visible !important;}
+  .p-page{page-break-after:always; break-after:page;}
+  .p-page:last-child{page-break-after:auto; break-after:auto;}
+}
+#testResults{
+  position:fixed; left:0; bottom:0; z-index:99; max-height:60vh; overflow:auto;
+  background:#111; color:#0f0; font:12px/1.5 monospace; padding:10px; white-space:pre-wrap;
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <span class="slot-back"><a class="btn-back" href="bingo-bonanza.html" aria-label="Back to Bingo Bonanza">← BACK</a></span>
+    <div class="screen-name">Bingo <span class="check">Bonanza</span></div>
+    <div class="top-cluster"></div>
+  </header>
+
+  <main class="stage stage-bingo">
+    <div class="gen-page bingo-page">
+      <p class="gen-kicker">BINGO BONANZA</p>
+      <h1 class="headline">Make your bingo set.</h1>
+      <div class="chipgrid">
+        <span class="chip">Every card different — <b>checked</b></span><span class="chip">Call sheet included</span><span class="chip"><b>Your words or numbers</b></span><span class="chip">No watermark, no sign-up</span>
+      </div>
+      <div class="bingo-layout">
+
+        <section class="bpanel" aria-label="Set up your game">
+          <div class="bpanel-title">SET UP YOUR GAME</div>
+          <div class="opt-row">
+            <label class="opt-field">GAME TYPE
+              <select id="gameSel" aria-label="Game type">
+                <option value="numbers75" selected>NUMBERS 75</option>
+                <option value="numbers90">NUMBERS 90</option>
+                <option value="senior30">SENIOR 1–30</option>
+                <option value="words">MY WORDS</option>
+                <option value="theme">READY-MADE THEME</option>
+              </select>
+            </label>
+            <label class="opt-field" id="themeField" hidden>THEME
+              <select id="themeSel" aria-label="Ready-made theme">
+                <option value="classroom" selected>CLASSROOM WORDS</option>
+                <option value="birthday">BIRTHDAY PARTY</option>
+                <option value="christmas">CHRISTMAS</option>
+                <option value="animals">ANIMALS</option>
+                <option value="summer">SUMMER FUN</option>
+                <option value="sports">SPORTS DAY</option>
+                <option value="reminisce">REMINISCE</option>
+                <option value="proverb">FINISH THE PROVERB</option>
+              </select>
+            </label>
+            <label class="opt-field">GRID
+              <select id="gridSel" aria-label="Grid size">
+                <option value="3">3 × 3</option>
+                <option value="4">4 × 4</option>
+                <option value="5" selected>5 × 5</option>
+              </select>
+            </label>
+            <label class="opt-field" id="freeField">FREE SPACE
+              <select id="freeSel" aria-label="Free space">
+                <option value="free" selected>ON — FREE</option>
+                <option value="custom">ON — MY WORD</option>
+                <option value="off">OFF</option>
+              </select>
+            </label>
+            <label class="opt-field" id="freeWordField" hidden>MY FREE-SPACE WORD
+              <input type="text" id="freeWordInput" value="FREE" maxlength="14" aria-label="Word for the free space">
+            </label>
+          </div>
+          <div class="opt-row">
+            <label class="opt-field">CARDS IN SET
+              <input type="number" id="cardsInput" value="30" min="1" max="500" step="1" aria-label="Cards in the set">
+            </label>
+            <label class="opt-field grow">TITLE ON THE CARDS
+              <input type="text" id="titleInput" value="BINGO BONANZA" maxlength="40" aria-label="Title printed on the cards">
+            </label>
+          </div>
+          <div id="wordBlock" hidden>
+            <label class="opt-field">YOUR WORD LIST
+              <textarea id="listInput" aria-label="Your word list" spellcheck="false"></textarea>
+            </label>
+            <div class="list-status" id="listStatus"></div>
+          </div>
+          <div class="opt-row">
+            <label class="opt-field">COLOUR
+              <select id="inkSel" aria-label="Colour">
+                <option value="black" selected>BLACK AND WHITE</option>
+                <option value="custom">CHOOSE YOUR OWN…</option>
+              </select>
+            </label>
+            <label class="opt-field" id="inkPickField" hidden>PICK A COLOUR
+              <input type="color" id="inkPicker" value="#7c3aed" aria-label="Pick a colour">
+            </label>
+            <label class="opt-field">CARD STYLE
+              <select id="styleSel" aria-label="Card style">
+                <option value="classic" selected>CLASSIC</option>
+                <option value="party">PARTY BAND</option>
+                <option value="school">SCHOOL DAYS</option>
+                <option value="inksaver">INK SAVER</option>
+                <option value="largeprint">LARGE PRINT</option>
+              </select>
+            </label>
+            <label class="opt-field">CARDS PER PAGE
+              <select id="perPageSel" aria-label="Cards per printed page">
+                <option value="1">1 PER PAGE</option>
+                <option value="2" selected>2 PER PAGE</option>
+                <option value="4">4 PER PAGE</option>
+              </select>
+            </label>
+            <label class="opt-field">PAPER
+              <select id="paperSel" aria-label="Paper size">
+                <option value="letter" selected>LETTER (8.5 × 11)</option>
+                <option value="a4">A4</option>
+              </select>
+            </label>
+          </div>
+          <label class="chk-field"><input type="checkbox" id="laminateChk"> LAMINATE MODE — EXTRA BORDER, CUT GUIDES + A PAPER MARKERS PAGE</label>
+          <button class="btn-big" id="makeBtn" type="button">MAKE MY SET</button>
+          <button class="btn-small" id="seniorBtn" type="button">SENIOR SESSION PRESET — GENTLE 1–30 GAME, LARGE PRINT, SLOW CALLER</button>
+          <div class="sub-title">HAVE A SET CODE?</div>
+          <div class="opt-row">
+            <label class="opt-field">SET CODE
+              <input type="text" id="codeInput" maxlength="6" autocomplete="off" aria-label="Set code to rebuild">
+            </label>
+            <button class="btn-small" id="rebuildBtn" type="button">REBUILD THIS SET</button>
+          </div>
+          <div class="opt-row">
+            <label class="opt-field">REPRINT ONE CARD — CARD #
+              <input type="number" id="reprintInput" min="1" max="500" step="1" aria-label="Card number to reprint">
+            </label>
+            <button class="btn-small" id="reprintBtn" type="button">REPRINT THAT CARD</button>
+          </div>
+          <div class="preview-note">REBUILD AND REPRINT USE THE SET CODE WITH THE SAME SET-UP ABOVE — SAME GAME, GRID AND LIST.</div>
+        </section>
+
+        <section class="bpanel" aria-label="Your set">
+          <div class="bpanel-title">YOUR SET</div>
+          <div class="setcode-line">YOUR SET CODE</div>
+          <div class="setcode-big" id="setCodeBig">— — — — — —</div>
+          <div class="preview-note">WRITE IT ON THE BOX! TYPE IT BACK ANY TIME TO REBUILD THIS EXACT SET, OR TO REPRINT ONE LOST CARD.</div>
+          <div class="set-status" id="setStatus">PICK YOUR GAME, THEN TAP MAKE MY SET.</div>
+          <div class="btn-row">
+            <button class="btn-small" id="printBtn" type="button">PRINT MY SET</button>
+            <button class="btn-small" id="callerBtn" type="button">START CALLER</button>
+          </div>
+          <div class="opt-row">
+            <label class="opt-field">LOOK AT CARD #
+              <input type="number" id="viewCardInput" min="1" step="1" aria-label="Card number to look at">
+            </label>
+            <button class="btn-small" id="viewCardBtn" type="button">SHOW IT</button>
+          </div>
+          <div class="preview-cards" id="previewCards"></div>
+          <div class="preview-note" id="previewNote"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="legal"><a class="legal-link" href="index.html">HOME</a> · Michael Reid, operating as CrossCheck Puzzles · 716 Buttermilk Falls Road, Roblin, ON K0K 2W0</div>
+
+</div>
+
+<div id="callerView" hidden>
+  <div class="caller-top">
+    <button class="btn-back" id="callerBack" type="button">← MAKER</button>
+    <div class="caller-name">BINGO BONANZA CALLER</div>
+    <button class="btn-back hide-bb" id="bigBoardBtn" type="button">BIG BOARD</button>
+  </div>
+  <div class="caller-main">
+    <div class="caller-box">
+      <div class="now-call">
+        <div class="now-ball" id="nowBall">READY?</div>
+        <div class="now-sub" id="nowSub"></div>
+        <div class="now-hint" id="nowHint">TAP CALL NEXT TO START THE GAME.</div>
+      </div>
+      <div class="last-calls" id="lastCalls" aria-label="Last calls"></div>
+      <div class="caller-btns hide-bb">
+        <button class="btn-small" id="callNextBtn" type="button">CALL NEXT</button>
+        <button class="btn-small" id="autoBtn" type="button">AUTO-CALL ▶</button>
+        <button class="btn-small" id="repeatBtn" type="button">REPEAT LAST</button>
+        <button class="btn-small" id="undoBtn" type="button">UNDO</button>
+      </div>
+      <div class="opt-row hide-bb">
+        <label class="opt-field">AUTO-CALL SPEED
+          <select id="speedSel" aria-label="Auto-call speed">
+            <option value="3">FAST — 3 SECONDS</option>
+            <option value="5" selected>STEADY — 5 SECONDS</option>
+            <option value="8">EASY — 8 SECONDS</option>
+            <option value="12">SENIOR — 12 SECONDS</option>
+            <option value="15">SENIOR SLOW — 15 SECONDS</option>
+          </select>
+        </label>
+        <label class="opt-field">WINNING PATTERN
+          <select id="patternSel" aria-label="Winning pattern">
+            <option value="line" selected>ONE LINE</option>
+            <option value="corners">FOUR CORNERS</option>
+            <option value="stamp">POSTAGE STAMP</option>
+            <option value="plus">PLUS</option>
+            <option value="x">LETTER X</option>
+            <option value="t">LETTER T</option>
+            <option value="l">LETTER L</option>
+            <option value="frame">PICTURE FRAME</option>
+            <option value="double">DOUBLE BINGO</option>
+            <option value="blackout">BLACKOUT</option>
+          </select>
+        </label>
+        <label class="chk-field"><input type="checkbox" id="speechChk" checked> SPEAK THE CALLS OUT LOUD</label>
+      </div>
+      <div class="board-title hide-bb">TONIGHT'S PATTERN</div>
+      <div class="pattern-pic" id="patternPic" aria-label="Pattern picture"></div>
+    </div>
+    <div class="caller-box">
+      <div class="board-title">CALLED BOARD — <span id="calledCount">0 CALLED</span></div>
+      <div id="calledBoard"></div>
+      <div class="tool-box hide-bb">
+        <div class="board-title">CALL REVIEW — DID WE CALL IT?</div>
+        <div class="opt-row">
+          <label class="opt-field grow"><span id="reviewLabel">NUMBER OR WORD</span>
+            <input type="text" id="reviewInput" autocomplete="off" aria-label="Number or word to review">
+          </label>
+          <button class="btn-small" id="reviewBtn" type="button">CHECK IT</button>
+        </div>
+        <div class="tool-result" id="reviewResult"></div>
+      </div>
+      <div class="tool-box hide-bb">
+        <div class="board-title">WIN-CHECK — TYPE THE CARD NUMBER</div>
+        <div class="opt-row">
+          <label class="opt-field">CARD #
+            <input type="number" id="winInput" min="1" step="1" aria-label="Card number to win-check">
+          </label>
+          <button class="btn-small" id="winBtn" type="button">CHECK THE CARD</button>
+        </div>
+        <div class="tool-result" id="winResult"></div>
+      </div>
+      <div class="tool-box hide-bb">
+        <div class="board-title">HANDOVER — THE CALL ORDER SO FAR</div>
+        <textarea id="handoverText" readonly aria-label="Call order record"></textarea>
+        <div class="btn-row">
+          <button class="btn-small" id="copyBtn" type="button">COPY THE RECORD</button>
+          <button class="btn-small" id="newGameBtn" type="button">NEW GAME — CLEAR ALL CALLS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="btn-small" id="exitBoardBtn" type="button" hidden>EXIT BIG BOARD</button>
+
+<div id="printArea" aria-hidden="true"></div>
+<style id="pageStyle">@page{size:letter portrait; margin:11mm;}</style>
+
+<script src="site.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ================= helpers ================= */
+function $(id){ return document.getElementById(id); }
+var store = {
+  get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set:function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} },
+  del:function(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+var CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function hashStr(str){
+  var h = 1779033703 ^ str.length;
+  for(var i=0;i<str.length;i++){ h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h<<13)|(h>>>19); }
+  h = Math.imul(h ^ (h>>>16), 2246822507);
+  h = Math.imul(h ^ (h>>>13), 3266489909);
+  return (h ^ (h>>>16)) >>> 0;
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a>>>15), 1 | a);
+    t = (t + Math.imul(t ^ (t>>>7), 61 | t)) ^ t;
+    return ((t ^ (t>>>14)) >>> 0) / 4294967296;
+  };
+}
+function rngFromCode(code){ return mulberry32(hashStr("CCBINGO:" + code)); }
+function shuffleInPlace(arr, rnd){
+  for(var i=arr.length-1;i>0;i--){ var j = Math.floor(rnd()*(i+1)); var t=arr[i]; arr[i]=arr[j]; arr[j]=t; }
+  return arr;
+}
+function newSetCode(){
+  var buf = new Uint32Array(6), code = "";
+  if(window.crypto && crypto.getRandomValues){ crypto.getRandomValues(buf); }
+  else { for(var i=0;i<6;i++) buf[i] = Math.floor(Math.random()*4294967296); }
+  for(var j=0;j<6;j++) code += CODE_ALPHABET[buf[j] % CODE_ALPHABET.length];
+  return code;
+}
+function cleanCode(s){
+  return (s||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+}
+function binomCap(n, k, cap){
+  if(k<0 || k>n) return 0;
+  if(k>n-k) k = n-k;
+  var r = 1;
+  for(var i=1;i<=k;i++){ r = r*(n-k+i)/i; if(r>cap) return cap+1; }
+  return Math.floor(r);
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* ================= ready-made theme lists =================
+   One item per line. FINISH THE PROVERB lines are CLUE | ANSWER:
+   the caller reads the first half, the card shows the ending. */
+var THEMES = {
+  classroom: "APPLE\nPENCIL\nRULER\nDESK\nBOOK\nCRAYON\nGLUE\nSCISSORS\nBACKPACK\nLUNCHBOX\nTEACHER\nFRIEND\nSTORY\nNUMBER\nLETTER\nSHAPE\nCOLOUR\nMUSIC\nGYM\nRECESS\nLIBRARY\nPUZZLE\nGLOBE\nCLOCK\nCHAIR\nPAPER\nMARKER\nSTICKER\nQUESTION\nANSWER\nSCHOOL BUS\nPLAYGROUND\nHOMEWORK",
+  birthday: "CAKE\nCANDLES\nBALLOON\nPARTY HAT\nPRESENTS\nRIBBON\nCONFETTI\nCUPCAKE\nICE CREAM\nPINATA\nBIRTHDAY SONG\nWISH\nSURPRISE\nGAMES\nPIZZA\nJUICE BOX\nGOODIE BAG\nBANNER\nSTREAMERS\nBLOW OUT THE CANDLES\nBEST FRIEND\nFAMILY\nPHOTOS\nDANCING\nPIN THE TAIL\nMUSICAL CHAIRS\nTREASURE HUNT\nFACE PAINT\nMAGIC SHOW\nPARTY FAVOURS\nHAPPY BIRTHDAY",
+  christmas: "SANTA\nREINDEER\nSLEIGH\nCHRISTMAS TREE\nORNAMENT\nSTAR\nCANDY CANE\nGINGERBREAD\nSNOWMAN\nSNOWFLAKE\nELF\nPRESENTS\nSTOCKING\nWREATH\nLIGHTS\nCAROLS\nHOT COCOA\nMITTENS\nSCARF\nTOBOGGAN\nFIREPLACE\nCHIMNEY\nNORTH POLE\nRUDOLPH\nJINGLE BELLS\nMISTLETOE\nHOLLY\nEGGNOG\nFRUITCAKE\nCHRISTMAS EVE\nBOXING DAY\nWINTER",
+  animals: "DOG\nCAT\nHORSE\nCOW\nPIG\nSHEEP\nGOAT\nCHICKEN\nDUCK\nFROG\nBEAR\nWOLF\nFOX\nDEER\nMOOSE\nBEAVER\nRABBIT\nMOUSE\nOWL\nEAGLE\nPENGUIN\nPOLAR BEAR\nLION\nTIGER\nELEPHANT\nGIRAFFE\nZEBRA\nMONKEY\nKANGAROO\nTURTLE\nFISH\nWHALE",
+  summer: "BEACH\nSANDCASTLE\nSUNSHINE\nSWIMMING\nICE CREAM\nWATERMELON\nPICNIC\nCAMPING\nCAMPFIRE\nMARSHMALLOW\nFIREFLIES\nLEMONADE\nSPRINKLER\nSUNGLASSES\nFLIP FLOPS\nKITE\nBIKE RIDE\nFISHING\nBOAT\nDOCK\nCOTTAGE\nBARBECUE\nHAMBURGER\nCORN ON THE COB\nBASEBALL\nSOCCER\nFRISBEE\nBUBBLES\nCHALK\nPOPSICLE\nTHUNDERSTORM\nRAINBOW",
+  sports: "HOCKEY\nSOCCER\nBASEBALL\nBASKETBALL\nFOOTBALL\nTENNIS\nGOLF\nSWIMMING\nRUNNING\nSKATING\nSKIING\nCURLING\nLACROSSE\nVOLLEYBALL\nBADMINTON\nBOWLING\nBOXING\nWRESTLING\nGYMNASTICS\nCYCLING\nKAYAK\nCANOE\nFISHING\nHUNTING\nARCHERY\nDARTS\nPOOL\nPING PONG\nCHEER\nTROPHY\nMEDAL\nTEAM",
+  reminisce: "ROTARY PHONE\nSODA FOUNTAIN\nJUKEBOX\nDRIVE-IN MOVIE\nMILKMAN\nICEBOX\nWASHBOARD\nCLOTHESLINE\nPENNY CANDY\nRADIO SHOWS\nRECORD PLAYER\nTYPEWRITER\nSTEAM TRAIN\nHORSE AND BUGGY\nONE-ROOM SCHOOL\nWOOD STOVE\nOIL LAMP\nHAND-CRANK PHONE\nPARTY LINE\nSATURDAY MATINEE\nDANCE HALL\nBARBER SHOP\nGENERAL STORE\nPORCH SWING\nROCKING CHAIR\nQUILT\nBUTTON JAR\nPHOTO ALBUM\nPOSTCARD\nTELEGRAM\nNEWSPAPER\nMILK BOTTLE",
+  proverb: "A STITCH IN TIME | SAVES NINE\nACTIONS SPEAK | LOUDER THAN WORDS\nAN APPLE A DAY | KEEPS THE DOCTOR AWAY\nBETTER SAFE | THAN SORRY\nEARLY TO BED, EARLY TO RISE | MAKES A MAN HEALTHY, WEALTHY AND WISE\nEVERY CLOUD | HAS A SILVER LINING\nHOME SWEET | HOME\nHONESTY IS | THE BEST POLICY\nLAUGHTER IS | THE BEST MEDICINE\nLOOK BEFORE | YOU LEAP\nMEASURE TWICE | CUT ONCE\nNO PAIN | NO GAIN\nPRACTICE MAKES | PERFECT\nROME WASN'T BUILT | IN A DAY\nTHE EARLY BIRD | CATCHES THE WORM\nTIME FLIES | WHEN YOU'RE HAVING FUN\nTWO HEADS ARE | BETTER THAN ONE\nWASTE NOT | WANT NOT\nWHEN IN ROME | DO AS THE ROMANS DO\nYOU CAN'T JUDGE A BOOK | BY ITS COVER\nA PENNY SAVED | IS A PENNY EARNED\nBIRDS OF A FEATHER | FLOCK TOGETHER\nCLEANLINESS IS | NEXT TO GODLINESS\nDON'T COUNT YOUR CHICKENS | BEFORE THEY HATCH\nGOOD THINGS COME | TO THOSE WHO WAIT\nIF IT AIN'T BROKE | DON'T FIX IT\nKNOWLEDGE IS | POWER\nMONEY DOESN'T GROW | ON TREES\nOUT OF SIGHT | OUT OF MIND\nSLOW AND STEADY | WINS THE RACE\nTHE GRASS IS ALWAYS GREENER | ON THE OTHER SIDE\nWHERE THERE'S SMOKE | THERE'S FIRE"
+};
+
+/* ================= controls ================= */
+var gameSel=$("gameSel"), themeSel=$("themeSel"), themeField=$("themeField"),
+    gridSel=$("gridSel"), freeSel=$("freeSel"), freeField=$("freeField"),
+    freeWordField=$("freeWordField"), freeWordInput=$("freeWordInput"),
+    cardsInput=$("cardsInput"), titleInput=$("titleInput"),
+    wordBlock=$("wordBlock"), listInput=$("listInput"), listStatus=$("listStatus"),
+    inkSel=$("inkSel"), inkPicker=$("inkPicker"), inkPickField=$("inkPickField"),
+    styleSel=$("styleSel"), perPageSel=$("perPageSel"), paperSel=$("paperSel"),
+    laminateChk=$("laminateChk"),
+    setCodeBig=$("setCodeBig"), setStatus=$("setStatus"),
+    previewCards=$("previewCards"), previewNote=$("previewNote");
+
+function isWordGame(){ return gameSel.value==="words" || gameSel.value==="theme"; }
+function clampCards(){
+  var n = parseInt(cardsInput.value,10);
+  if(isNaN(n)) n = 30;
+  n = Math.max(1, Math.min(500, n));
+  return n;
+}
+function currentConfig(){
+  return {
+    game: gameSel.value, theme: themeSel.value,
+    grid: parseInt(gridSel.value,10),
+    free: freeSel.value,
+    freeWord: (freeWordInput.value||"FREE").trim() || "FREE",
+    cards: clampCards(),
+    title: (titleInput.value||"BINGO BONANZA").trim() || "BINGO BONANZA",
+    ink: inkSel.value==="custom" ? inkPicker.value : "black",
+    style: styleSel.value,
+    perPage: parseInt(perPageSel.value,10),
+    paper: paperSel.value,
+    laminate: !!laminateChk.checked,
+    list: listInput.value
+  };
+}
+function effectiveInk(cfg){
+  if(cfg.style==="inksaver") return "#111111";
+  return cfg.ink==="black" ? "#111111" : cfg.ink;
+}
+/* Free-space cell colour: plain white in the default black-and-white
+   output; only when the buyer chose a colour does the free cell take
+   that chosen colour (the same one the numbers/header use). Ink Saver
+   forces black ink above, so its free cell stays white too. */
+function freeCellBg(cfg){
+  if(!cfg) return "#ffffff";
+  var ink = effectiveInk(cfg);
+  return ink==="#111111" ? "#ffffff" : ink;
+}
+function freeLabel(cfg){
+  if(cfg.free==="custom") return cfg.freeWord.toUpperCase();
+  return "FREE";
+}
+function hasFree(cfg){ return cfg.free!=="off" && cfg.grid%2===1; }
+function centreIndex(cfg){ return Math.floor(cfg.grid*cfg.grid/2); }
+
+/* ================= the item pool =================
+   Every pool item: {answer, clue|null, emoji|null, word, num|null}.
+   Cards show the ANSWER; the caller and call sheet show the CLUE
+   when there is one (answer small, for the host). */
+function parseList(text){
+  var items=[], seen={}, dups=0, total=0;
+  (text||"").split(/\r?\n/).forEach(function(raw){
+    raw.split("\t").forEach(function(cell){
+      var s = cell.trim();
+      if(!s) return;
+      total++;
+      var clue=null, answer=s;
+      var pi = s.indexOf("|");
+      if(pi>=0){ clue = s.slice(0,pi).trim(); answer = s.slice(pi+1).trim(); }
+      else {
+        var ei = s.lastIndexOf("=");
+        if(ei>0 && /[+\-×x*\/]/.test(s.slice(0,ei)) && /\d/.test(s.slice(ei+1))){
+          clue = s.slice(0,ei).trim(); answer = s.slice(ei+1).trim();
+        }
+      }
+      if(!answer) return;
+      var key = answer.toUpperCase();
+      if(seen[key]){ dups++; return; }
+      seen[key]=1;
+      var emoji=null, word=answer;
+      var m = answer.match(/^(\p{Extended_Pictographic}\uFE0F?(?:\u200D\p{Extended_Pictographic}\uFE0F?)*)(?:\s+(\S[\s\S]*))?$/u);
+      if(m){ emoji=m[1]; word=(m[2]||"").trim(); }
+      items.push({ answer:answer, clue:(clue||null), emoji:emoji, word:word, num:null });
+    });
+  });
+  return { items:items, dups:dups, total:total };
+}
+function numberPool(game){
+  var n = game==="numbers90" ? 90 : game==="senior30" ? 30 : 75;
+  var items=[];
+  for(var i=1;i<=n;i++) items.push({ answer:String(i), clue:null, emoji:null, word:String(i), num:i });
+  return items;
+}
+function poolFor(cfg){
+  if(cfg.game==="words" || cfg.game==="theme") return parseList(cfg.list).items;
+  return numberPool(cfg.game);
+}
+function letterOf(num){ return "BINGO".charAt(Math.floor((num-1)/15)); }
+function itemLabel(cfg, item){
+  if(item.num!=null && cfg.game==="numbers75") return letterOf(item.num) + "-" + item.num;
+  return item.answer.toUpperCase();
+}
+function callLabel(cfg, item){ /* what the caller says / shows big */
+  if(item.clue) return item.clue.toUpperCase();
+  return itemLabel(cfg, item);
+}
+
+/* ================= dealing =================
+   Seeded by the set code: same code + same set-up = the same set,
+   every time. Balanced: a pick always comes from the least-used
+   items, so every item lands on about the same number of cards.
+   Verified unique: each finished card is checked against every
+   card already dealt; a repeat is thrown back and re-dealt. */
+function pickBalanced(rnd, usage, allowed){
+  var min=Infinity, i;
+  for(i=0;i<usage.length;i++){ if(allowed(i) && usage[i]<min) min=usage[i]; }
+  var cands=[];
+  for(i=0;i<usage.length;i++){ if(allowed(i) && usage[i]===min) cands.push(i); }
+  return cands[Math.floor(rnd()*cands.length)];
+}
+function dealSet(cfg, code){
+  var pool = poolFor(cfg);
+  var g = cfg.grid, cells = g*g, free = hasFree(cfg), centre = centreIndex(cfg);
+  var need = cells - (free?1:0);
+  var classic75 = (cfg.game==="numbers75" && g===5);
+  if(pool.length < need){
+    return { error:"THIS LIST HAS " + pool.length + " UNIQUE ITEMS — A " + g + " × " + g +
+      " CARD NEEDS " + need + ". ADD MORE ITEMS OR PICK A SMALLER GRID." };
+  }
+  var maxUnique = classic75 ? Infinity : binomCap(pool.length, need, 1000000);
+  var want = cfg.cards, capped = false;
+  if(want > maxUnique){ want = maxUnique; capped = true; }
+  var rnd = rngFromCode(code);
+  var usage = new Array(pool.length).fill(0);
+  var cards=[], sigs={}, shortBy=0;
+
+  function dealOneClassic(){
+    var card = new Array(cells);
+    for(var col=0; col<5; col++){
+      var lo = col*15, picked = {};
+      var rows = (col===2 && free) ? [0,1,3,4] : [0,1,2,3,4];
+      rows.forEach(function(row){
+        var idx = pickBalanced(rnd, usage, function(i){
+          return i>=lo && i<lo+15 && !picked[i];
+        });
+        picked[idx]=1; usage[idx]++; card[row*5+col]=idx;
+      });
+    }
+    if(free) card[centre]=-1;
+    return card;
+  }
+  function dealOneGeneric(){
+    var card = new Array(cells), picked = {};
+    for(var pos=0; pos<cells; pos++){
+      if(free && pos===centre){ card[pos]=-1; continue; }
+      var idx = pickBalanced(rnd, usage, function(i){ return !picked[i]; });
+      picked[idx]=1; usage[idx]++; card[pos]=idx;
+    }
+    return card;
+  }
+
+  for(var c=0; c<want; c++){
+    var savedUsage = usage.slice(), ok=false, card=null;
+    for(var attempt=0; attempt<80 && !ok; attempt++){
+      usage = savedUsage.slice();
+      card = classic75 ? dealOneClassic() : dealOneGeneric();
+      var sig = card.join(",");
+      if(!sigs[sig]){ sigs[sig]=1; ok=true; }
+    }
+    if(!ok){ shortBy = want - c; break; }
+    cards.push(card);
+  }
+  return { pool:pool, cards:cards, capped:capped, shortBy:shortBy, requested:cfg.cards };
+}
+
+/* ================= set state ================= */
+var state = { set:null };   /* {code, cfg, pool, cards} */
+var LS_SET="ccBingoSet", LS_SETUP="ccBingoSetup", LS_CALLER="ccBingoCaller";
+
+function saveSet(){
+  if(state.set) store.set(LS_SET, JSON.stringify(state.set));
+}
+function saveSetup(){
+  var c = currentConfig();
+  c.seniorPace = seniorPace;
+  store.set(LS_SETUP, JSON.stringify(c));
+}
+function setStatusMsg(msg, warn){
+  setStatus.textContent = msg;
+  setStatus.classList.toggle("warn", !!warn);
+}
+function adoptSet(code, cfg, dealt, note){
+  state.set = { code:code, cfg:cfg, pool:dealt.pool, cards:dealt.cards };
+  saveSet();
+  setCodeBig.textContent = code.split("").join(" ");
+  var msg = "SET " + code + " IS READY — " + dealt.cards.length + " CARDS, EVERY ONE CHECKED DIFFERENT.";
+  if(dealt.capped) msg += " THAT IS EVERY UNIQUE CARD THIS LIST CAN MAKE (" + dealt.requested + " ASKED FOR).";
+  if(dealt.shortBy) msg += " ONLY " + dealt.cards.length + " UNIQUE CARDS COULD BE DEALT — THE REST WOULD HAVE REPEATED.";
+  if(note) msg = note;
+  setStatusMsg(msg, dealt.capped || !!dealt.shortBy);
+  renderPreview();
+  resetCallerForSet();
+}
+function makeSet(code, note){
+  var cfg = currentConfig();
+  code = cleanCode(code) || newSetCode();
+  var dealt = dealSet(cfg, code);
+  if(dealt.error){ setStatusMsg(dealt.error, true); return null; }
+  adoptSet(code, cfg, dealt, note);
+  return state.set;
+}
+
+/* ================= card rendering ================= */
+function cardEl(card, num, cfg, pool){
+  var g = cfg.grid, free = hasFree(cfg), centre = centreIndex(cfg);
+  var el = document.createElement("div");
+  el.className = "bcard style-" + cfg.style + (cfg.laminate ? " lam" : "");
+  el.style.setProperty("--numink", effectiveInk(cfg));
+  el.style.setProperty("--freecell", freeCellBg(cfg));
+  var title = document.createElement("div");
+  title.className = "bcard-title";
+  title.textContent = cfg.title;
+  el.appendChild(title);
+  if(g===5){
+    var head = document.createElement("div");
+    head.className = "bcard-head";
+    head.style.gridTemplateColumns = "repeat(5,1fr)";
+    "BINGO".split("").forEach(function(L){
+      var s = document.createElement("span"); s.textContent = L; head.appendChild(s);
+    });
+    el.appendChild(head);
+  }
+  var grid = document.createElement("div");
+  grid.className = "bgrid";
+  grid.style.gridTemplateColumns = "repeat(" + g + ",1fr)";
+  card.forEach(function(v, pos){
+    var cell = document.createElement("div");
+    cell.className = "bcell";
+    if(v===-1 || (free && pos===centre)){
+      cell.classList.add("free");
+      cell.textContent = freeLabel(cfg);
+    } else {
+      var item = pool[v];
+      if(item.num!=null){
+        var n = document.createElement("span");
+        n.className = "cell-num"; n.textContent = item.num;
+        cell.appendChild(n);
+      } else if(item.emoji){
+        var e = document.createElement("span");
+        e.className = "cell-emoji"; e.textContent = item.emoji;
+        cell.appendChild(e);
+        if(item.word){
+          var w = document.createElement("span");
+          w.className = "cell-word"; w.textContent = item.word;
+          cell.appendChild(w);
+        }
+      } else {
+        var w2 = document.createElement("span");
+        w2.className = "cell-word"; w2.textContent = item.word;
+        cell.appendChild(w2);
+      }
+    }
+    grid.appendChild(cell);
+  });
+  el.appendChild(grid);
+  var foot = document.createElement("div");
+  foot.className = "bcard-foot";
+  foot.textContent = "CARD " + num + " · SET " + state.setCodeForFoot;
+  el.appendChild(foot);
+  return el;
+}
+function fitCells(root){
+  root.querySelectorAll(".bcell .cell-word").forEach(function(w){
+    var cell = w.parentElement, size = parseFloat(window.getComputedStyle(w).fontSize) || 12;
+    var guard = 0;
+    while(guard++ < 60 && size > 3 && (w.scrollWidth > cell.clientWidth - 2 || w.scrollHeight > cell.clientHeight - 2)){
+      size -= 0.5; w.style.fontSize = size + "px";
+    }
+  });
+}
+function renderPreview(){
+  previewCards.innerHTML = "";
+  if(!state.set){ previewNote.textContent=""; return; }
+  var s = state.set;
+  state.setCodeForFoot = s.code;
+  var show = Math.min(4, s.cards.length);
+  for(var i=0;i<show;i++) previewCards.appendChild(cardEl(s.cards[i], i+1, s.cfg, s.pool));
+  previewNote.textContent = s.cards.length > show
+    ? "SHOWING THE FIRST " + show + " OF " + s.cards.length + " CARDS — PRINTING MAKES THEM ALL."
+    : "ALL " + s.cards.length + " CARDS SHOWN.";
+  fitCells(previewCards);
+}
+function showOneCard(n){
+  if(!state.set){ setStatusMsg("MAKE A SET FIRST.", true); return; }
+  var s = state.set;
+  if(n<1 || n>s.cards.length){ setStatusMsg("THERE IS NO CARD " + n + " IN THIS SET.", true); return; }
+  state.setCodeForFoot = s.code;
+  previewCards.innerHTML = "";
+  previewCards.appendChild(cardEl(s.cards[n-1], n, s.cfg, s.pool));
+  previewNote.textContent = "CARD " + n + " OF " + s.cards.length + ".";
+  fitCells(previewCards);
+}
+
+/* ================= print ================= */
+var pageStyleEl = $("pageStyle");
+function applyPageStyle(){
+  var paper = paperSel.value==="a4" ? "A4" : "letter";
+  pageStyleEl.textContent = "@page{size:" + paper + " portrait; margin:11mm;}";
+}
+function callerOrderFor(cfg, code, pool){
+  var rnd = rngFromCode(code + "-CALLER");
+  var order = pool.map(function(_,i){ return i; });
+  return shuffleInPlace(order, rnd);
+}
+function buildPrint(onlyCard){
+  var s = state.set;
+  var area = $("printArea");
+  area.innerHTML = "";
+  if(!s) return false;
+  var cfg = s.cfg, pool = s.pool;
+  state.setCodeForFoot = s.code;
+  /* --- cards --- */
+  var cardNums = [];
+  if(onlyCard){ cardNums = [onlyCard]; }
+  else { for(var i=1;i<=s.cards.length;i++) cardNums.push(i); }
+  var per = onlyCard ? 1 : cfg.perPage;
+  for(var p=0; p<cardNums.length; p+=per){
+    var page = document.createElement("div");
+    page.className = "p-page p-cards pp" + per;
+    cardNums.slice(p, p+per).forEach(function(n){
+      page.appendChild(cardEl(s.cards[n-1], n, cfg, pool));
+    });
+    area.appendChild(page);
+  }
+  if(onlyCard){ fitCells(area); return true; }
+  /* --- call sheet (same order the caller draws in) --- */
+  var order = callerOrderFor(cfg, s.code, pool);
+  var csPage = document.createElement("div");
+  csPage.className = "p-page";
+  var csHead = document.createElement("div");
+  csHead.className = "p-head"; csHead.textContent = "CALL SHEET";
+  var csSub = document.createElement("div");
+  csSub.className = "p-sub";
+  csSub.textContent = cfg.title + " · SET " + s.code + " · CALL IN THIS ORDER, TICK EACH ONE AS YOU CALL IT";
+  var cs = document.createElement("div");
+  cs.className = "p-callsheet";
+  order.forEach(function(pi, k){
+    var row = document.createElement("div");
+    var item = pool[pi];
+    var txt = (k+1) + ". ☐ " + callLabel(cfg, item);
+    if(item.clue) txt += "  →  " + item.answer.toUpperCase();
+    row.textContent = txt;
+    cs.appendChild(row);
+  });
+  csPage.appendChild(csHead); csPage.appendChild(csSub); csPage.appendChild(cs);
+  area.appendChild(csPage);
+  /* --- cut-apart calling cards (first page carries the header,
+     so it holds fewer slips) --- */
+  var sp = 0, firstSlips = true;
+  while(sp < order.length){
+    var slipsPerPage = firstSlips ? 16 : 20;
+    var sPage = document.createElement("div");
+    sPage.className = "p-page";
+    if(firstSlips){
+      var sHead = document.createElement("div");
+      sHead.className = "p-head"; sHead.textContent = "CALLING CARDS — CUT APART";
+      var sSub = document.createElement("div");
+      sSub.className = "p-sub"; sSub.textContent = "CUT ALONG THE DASHED LINES · SET " + s.code;
+      sPage.appendChild(sHead); sPage.appendChild(sSub);
+    }
+    var grid = document.createElement("div");
+    grid.className = "p-slips";
+    order.slice(sp, sp+slipsPerPage).forEach(function(pi){
+      var item = pool[pi];
+      var slip = document.createElement("div");
+      slip.className = "slip";
+      if(item.emoji){
+        var em = document.createElement("div");
+        em.className = "slip-emoji"; em.textContent = item.emoji;
+        slip.appendChild(em);
+      }
+      var main = document.createElement("div");
+      main.className = "slip-main"; main.textContent = callLabel(cfg, item);
+      slip.appendChild(main);
+      if(item.clue){
+        var sub = document.createElement("div");
+        sub.className = "slip-sub"; sub.textContent = "ANSWER: " + item.answer.toUpperCase();
+        slip.appendChild(sub);
+      }
+      grid.appendChild(slip);
+    });
+    sPage.appendChild(grid);
+    area.appendChild(sPage);
+    sp += slipsPerPage;
+    firstSlips = false;
+  }
+  /* --- pattern card page --- */
+  var patPage = document.createElement("div");
+  patPage.className = "p-page";
+  var patHead = document.createElement("div");
+  patHead.className = "p-head"; patHead.textContent = "PATTERN CARD";
+  var patSub = document.createElement("div");
+  patSub.className = "p-sub"; patSub.textContent = "SHOW THE ROOM THE PATTERN BEFORE EACH ROUND · SET " + s.code;
+  patPage.appendChild(patHead); patPage.appendChild(patSub);
+  var pats = document.createElement("div");
+  pats.className = "p-patterns";
+  PATTERNS.forEach(function(p){
+    var block = document.createElement("div");
+    block.className = "pat-block";
+    block.appendChild(patternGridEl(p.id, cfg.grid, cfg, "pat-grid"));
+    var words = document.createElement("div");
+    var nm = document.createElement("div");
+    nm.className = "pat-name"; nm.textContent = p.name;
+    var hw = document.createElement("div");
+    hw.className = "pat-how"; hw.textContent = p.how;
+    words.appendChild(nm); words.appendChild(hw);
+    block.appendChild(words);
+    pats.appendChild(block);
+  });
+  patPage.appendChild(pats);
+  area.appendChild(patPage);
+  /* --- laminate markers page --- */
+  if(cfg.laminate){
+    var mPage = document.createElement("div");
+    mPage.className = "p-page";
+    var mHead = document.createElement("div");
+    mHead.className = "p-head"; mHead.textContent = "PAPER MARKERS";
+    var mSub = document.createElement("div");
+    mSub.className = "p-sub"; mSub.textContent = "CUT OUT ONE MARKER PER SQUARE — COVER YOUR NUMBERS AS THEY ARE CALLED";
+    mPage.appendChild(mHead); mPage.appendChild(mSub);
+    var mg = document.createElement("div");
+    mg.className = "p-markers";
+    for(var m=0;m<80;m++){
+      var mk = document.createElement("div");
+      mk.className = "marker"; mk.textContent = "✓";
+      mg.appendChild(mk);
+    }
+    mPage.appendChild(mg);
+    area.appendChild(mPage);
+  }
+  fitCells(area);
+  return true;
+}
+
+/* ================= patterns + win-check ================= */
+var PATTERNS = [
+  { id:"line",     name:"ONE LINE",       how:"ANY FULL ROW, COLUMN OR DIAGONAL" },
+  { id:"corners",  name:"FOUR CORNERS",   how:"ALL FOUR CORNER SQUARES" },
+  { id:"stamp",    name:"POSTAGE STAMP",  how:"ANY 2 × 2 BLOCK IN ANY CORNER" },
+  { id:"plus",     name:"PLUS",           how:"THE MIDDLE ROW AND MIDDLE COLUMN" },
+  { id:"x",        name:"LETTER X",       how:"BOTH DIAGONALS" },
+  { id:"t",        name:"LETTER T",       how:"THE TOP ROW AND MIDDLE COLUMN" },
+  { id:"l",        name:"LETTER L",       how:"THE LEFT COLUMN AND BOTTOM ROW" },
+  { id:"frame",    name:"PICTURE FRAME",  how:"EVERY SQUARE AROUND THE EDGE" },
+  { id:"double",   name:"DOUBLE BINGO",   how:"ANY TWO FULL LINES" },
+  { id:"blackout", name:"BLACKOUT",       how:"EVERY SQUARE ON THE CARD" }
+];
+function maskCells(id, g){
+  var n=g*g, cells=[], i, r, c;
+  function idx(rr,cc){ return rr*g+cc; }
+  function push(v){ if(cells.indexOf(v)<0) cells.push(v); }
+  if(id==="corners"){ cells=[0, g-1, n-g, n-1]; }
+  else if(id==="plus"){
+    if(g%2===1){ var m=(g-1)/2; for(i=0;i<g;i++){ push(idx(m,i)); push(idx(i,m)); } }
+    else { var a=g/2-1, b=g/2; for(i=0;i<g;i++){ push(idx(a,i)); push(idx(b,i)); push(idx(i,a)); push(idx(i,b)); } }
+  }
+  else if(id==="x"){ for(i=0;i<g;i++){ push(idx(i,i)); push(idx(i,g-1-i)); } }
+  else if(id==="t"){
+    for(c=0;c<g;c++) push(idx(0,c));
+    if(g%2===1){ var m2=(g-1)/2; for(r=1;r<g;r++) push(idx(r,m2)); }
+    else { for(r=1;r<g;r++){ push(idx(r,g/2-1)); push(idx(r,g/2)); } }
+  }
+  else if(id==="l"){ for(r=0;r<g;r++) push(idx(r,0)); for(c=1;c<g;c++) push(idx(g-1,c)); }
+  else if(id==="frame"){ for(i=0;i<n;i++){ r=Math.floor(i/g); c=i%g; if(r===0||c===0||r===g-1||c===g-1) push(i); } }
+  else if(id==="blackout"){ for(i=0;i<n;i++) push(i); }
+  return cells;
+}
+function stampBlocks(g){
+  var blocks=[];
+  [[0,0],[0,g-2],[g-2,0],[g-2,g-2]].forEach(function(rc){
+    var b=[];
+    for(var dr=0;dr<2;dr++) for(var dc=0;dc<2;dc++) b.push((rc[0]+dr)*g+(rc[1]+dc));
+    blocks.push(b);
+  });
+  return blocks;
+}
+function linesOf(g){
+  var lines=[], i, r, c, row, col;
+  for(r=0;r<g;r++){ row=[]; for(c=0;c<g;c++) row.push(r*g+c); lines.push(row); }
+  for(c=0;c<g;c++){ col=[]; for(r=0;r<g;r++) col.push(r*g+c); lines.push(col); }
+  var d1=[], d2=[];
+  for(i=0;i<g;i++){ d1.push(i*g+i); d2.push(i*g+(g-1-i)); }
+  lines.push(d1); lines.push(d2);
+  return lines;
+}
+function displayMask(id, g){
+  if(id==="line"){ var row=[], m=Math.floor((g-1)/2); for(var c=0;c<g;c++) row.push(m*g+c); return row; }
+  if(id==="double"){ var cells=[]; for(var i=0;i<2*g;i++) cells.push(i); return cells; }
+  if(id==="stamp") return stampBlocks(g)[0];
+  return maskCells(id, g);
+}
+function patternGridEl(id, g, cfg, cls){
+  var wrap = document.createElement("div");
+  wrap.className = cls;
+  wrap.style.setProperty("--freecell", freeCellBg(cfg));
+  wrap.style.gridTemplateColumns = "repeat(" + g + ",1fr)";
+  var disp = {};
+  displayMask(id, g).forEach(function(p){ disp[p]=1; });
+  var centre = Math.floor(g*g/2);
+  for(var i=0;i<g*g;i++){
+    var cell = document.createElement("i");
+    if(disp[i]) cell.className = "on";
+    if(g%2===1 && i===centre && (!cfg || hasFree(cfg))) cell.className = "free";
+    wrap.appendChild(cell);
+  }
+  return wrap;
+}
+function checkWin(card, calledSet, patternId, cfg){
+  var g = cfg.grid;
+  function covered(pos){ var v = card[pos]; return v===-1 || !!calledSet[v]; }
+  function missingIn(positions){ return positions.filter(function(p){ return !covered(p); }); }
+  if(patternId==="line" || patternId==="double"){
+    var lines = linesOf(g), complete = 0, best = null;
+    lines.forEach(function(L){
+      var m = missingIn(L);
+      if(m.length===0) complete++;
+      else if(!best || m.length < best.length) best = m;
+    });
+    if(patternId==="line") return { win: complete>=1, missing: complete>=1 ? [] : (best||[]) };
+    return { win: complete>=2, missing: complete>=2 ? [] : (best||[]) };
+  }
+  if(patternId==="stamp"){
+    var bestB = null;
+    stampBlocks(g).forEach(function(B){
+      var m = missingIn(B);
+      if(!bestB || m.length < bestB.length) bestB = m;
+    });
+    return { win: bestB.length===0, missing: bestB };
+  }
+  var miss = missingIn(maskCells(patternId, g));
+  return { win: miss.length===0, missing: miss };
+}
+
+/* ================= caller ================= */
+var caller = null, autoTimer = null, seniorPace = false;
+var callerView=$("callerView"), nowBall=$("nowBall"), nowSub=$("nowSub"), nowHint=$("nowHint"),
+    lastCalls=$("lastCalls"), calledBoard=$("calledBoard"), calledCount=$("calledCount"),
+    patternPic=$("patternPic"), patternSel=$("patternSel"), speedSel=$("speedSel"),
+    speechChk=$("speechChk"), reviewInput=$("reviewInput"), reviewResult=$("reviewResult"),
+    winInput=$("winInput"), winResult=$("winResult"), handoverText=$("handoverText"),
+    autoBtn=$("autoBtn"), exitBoardBtn=$("exitBoardBtn");
+
+function saveCaller(){ if(caller) store.set(LS_CALLER, JSON.stringify(caller)); }
+function resetCallerForSet(){ caller = null; stopAuto(); store.del(LS_CALLER); }
+function callerSource(){
+  if(state.set) return { code:state.set.code, cfg:state.set.cfg, pool:state.set.pool };
+  var cfg = currentConfig();
+  if(isWordGame()){
+    var items = parseList(cfg.list).items;
+    if(items.length) return { code:"FREE", cfg:cfg, pool:items };
+    return null;
+  }
+  return { code:"FREE", cfg:cfg, pool:numberPool(cfg.game) };
+}
+function initCaller(){
+  var src = callerSource();
+  if(!src) return false;
+  var saved = null;
+  try{ saved = JSON.parse(store.get(LS_CALLER) || "null"); }catch(e){}
+  if(saved && saved.code===src.code && saved.pool && saved.pool.length===src.pool.length && saved.cfg && saved.cfg.game===src.cfg.game){
+    caller = saved;
+  } else {
+    var order;
+    if(src.code!=="FREE") order = callerOrderFor(src.cfg, src.code, src.pool);
+    else { var rnd = mulberry32(hashStr("CCBINGO:FREE:" + Date.now())); order = shuffleInPlace(src.pool.map(function(_,i){return i;}), rnd); }
+    caller = { code:src.code, cfg:src.cfg, pool:src.pool, order:order, called:[],
+               pattern:"line", speed: seniorPace ? 15 : 5, speech:true };
+    saveCaller();
+  }
+  patternSel.value = caller.pattern || "line";
+  speedSel.value = String(caller.speed || 5);
+  speechChk.checked = caller.speech !== false;
+  return true;
+}
+function speak(text){
+  try{
+    if(!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.95;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function callSpeech(cfg, item){
+  if(item.num!=null && cfg.game==="numbers75") return letterOf(item.num) + " " + item.num;
+  if(item.num!=null) return String(item.num);
+  return item.clue || item.answer;
+}
+function renderCaller(){
+  if(!caller) return;
+  var cfg = caller.cfg, pool = caller.pool;
+  var calledSet = {};
+  caller.called.forEach(function(pi){ calledSet[pi]=1; });
+  /* now-calling display */
+  if(caller.called.length){
+    var item = pool[caller.called[caller.called.length-1]];
+    nowBall.textContent = callLabel(cfg, item);
+    nowSub.textContent = item.clue ? "ANSWER: " + item.answer.toUpperCase() : "";
+    nowHint.textContent = caller.called.length + " OF " + caller.order.length + " CALLED";
+  } else {
+    nowBall.textContent = "READY?";
+    nowSub.textContent = "";
+    nowHint.textContent = "TAP CALL NEXT TO START THE GAME.";
+  }
+  /* last calls */
+  lastCalls.innerHTML = "";
+  caller.called.slice(-5).reverse().forEach(function(pi){
+    var s = document.createElement("span");
+    s.className = "lc"; s.textContent = itemLabel(cfg, pool[pi]);
+    lastCalls.appendChild(s);
+  });
+  calledCount.textContent = caller.called.length + " CALLED";
+  /* called board */
+  calledBoard.innerHTML = "";
+  if(pool.length && pool[0].num!=null){
+    var board = document.createElement("div");
+    board.className = "board";
+    var rows = [];
+    if(cfg.game==="numbers75"){
+      for(var L=0; L<5; L++){
+        var rowItems=[];
+        for(var n=L*15+1; n<=L*15+15; n++) rowItems.push(n-1);
+        rows.push({ label:"BINGO".charAt(L), items:rowItems });
+      }
+    } else {
+      var per = 10;
+      for(var r0=0; r0<pool.length; r0+=per){
+        var chunk=[];
+        for(var k=r0; k<Math.min(r0+per, pool.length); k++) chunk.push(k);
+        rows.push({ label:"", items:chunk });
+      }
+    }
+    rows.forEach(function(rw){
+      var row = document.createElement("div");
+      row.className = "brow";
+      row.style.gridTemplateColumns = (rw.label ? "26px " : "") + "repeat(" + rw.items.length + ",1fr)";
+      if(rw.label){
+        var lab = document.createElement("div");
+        lab.className = "blab"; lab.textContent = rw.label;
+        row.appendChild(lab);
+      }
+      rw.items.forEach(function(pi){
+        var d = document.createElement("div");
+        d.className = "n" + (calledSet[pi] ? " on" : "");
+        d.textContent = pool[pi].num;
+        row.appendChild(d);
+      });
+      board.appendChild(row);
+    });
+    calledBoard.appendChild(board);
+  } else {
+    var chips = document.createElement("div");
+    chips.className = "board-chips";
+    pool.forEach(function(item, pi){
+      var d = document.createElement("span");
+      d.className = "n" + (calledSet[pi] ? " on" : "");
+      d.textContent = item.answer.toUpperCase();
+      chips.appendChild(d);
+    });
+    calledBoard.appendChild(chips);
+  }
+  /* pattern picture */
+  patternPic.innerHTML = "";
+  patternPic.appendChild(patternGridEl(caller.pattern, cfg.grid, cfg, "pattern-pic"));
+  /* handover record */
+  var lines = ["BINGO BONANZA — SET " + caller.code + " · PATTERN: " + patternSel.options[patternSel.selectedIndex].text,
+               "CALL ORDER SO FAR (" + caller.called.length + "):"];
+  caller.called.forEach(function(pi, k){
+    var it = pool[pi];
+    var line = (k+1) + ". " + callLabel(cfg, it);
+    if(it.clue) line += " → " + it.answer.toUpperCase();
+    lines.push(line);
+  });
+  handoverText.value = lines.join("\n");
+}
+function drawNext(){
+  if(!caller) return;
+  if(caller.called.length >= caller.order.length){
+    stopAuto();
+    nowHint.textContent = "THAT IS EVERYTHING — THE GAME IS DONE.";
+    return;
+  }
+  var idx = caller.order[caller.called.length];
+  caller.called.push(idx);
+  saveCaller(); renderCaller();
+  if(caller.speech) speak(callSpeech(caller.cfg, caller.pool[idx]));
+  if(caller.called.length >= caller.order.length) stopAuto();
+}
+function stopAuto(){
+  if(autoTimer){ clearTimeout(autoTimer); autoTimer = null; }
+  autoBtn.textContent = "AUTO-CALL ▶";
+}
+function startAuto(){
+  stopAuto();
+  autoBtn.textContent = "AUTO-CALL ❚❚";
+  var tick = function(){
+    if(!caller){ stopAuto(); return; }
+    drawNext();
+    if(caller && caller.called.length < caller.order.length){
+      autoTimer = setTimeout(tick, (caller.speed || 5) * 1000);
+    } else stopAuto();
+  };
+  autoTimer = setTimeout(tick, (caller.speed || 5) * 1000);
+}
+function openCaller(){
+  if(!initCaller()){
+    setStatusMsg("THE CALLER NEEDS A GAME — MAKE A SET FIRST, OR TYPE A WORD LIST.", true);
+    return;
+  }
+  renderCaller();
+  callerView.hidden = false;
+}
+function closeCaller(){
+  stopAuto();
+  callerView.classList.remove("bigboard");
+  exitBoardBtn.hidden = true;
+  callerView.hidden = true;
+}
+
+/* ================= setup UI sync ================= */
+function syncSetupVisibility(){
+  themeField.hidden = gameSel.value!=="theme";
+  wordBlock.hidden = !isWordGame();
+  freeWordField.hidden = freeSel.value!=="custom";
+  inkPickField.hidden = inkSel.value!=="custom";
+  freeSel.disabled = gridSel.value==="4";
+}
+function updateListStatus(){
+  if(!isWordGame()){ listStatus.textContent=""; listStatus.classList.remove("warn"); return; }
+  var cfg = currentConfig();
+  var parsed = parseList(cfg.list);
+  var g = cfg.grid, need = g*g - (hasFree(cfg)?1:0);
+  var base = parsed.items.length + " UNIQUE ITEMS";
+  if(parsed.dups) base += " · " + parsed.dups + " DUPLICATE" + (parsed.dups>1 ? "S" : "") + " TAKEN OUT";
+  base += " · A " + g + " × " + g + " CARD NEEDS " + need;
+  if(parsed.items.length < need){
+    listStatus.textContent = "ONLY " + parsed.items.length + " UNIQUE ITEMS — A " + g + " × " + g + " CARD NEEDS " + need + ". ADD MORE ITEMS OR PICK A SMALLER GRID.";
+    listStatus.classList.add("warn");
+    return;
+  }
+  var maxU = binomCap(parsed.items.length, need, 1000000);
+  if(maxU < cfg.cards){
+    listStatus.textContent = base + " · THIS LIST CAN MAKE ABOUT " + maxU + " UNIQUE CARDS — FEWER THAN THE " + cfg.cards + " ASKED FOR.";
+    listStatus.classList.add("warn");
+  } else {
+    listStatus.textContent = base + " · ENOUGH FOR " + (maxU>=1000000 ? "500+" : maxU) + " UNIQUE CARDS.";
+    listStatus.classList.remove("warn");
+  }
+}
+function fillTheme(){
+  listInput.value = THEMES[themeSel.value] || "";
+  updateListStatus();
+}
+function applySeniorPreset(){
+  gameSel.value = "senior30";
+  gridSel.value = "3";
+  freeSel.value = "free";
+  styleSel.value = "largeprint";
+  perPageSel.value = "1";
+  seniorPace = true;
+  syncSetupVisibility(); updateListStatus(); saveSetup();
+  setStatusMsg("SENIOR SESSION IS SET — 1–30 NUMBERS, 9 NUMBERS A CARD, LARGE PRINT, ONE CARD A PAGE, SLOW CALLER. TAP MAKE MY SET.", false);
+}
+
+/* ================= events ================= */
+$("makeBtn").addEventListener("click", function(){ seniorPace = seniorPace && gameSel.value==="senior30"; makeSet(""); });
+$("rebuildBtn").addEventListener("click", function(){
+  var code = cleanCode($("codeInput").value);
+  if(code.length < 4){ setStatusMsg("TYPE THE SET CODE FIRST — IT IS ON EVERY CARD.", true); return; }
+  makeSet(code, "SET " + code + " REBUILT — SAME CODE, SAME SET-UP, SAME CARDS.");
+});
+$("reprintBtn").addEventListener("click", function(){
+  var code = cleanCode($("codeInput").value) || (state.set ? state.set.code : "");
+  var n = parseInt($("reprintInput").value, 10);
+  if(!code){ setStatusMsg("TYPE THE SET CODE FIRST.", true); return; }
+  if(!n || n<1){ setStatusMsg("TYPE THE CARD NUMBER TO REPRINT.", true); return; }
+  var cfg = currentConfig();
+  var dealt = dealSet(cfg, code);
+  if(dealt.error){ setStatusMsg(dealt.error, true); return; }
+  if(n > dealt.cards.length){ setStatusMsg("SET " + code + " ONLY HAS " + dealt.cards.length + " CARDS WITH THIS SET-UP.", true); return; }
+  var keep = state.set;
+  state.set = { code:code, cfg:cfg, pool:dealt.pool, cards:dealt.cards };
+  buildPrint(n);
+  state.set = keep;
+  window.print();
+});
+$("printBtn").addEventListener("click", function(){
+  if(!state.set){ setStatusMsg("MAKE A SET FIRST — THEN PRINT IT.", true); return; }
+  buildPrint();
+  window.print();
+});
+$("viewCardBtn").addEventListener("click", function(){
+  showOneCard(parseInt($("viewCardInput").value,10) || 0);
+});
+$("seniorBtn").addEventListener("click", applySeniorPreset);
+$("callerBtn").addEventListener("click", openCaller);
+$("callerBack").addEventListener("click", closeCaller);
+$("callNextBtn").addEventListener("click", drawNext);
+$("repeatBtn").addEventListener("click", function(){
+  if(!caller || !caller.called.length) return;
+  renderCaller();
+  if(caller.speech) speak(callSpeech(caller.cfg, caller.pool[caller.called[caller.called.length-1]]));
+});
+$("undoBtn").addEventListener("click", function(){
+  if(!caller || !caller.called.length) return;
+  stopAuto();
+  caller.called.pop();
+  saveCaller(); renderCaller();
+});
+autoBtn.addEventListener("click", function(){
+  if(autoTimer) stopAuto(); else startAuto();
+});
+speedSel.addEventListener("change", function(){
+  if(!caller) return;
+  caller.speed = parseInt(speedSel.value,10) || 5;
+  saveCaller();
+  if(autoTimer) startAuto();
+});
+patternSel.addEventListener("change", function(){
+  if(!caller) return;
+  caller.pattern = patternSel.value;
+  winResult.textContent = "";
+  saveCaller(); renderCaller();
+});
+speechChk.addEventListener("change", function(){
+  if(!caller) return;
+  caller.speech = speechChk.checked;
+  saveCaller();
+});
+$("reviewBtn").addEventListener("click", function(){
+  if(!caller){ return; }
+  var raw = (reviewInput.value||"").trim();
+  if(!raw){ reviewResult.textContent = "TYPE A NUMBER OR WORD FIRST."; reviewResult.className="tool-result"; return; }
+  var cfg = caller.cfg, pool = caller.pool, idx = -1;
+  if(pool.length && pool[0].num!=null){
+    var m = raw.toUpperCase().replace(/[^0-9]/g,"");
+    var num = parseInt(m,10);
+    if(!isNaN(num)) idx = num - 1;
+    if(idx<0 || idx>=pool.length || pool[idx].num !== num) idx = -1;
+  } else {
+    var up = raw.toUpperCase();
+    for(var i=0;i<pool.length;i++){ if(pool[i].answer.toUpperCase()===up){ idx=i; break; } }
+  }
+  if(idx<0){ reviewResult.textContent = "“" + raw.toUpperCase() + "” IS NOT IN THIS GAME."; reviewResult.className="tool-result no"; return; }
+  var pos = caller.called.indexOf(idx);
+  if(pos>=0){
+    reviewResult.textContent = itemLabel(cfg, pool[idx]) + " — CALLED, #" + (pos+1) + " OF " + caller.called.length + ".";
+    reviewResult.className = "tool-result win";
+  } else {
+    reviewResult.textContent = itemLabel(cfg, pool[idx]) + " — NOT CALLED YET.";
+    reviewResult.className = "tool-result no";
+  }
+});
+$("winBtn").addEventListener("click", function(){
+  if(!state.set || !caller || caller.code !== state.set.code){
+    winResult.textContent = "MAKE THIS SET FIRST — WIN-CHECK READS THE PRINTED CARDS.";
+    winResult.className = "tool-result no";
+    return;
+  }
+  var n = parseInt(winInput.value,10);
+  var s = state.set;
+  if(!n || n<1 || n>s.cards.length){
+    winResult.textContent = "THERE IS NO CARD " + (n||"?") + " IN THIS SET.";
+    winResult.className = "tool-result no";
+    return;
+  }
+  var calledSet = {};
+  caller.called.forEach(function(pi){ calledSet[pi]=1; });
+  var res = checkWin(s.cards[n-1], calledSet, caller.pattern, s.cfg);
+  var patName = patternSel.options[patternSel.selectedIndex].text;
+  if(res.win){
+    winResult.textContent = "CARD " + n + " — WINNER! ✓ " + patName + " COMPLETE.";
+    winResult.className = "tool-result win";
+  } else {
+    var missing = res.missing.map(function(pos){
+      var v = s.cards[n-1][pos];
+      return v===-1 ? "FREE" : itemLabel(s.cfg, s.pool[v]);
+    });
+    winResult.textContent = "CARD " + n + " — NOT YET. " + res.missing.length + " TO GO: " + missing.join(", ") + ".";
+    winResult.className = "tool-result no";
+  }
+});
+$("copyBtn").addEventListener("click", function(){
+  handoverText.select();
+  var done = false;
+  try{ done = document.execCommand("copy"); }catch(e){}
+  if(!done && navigator.clipboard){ navigator.clipboard.writeText(handoverText.value); done = true; }
+  $("copyBtn").textContent = done ? "COPIED ✓" : "COPY THE RECORD";
+  setTimeout(function(){ $("copyBtn").textContent = "COPY THE RECORD"; }, 1600);
+});
+$("newGameBtn").addEventListener("click", function(){
+  if(!caller) return;
+  stopAuto();
+  var rnd = mulberry32(hashStr("CCBINGO:NEW:" + Date.now()));
+  caller.order = shuffleInPlace(caller.pool.map(function(_,i){return i;}), rnd);
+  caller.called = [];
+  saveCaller(); renderCaller();
+});
+$("bigBoardBtn").addEventListener("click", function(){
+  callerView.classList.add("bigboard");
+  exitBoardBtn.hidden = false;
+  callerView.scrollTop = 0;
+});
+exitBoardBtn.addEventListener("click", function(){
+  callerView.classList.remove("bigboard");
+  exitBoardBtn.hidden = true;
+});
+window.addEventListener("beforeprint", function(){
+  if(state.set && !$("printArea").children.length) buildPrint();
+});
+
+/* setup autosave wiring */
+var saveT = null;
+function queueSave(){ clearTimeout(saveT); saveT = setTimeout(saveSetup, 250); }
+[gameSel, themeSel, gridSel, freeSel, styleSel, perPageSel, paperSel].forEach(function(el){
+  el.addEventListener("change", function(){
+    if(el===gameSel && gameSel.value==="theme") fillTheme();
+    if(el===themeSel) fillTheme();
+    if(el===paperSel) applyPageStyle();
+    syncSetupVisibility(); updateListStatus(); queueSave();
+  });
+});
+[titleInput, freeWordInput, cardsInput].forEach(function(el){
+  el.addEventListener("input", function(){ syncSetupVisibility(); updateListStatus(); queueSave(); });
+});
+listInput.addEventListener("input", function(){ updateListStatus(); queueSave(); });
+inkSel.addEventListener("change", function(){ syncSetupVisibility(); queueSave(); });
+inkPicker.addEventListener("input", queueSave);
+laminateChk.addEventListener("change", queueSave);
+
+/* ================= restore ================= */
+function applyConfig(cfg){
+  if(!cfg) return;
+  if(cfg.game) gameSel.value = cfg.game;
+  if(cfg.theme) themeSel.value = cfg.theme;
+  if(cfg.grid) gridSel.value = String(cfg.grid);
+  if(cfg.free) freeSel.value = cfg.free;
+  if(cfg.freeWord) freeWordInput.value = cfg.freeWord;
+  if(cfg.cards) cardsInput.value = cfg.cards;
+  if(cfg.title) titleInput.value = cfg.title;
+  if(typeof cfg.list === "string") listInput.value = cfg.list;
+  if(cfg.ink && cfg.ink!=="black"){ inkSel.value="custom"; inkPicker.value = cfg.ink; }
+  if(cfg.style) styleSel.value = cfg.style;
+  if(cfg.perPage) perPageSel.value = String(cfg.perPage);
+  if(cfg.paper) paperSel.value = cfg.paper;
+  laminateChk.checked = !!cfg.laminate;
+  seniorPace = !!cfg.seniorPace;
+}
+(function init(){
+  var savedSetup = null, savedSet = null;
+  try{ savedSetup = JSON.parse(store.get(LS_SETUP) || "null"); }catch(e){}
+  try{ savedSet = JSON.parse(store.get(LS_SET) || "null"); }catch(e){}
+  if(savedSetup) applyConfig(savedSetup);
+  if(gameSel.value==="theme" && !listInput.value) fillTheme();
+  syncSetupVisibility(); updateListStatus(); applyPageStyle();
+  if(savedSet && savedSet.cards && savedSet.cards.length){
+    state.set = savedSet;
+    setCodeBig.textContent = savedSet.code.split("").join(" ");
+    setStatusMsg("YOUR LAST SET (CODE " + savedSet.code + ") IS BACK — " + savedSet.cards.length + " CARDS, READY TO PRINT OR CALL.", false);
+    renderPreview();
+  }
+})();
+
+/* ================= QA drive + self-tests =================
+   ?game=&theme=&grid=&cards=&title=&style=&perpage=&paper=&ink=&
+   laminate=1&list=<urlencoded>&code=XXXXXX&deal=1&print=1&
+   view=caller&calls=N&test=1 — with no parameters the page behaves
+   exactly as a customer's page. */
+window.BINGO = { dealSet:dealSet, parseList:parseList, checkWin:checkWin, makeSet:makeSet,
+                 buildPrint:buildPrint, getState:function(){ return state; }, getCaller:function(){ return caller; } };
+(function qaDrive(){
+  var q = new URLSearchParams(location.search);
+  if(!q.toString()) return;
+  if(q.get("game")) gameSel.value = q.get("game");
+  if(q.get("theme")) themeSel.value = q.get("theme");
+  if(gameSel.value==="theme" && !q.get("list")) fillTheme();
+  if(q.get("grid")) gridSel.value = q.get("grid");
+  if(q.get("cards")) cardsInput.value = q.get("cards");
+  if(q.get("title")) titleInput.value = q.get("title");
+  if(q.get("style")) styleSel.value = q.get("style");
+  if(q.get("perpage")) perPageSel.value = q.get("perpage");
+  if(q.get("paper")) paperSel.value = q.get("paper");
+  if(q.get("ink")){ var iv = q.get("ink").replace(/^#?/, "#"); inkSel.value="custom"; inkPicker.value = iv; }
+  if(q.get("laminate")==="1") laminateChk.checked = true;
+  if(q.get("list")!=null) listInput.value = q.get("list");
+  syncSetupVisibility(); updateListStatus(); applyPageStyle();
+  var code = cleanCode(q.get("code") || "");
+  if(q.get("deal")==="1" || q.get("print")==="1" || q.get("view")==="caller"){
+    makeSet(code || "QA7TEST".slice(0,6));
+  }
+  if(q.get("print")==="1") buildPrint(parseInt(q.get("onlycard")||"0",10) || undefined);
+  if(q.get("view")==="caller"){
+    openCaller();
+    if(caller){ caller.speech = false; }
+    var calls = parseInt(q.get("calls")||"0",10);
+    for(var i=0;i<calls;i++) drawNext();
+    if(q.get("pattern") && caller){ caller.pattern = q.get("pattern"); patternSel.value = caller.pattern; saveCaller(); renderCaller(); }
+    if(q.get("big")==="1"){ callerView.classList.add("bigboard"); exitBoardBtn.hidden = false; }
+  }
+  if(q.get("test")==="1") runTests();
+})();
+
+function runTests(){
+  var out = [];
+  function T(name, cond, detail){ out.push((cond ? "PASS" : "FAIL") + " " + name + (detail ? " — " + detail : "")); }
+  function baseCfg(over){
+    var c = { game:"numbers75", theme:"classroom", grid:5, free:"free", freeWord:"FREE",
+              cards:30, title:"TEST", ink:"black", style:"classic", perPage:2,
+              paper:"letter", laminate:false, list:"" };
+    for(var k in over) c[k] = over[k];
+    return c;
+  }
+  /* 1 — classic 75-ball structure + uniqueness */
+  var d1 = dealSet(baseCfg({}), "TEST1A");
+  var sigs = {}, uniq = true;
+  d1.cards.forEach(function(cd){ var s = cd.join(","); if(sigs[s]) uniq = false; sigs[s] = 1; });
+  T("75-ball deals 30 cards, all verified unique", uniq && d1.cards.length===30);
+  var colOk = true, freeOk = true;
+  d1.cards.forEach(function(cd){
+    for(var col=0; col<5; col++) for(var row=0; row<5; row++){
+      var v = cd[row*5+col];
+      if(v===-1){ if(!(row===2 && col===2)) freeOk = false; continue; }
+      var num = d1.pool[v].num;
+      if(num < col*15+1 || num > col*15+15) colOk = false;
+    }
+    if(cd[12] !== -1) freeOk = false;
+  });
+  T("75-ball column ranges respected, centre FREE", colOk && freeOk);
+  /* 2 — set code reproducibility */
+  var d2 = dealSet(baseCfg({}), "TEST1A");
+  T("same code rebuilds identical card 1 + card 15",
+    JSON.stringify(d1.cards[0])===JSON.stringify(d2.cards[0]) && JSON.stringify(d1.cards[14])===JSON.stringify(d2.cards[14]));
+  var d3 = dealSet(baseCfg({}), "TEST1B");
+  T("different code deals a different set", JSON.stringify(d1.cards[0])!==JSON.stringify(d3.cards[0]));
+  /* 3 — list parsing: clue, math, emoji, dedupe */
+  var p = parseList("7 + 5 = 12\nA PET THAT PURRS | CAT\n🎄 TREE\nCAT\nDOG");
+  T("clue | answer parse", p.items.length===4 && p.items[1].clue==="A PET THAT PURRS" && p.items[1].answer==="CAT");
+  T("math clue = answer parse", p.items[0].clue==="7 + 5" && p.items[0].answer==="12");
+  T("emoji entry splits picture + word", !!p.items[2].emoji && p.items[2].word==="TREE");
+  T("duplicate lines counted + removed", p.dups===1);
+  var pTab = parseList("ONE\tTWO\tTHREE");
+  T("spreadsheet tab paste splits into items", pTab.items.length===3);
+  /* 4 — honest refusal on a too-small pool */
+  var dS = dealSet(baseCfg({ game:"words", list:"A\nB\nC\nD\nE\nF\nG\nH\nI\nJ" }), "TEST2");
+  T("too-small pool refused with an honest message", !!dS.error, dS.error || "");
+  /* 5 — shortfall cap is honest, never padded */
+  var list25 = []; for(var i=1;i<=25;i++) list25.push("W"+i);
+  var dCap = dealSet(baseCfg({ game:"words", list:list25.join("\n"), cards:30 }), "TEST4");
+  T("set caps at the true unique maximum (25) and flags it", !dCap.error && dCap.capped && dCap.cards.length===25,
+    "cards=" + (dCap.cards ? dCap.cards.length : 0));
+  /* 6 — balanced dealing on word sets */
+  var list30 = []; for(var j=1;j<=30;j++) list30.push("WORD"+j);
+  var dW = dealSet(baseCfg({ game:"words", list:list30.join("\n"), cards:100 }), "TEST3");
+  var counts = new Array(30).fill(0), wSigs = {}, wUniq = true;
+  dW.cards.forEach(function(cd){
+    var s = cd.join(","); if(wSigs[s]) wUniq = false; wSigs[s] = 1;
+    cd.forEach(function(v){ if(v>=0) counts[v]++; });
+  });
+  var spread = Math.max.apply(null, counts) - Math.min.apply(null, counts);
+  T("100 word cards all unique", wUniq && dW.cards.length===100);
+  T("balanced dealing — item spread across 100 cards <= 3", spread <= 3, "spread=" + spread);
+  /* 7 — win-check patterns on a known card */
+  var cfgW = baseCfg({ game:"words", list:list30.join("\n") });
+  var card0 = dW.cards[0], none = {}, all = {};
+  card0.forEach(function(v){ if(v>=0) all[v]=1; });
+  T("blackout wins when every item is called", checkWin(card0, all, "blackout", cfgW).win === true);
+  T("nothing called = no win", checkWin(card0, none, "blackout", cfgW).win === false);
+  var row0 = {};
+  for(var cix=0; cix<5; cix++){ var rv = card0[cix]; if(rv>=0) row0[rv]=1; }
+  T("one line wins on a full row", checkWin(card0, row0, "line", cfgW).win === true);
+  var corn = {};
+  [0,4,20,24].forEach(function(pos){ var cv = card0[pos]; if(cv>=0) corn[cv]=1; });
+  T("four corners wins on the corners", checkWin(card0, corn, "corners", cfgW).win === true);
+  T("four corners does not win on a row", checkWin(card0, row0, "corners", cfgW).win === false);
+  /* 8 — code shape */
+  T("set codes are 6 chars from the safe alphabet", /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/.test(newSetCode()));
+  /* 9 — senior preset lands the right set-up */
+  applySeniorPreset();
+  var sc = currentConfig();
+  T("senior preset = 1–30, 3×3, large print, 1 per page",
+    sc.game==="senior30" && sc.grid===3 && sc.style==="largeprint" && sc.perPage===1);
+  var pre = document.createElement("pre");
+  pre.id = "testResults";
+  pre.textContent = out.join("\n");
+  document.body.appendChild(pre);
+  document.title = "TESTS " + out.filter(function(x){ return x.indexOf("PASS")===0; }).length + "/" + out.length + " PASS";
+}
+
+})();
+</script>
+</body>
+</html>

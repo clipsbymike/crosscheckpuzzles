@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Bingo Bonanza — Bingo Card Generator | CrossCheck Puzzles</title>
+<meta name="description" content="Bingo Bonanza makes bingo card sets where every card is different and checked — pattern games, a caller with a big TV board, set codes that reprint one lost card, word and clue bingo, up to 500 cards in one print-ready PDF. No watermark, ever.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --ink:#173a5e; --gold:#ffc93c; --gold-lip:#e3a008;
+    --display:'Fredoka','Fredoka Fallback',ui-rounded,system-ui,sans-serif;
+    --app-height:100vh;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Fredoka','Fredoka Fallback','Arial Black',sans-serif;
+    background:#5b21b6; overflow:hidden;
+  }
+  .stage {
+    position:fixed; inset:0; height:100vh; height:var(--app-height,100vh);
+    overflow:hidden; container-type:size; background:#5b21b6;
+  }
+  .art { position:absolute; inset:0; display:block; }
+  .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
+
+  /* BACK — red, top-left (same box as Create/Play) */
+  .back {
+    position:absolute; top:1.42%; left:3.08%; z-index:30;
+    display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
+    font-family:inherit; font-weight:700; letter-spacing:1px; text-transform:uppercase;
+    font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    color:#fff6df; background:rgba(160,25,18,.75);
+    border:3px solid #111; border-width:.4cqh; border-radius:999px;
+    padding:0 1cqw; width:36cqw; height:5.4cqh;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  /* v9 (Mike's order, 2027-01-01): ACCOUNT is a signature-green
+     #22a355 GLASS pill — the matched pair to BACK: same size box,
+     same glass family (translucent fill, #111 border, hard shadow),
+     label centred. Was v8's plain translucent-dark pill. */
+  .account {
+    position:absolute; top:1.42%; right:3.08%; z-index:30;
+    font-family:inherit; font-weight:700; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:1px; text-transform:uppercase;
+    color:#fff6df; background:rgba(34,163,85,.8); border:3px solid #111; border-width:.4cqh;
+    border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
+  }
+  .pagetitle {
+    position:absolute; top:5.4%; left:50%; transform:translateX(-50%); z-index:15;
+    width:90.26cqw; height:auto; display:block; pointer-events:none;
+  }
+
+  /* ---------- the sell stack — a SALES page for Bingo Bonanza.
+     Bottom-anchored, sized from frame height (cqh) and CENTRED
+     (v3 — Mike's order, 2027-01-01: no face pair on this page, so
+     the stack sits dead centre with equal margins both sides). --- */
+  .sell {
+    position:absolute; left:50%; transform:translateX(-50%); bottom:3.4%; z-index:20;
+    /* v10 (Mike's order, 2027-01-01): the stack gap IS the ruler —
+       the FREE DEMO -> BUY gap inside .btnrow (1.1cqh). Every gap
+       between stack elements uses this one rhythm, symmetrical all
+       the way down (was .72cqh in v9 and earlier). */
+    width:73.5cqw; display:flex; flex-direction:column; gap:1.1cqh;
+  }
+
+  /* Two claims (v9 — Mike's order, 2027-01-01): the pitch PANEL IS
+     GONE entirely — the locked hall picture shows through where it
+     stood. Its only survivors are these two claims, placed ABOVE
+     the marquee sign.
+     v10 (Mike's order, 2027-01-01): the GLASS IS GONE too — no pill,
+     no translucent fill, no shine, no backdrop behind the letters.
+     The claims are PLAIN SOLID LETTERS with a real BLACK OUTLINE
+     (the outline mechanism itself is specified at the .claim rule —
+     v11 replaced v10's stroke-plus-shadow-ring recipe there, for
+     the measured reason recorded in that comment; v10's soft drop
+     shadow under the letters is gone with the ring — the outline
+     alone separates the letters from the photograph). Nothing fancy.
+     v11 (Mike's order, 2027-01-01): the fill changes from v10's
+     electric yellow to WHITE #ffffff — "No yellow. Make it white."
+     The black outline STAYS, same plain-letter treatment. Mike's
+     bar for this version: a nice clean finish — crisp letter edges
+     at high zoom, no fuzz, no bleed, no ragged halo (zoom-verified
+     in qa-bingo-v11-zoom-claims.png, see the v11 ledger).
+     v10 placement: the claims sit RIGHT above the marquee — the
+     claims -> marquee gap is the stack's own gap (the ruler, see
+     .sell), with NO extra bottom margin (v9 carried 5.7cqh here to
+     float the claims mid-band; that float is gone). */
+  .claims {
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+    gap:.8cqh;
+  }
+  /* claim 1 breaks at its dash — the two-line treatment the panel
+     headline always had (the space rides at the end of line 1, so
+     the claim's text is character-for-character the ordered line) */
+  .claim .cl1 { display:block; }
+  .claim {
+    max-width:100%;
+    font-weight:700; text-transform:uppercase; letter-spacing:.5px; line-height:1.15;
+    font-size:13px; font-size:3.9cqw; font-size:1.62cqh;
+    color:#111;
+    /* v11 outline recipe, settled by pixel-level zoom measurement
+       on this page (Mike's clean-finish bar): at this letter size
+       this browser paints -webkit-text-stroke FAR heavier than its
+       nominal width and text-shadow rings paint through the glyph
+       — measured outcomes: the v10 stroke+ring recipe renders the
+       letters BLACK with a white rim (the exact inversion of the
+       order; the same failure the v10 ledger chased as "the stroke
+       ate the fill"), a .10cqh stroke alone still blacks the
+       strokes out, and only a hairline .07cqh stroke survives —
+       too thin to call an outline. So the outline is built as TWO
+       LAYERS instead: the claim's own text is a fat black glyph
+       (fill + stroke both #111 — its stroke eating its own fill is
+       the point), and the ::after overlay below re-prints the same
+       text (data-text) in plain solid WHITE on top, centred in the
+       black glyph, leaving a uniform real black outline on every
+       side. No shadow, no ring, nothing to invert. Pixel-probed
+       before adoption: white coverage matches plain white text,
+       outline uniform. Zoom proof: qa-bingo-v11-zoom-claims.png.
+       v12 (Mike's order, 2027-01-01): ONE change only — the outline
+       goes BOLDER. "Put a bold outline around every letter… just a
+       black bolder line around the wording." Same two-layer recipe,
+       no other property touched: the black glyph's stroke thickens
+       from .17cqh to .30cqh, so the visible outline (the stroke's
+       outward half, the part the white overlay does not cover)
+       grows from ≈.65px to ≈1.15px at 430×769 — measured on the
+       page and zoom-probed before adoption (qa-bingo-v12-ledger.md;
+       zoom proof: qa-bingo-v12-zoom-claims.png). White fill, wording,
+       position and spacing are exactly v11's. */
+    -webkit-text-stroke:.30cqh #111;
+    position:relative;
+  }
+  .claim::after {
+    content:attr(data-text);
+    position:absolute; inset:0; pointer-events:none;
+    color:#fff; -webkit-text-stroke:0px transparent;
+    font:inherit; letter-spacing:inherit; line-height:inherit;
+    text-transform:uppercase; text-align:center; white-space:pre-line;
+  }
+  /* the overlay re-prints claim 1 from its data-text with a forced
+     line break; the real lines must never wrap or the two layers
+     would drift apart (they fit on their lines at every size —
+     measured in the v11 QA pass) */
+  .claim .cl1 { white-space:nowrap; }
+
+  /* Flipping bar (v4 — Mike's design, 2027-01-01): ONE full-width bar
+     that flips DOWN through every game the generator makes — mini
+     visual on the LEFT, game name on the RIGHT, a new colour on every
+     flip, every entry the same bar size. The bar moves; the PAGE
+     never scrolls (site law).
+     v6 (Mike's order, 2027-01-01): chip + name CENTRED as one group
+     inside the bar — equal air on both sides of the group on every
+     entry (symmetric horizontal padding + justify-content).
+     v7 (Mike's order, 2027-01-01): the bar is a MARQUEE SIGN, not a
+     button — squared sign corners, a chunky dark FRAME with a cream
+     pinstripe inside it, RECESSED into the page (inset shadows, no
+     raised drop shadow), and the glossy button shine is GONE. No
+     caption, no text on the frame. Same footprint, same flip, same
+     colours, same centred group as v6; the frame lives inside the
+     footprint (vertical padding trimmed .4cqh so the mini chip
+     keeps its clearance). */
+  .flipbar {
+    position:relative; width:100%; height:12.6cqh;
+    perspective:60cqh;
+  }
+  .fslide {
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    gap:2.2cqh; padding:.8cqh 2.4cqh;
+    border:4px solid #111; border-width:.85cqh; border-radius:1.6cqh;
+    box-shadow:inset 0 0 0 .3cqh rgba(255,246,223,.85),
+               inset 0 .7cqh 1.5cqh rgba(0,0,0,.45),
+               inset 0 -.6cqh 1.2cqh rgba(0,0,0,.38);
+    overflow:hidden;
+    transform-origin:top center;
+    color:#ffffff; text-transform:uppercase;
+  }
+  .fslide.show { display:flex; }
+  .fslide.enter { animation:flipDown .55s cubic-bezier(.3,.7,.4,1) both; z-index:2; }
+  @keyframes flipDown { from { transform:rotateX(-88deg); } to { transform:rotateX(0deg); } }
+  body.no-motion .fslide.enter { animation:none; }
+  /* the twelve pill colours — one per game, white text on every one */
+  .fc1  { background:linear-gradient(180deg,#9d5cff 0%,#7c3aed 55%,#5b21b6 100%); }
+  .fc2  { background:linear-gradient(180deg,#5aa2ff 0%,#2563eb 55%,#1e40af 100%); }
+  .fc3  { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); }
+  .fc4  { background:linear-gradient(180deg,#ff8ac2 0%,#ec4899 55%,#be185d 100%); }
+  .fc5  { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); }
+  .fc6  { background:linear-gradient(180deg,#4ade80 0%,#22a355 55%,#15803d 100%); }
+  .fc7  { background:linear-gradient(180deg,#ff6b5e 0%,#e5322d 55%,#b91c1c 100%); }
+  .fc8  { background:linear-gradient(180deg,#f0abfc 0%,#d946ef 55%,#a21caf 100%); }
+  .fc9  { background:linear-gradient(180deg,#fcd34d 0%,#f59e0b 55%,#b45309 100%); }
+  .fc10 { background:linear-gradient(180deg,#38e1ff 0%,#0ea5e9 55%,#0369a1 100%); }
+  .fc11 { background:linear-gradient(180deg,#5b6b82 0%,#2f3a4a 55%,#141a24 100%); }
+  .fc12 { background:linear-gradient(180deg,#4a7dd4 0%,#2456a6 55%,#173a5e 100%); }
+  /* the mini visual chip — a little cream card riding on the pill */
+  .fviz {
+    flex:0 0 auto; position:relative; z-index:1; overflow:hidden;
+    background:#fff6df; border:3px solid #111; border-radius:1.6cqh;
+    box-shadow:0 .3cqh 0 #111; height:9.2cqh; min-width:9.2cqh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:.4cqh .7cqh;
+  }
+  .fviz.dark { background:#173a5e; }
+  .fname {
+    position:relative; z-index:1; font-weight:700; letter-spacing:.5px;
+    line-height:1.05; text-shadow:2px 2px 0 #111;
+    font-size:20px; font-size:3.1cqh;
+  }
+  /* mini grids inside the chip (art carried over from the v2/v3 tiles) */
+  .fmini {
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(5,minmax(0,1fr));
+    width:7.2cqh; aspect-ratio:1; background:#fff; border:2px solid #111; overflow:hidden;
+  }
+  .fmini i { border-right:1px solid rgba(17,17,17,.55); border-bottom:1px solid rgba(17,17,17,.55); display:flex; align-items:center; justify-content:center; font-style:normal; overflow:hidden; min-width:0; min-height:0; }
+  .fmini .lit { background:#ff7a1a; }
+  .fmini .litp { background:#7c3aed; }
+  .fmini .free { background:#ffd21f; }
+  /* v7 cell centring (Mike's catch, 2027-01-01): with line-height:1
+     the mini cells' words/numbers rode the TOP of their cells (the
+     text line box sits high in its flex cell; measured 1.9px of
+     pooled space below vs above at phone size). Each text class now
+     carries the line-height that centres its content in the cell —
+     tuned per class by DOM measurement against the cell content
+     box: num 1.6, word 1.2, uk 1.2, sym 1.9, senior 1 (already
+     centred — its big glyphs fill the cell). Each value is the
+     minimax pick across the three QA sizes (430x769, 390x844,
+     1920x1080). Residual imbalance is subpixel snapping only:
+     <=0.6px at 430x769, <=1.2px at 390x844, <=1.4px at 1920x1080
+     (worst cell: Senior at wide, 18.4px glyphs in 25.9px cells).
+     Pattern minis have no text; their fill IS the cell. */
+  .fmini.num i { font-weight:700; color:#173a5e; font-size:.9cqh; line-height:1.6; }
+  .fmini.word { width:7.5cqh; }
+  .fmini.word i { font-weight:700; color:#173a5e; font-size:.5cqh; line-height:1.2; }
+  .fmini.sym i { font-size:1.3cqh; line-height:1.9; }
+  .fmini.uk { grid-template-columns:repeat(9,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); width:10.4cqh; height:5.4cqh; aspect-ratio:auto; }
+  .fmini.uk i { font-weight:700; color:#173a5e; font-size:.8cqh; line-height:1.2; }
+  .fmini.senior { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); }
+  .fmini.senior i { font-weight:700; color:#173a5e; font-size:1.7cqh; line-height:1; }
+  .fhead {
+    display:grid; grid-template-columns:repeat(5,1fr); width:7.2cqh; text-align:center;
+    font-weight:700; color:#7c3aed; line-height:1.1; font-size:.95cqh;
+  }
+  /* clue chip: caller bubble over the big answer */
+  .fbubble {
+    background:#fff; border:2px solid #111; border-radius:999px; font-weight:700; color:#173a5e;
+    padding:.14cqh 1cqh; line-height:1.15; white-space:nowrap; font-size:1.45cqh;
+  }
+  .fanswer { margin-top:.35cqh; font-weight:700; color:#7c3aed; line-height:1; font-size:3.3cqh; }
+  /* big-board caller chip */
+  .fbigcall { font-weight:700; line-height:1; color:#ffd21f; text-shadow:2px 2px 0 #111; font-size:3.7cqh; }
+  .fballs { display:flex; gap:.5cqh; margin-top:.55cqh; }
+  .fballs b {
+    width:2.15cqh; height:2.15cqh; border-radius:50%; background:#fff6df; color:#173a5e;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:1.05cqh;
+  }
+  .fballs b.hot { background:#ff7a1a; color:#fff; }
+
+  /* The plans ruling for this page (Mike, 2027-01-01): NO plan cards,
+     NO plan price buttons — one quiet line only, no dollar figures.
+     v9 (Mike's order, 2027-01-01): the line leaves the stack and
+     becomes a VERTICAL strip — black backing, cream letters, the
+     guarantee pill's family treatment (same black #111, same 2px
+     border, same cream #fff6df).
+     v10 (Mike's order, 2027-01-01): the strip moves to the LEFT side
+     of the screen (same 1.6cqw inset it had on the right) and is
+     anchored by its BOTTOM: bottom:3.4% is the .sell stack's own
+     bottom offset, so the tag's bottom edge lines up with the
+     guarantee pill's bottom edge and the tag extends UP from there.
+     v11 CORRECTION (Mike, 2027-01-01): v10's gloss of his order was
+     wrong — he never wanted a rotated line a reader tilts their head
+     to read. His order: each letter UPRIGHT, readable with the head
+     straight, stacked one under the next, spelling DOWNWARDS, the A
+     of ALREADY at the very top. That is vertical-rl WITH
+     text-orientation:upright (v10 shipped plain vertical-rl, which
+     rotates the whole line — the miss this version fixes). Because
+     upright stacked letters take more vertical room than one rotated
+     line, the strip is as tall as the text needs; its bottom stays
+     anchored on the guarantee's line.
+     v11 fit note: at v10's letter pitch the upright stack ran
+     ~527px tall at phone size and its top corner overlapped the
+     title poster's box (682px² at 430x769, measured). The letters
+     keep v10's size; the PITCH is tightened instead (letter-spacing
+     1.5px -> .2px, end padding 2.4cqh -> 2cqh), which pulls the
+     strip's top clear of the title at every size while the bottom
+     stays on the guarantee's line (0.00px, measured). */
+  .sideinc {
+    position:absolute; left:1.6cqw; bottom:3.4%; z-index:25;
+    writing-mode:vertical-rl; text-orientation:upright;
+    background:#111; color:#fff6df;
+    border:2px solid #111; border-radius:999px;
+    box-shadow:0 3px 0 rgba(17,17,17,.55);
+    font-weight:600; letter-spacing:.2px; text-transform:uppercase; white-space:nowrap; line-height:1;
+    font-size:11px; font-size:3.1cqw; font-size:1.4cqh;
+    padding:2cqh 1.05cqh;
+  }
+
+  /* Buttons — FREE DEMO + BUY stacked full-width at the exact Create-door
+     spec (Mike's ruling, 2027-01-01: sale buttons match the other pages) */
+  .btnrow { display:flex; flex-direction:column; gap:1.1cqh; }
+  .pillbtn {
+    height:7.1cqh; display:flex; align-items:center; justify-content:center; text-align:center;
+    text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    box-shadow:0 .71cqh 0 #111;
+    font-family:inherit; font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1;
+    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
+    color:#ffffff; text-shadow:2px 2px 0 #111; white-space:nowrap;
+    padding:0 2cqw;
+  }
+  .pillbtn::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  .pillbtn.demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); }
+  .pillbtn.buy  { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); }
+
+  /* Launch-list line (mirrors the generator's data-buy .soon behaviour) */
+  .soon {
+    align-self:center; max-width:100%;
+    text-align:center; text-transform:uppercase; font-weight:600; letter-spacing:1px;
+    /* v8: GUARANTEE TREATMENT (Mike's order, 2027-01-01) — cream
+       letters on a black pill, the .guarantee style below: same
+       black #111, same 2px border, same cream #fff6df. (v10 note:
+       the guarantee pill's own letters went site green; THIS line
+       keeps its cream — unchanged.) Was
+       v7's gold text on the bare background. The locked line is
+       longer now and wraps INSIDE the pill, centred — so no
+       nowrap here (unlike .guarantee). Pill padding is .55cqh
+       (guarantee: .7cqh) and line-height 1.08 so the taller stack
+       stays inside the one locked screen (see .included note). */
+    background:#111; color:#fff6df;
+    border:2px solid #111; border-radius:999px;
+    padding:.55cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
+    line-height:1.08;
+    font-size:11px; font-size:3.3cqw; font-size:1.5cqh;
+  }
+  .soon.ping { animation:soonPing .45s ease; }
+  @keyframes soonPing { 0%{transform:scale(1)} 40%{transform:scale(1.04)} 100%{transform:scale(1)} }
+
+  /* Guarantee — v10 (Mike's order, 2027-01-01): the pill was
+     UNFROZEN for exactly one change — its letters go SITE GREEN
+     #22a355 within the black. The pill stays black with its border/
+     shadow family, wording and position unchanged. (The under-Buy
+     line above keeps its cream — only this pill's letters moved.) */
+  .guarantee {
+    align-self:center; background:#111; color:#22a355;
+    border:2px solid #111; border-radius:999px;
+    padding:.7cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
+    font-weight:600; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; line-height:1;
+    font-size:11px; font-size:3.3cqw; font-size:1.55cqh;
+  }
+
+  /* ---------- wider than a phone: chrome sized from frame height ---------- */
+  @media (min-aspect-ratio: 660/1000) {
+    .back, .account { width:19cqh; }
+  }
+  /* v9 carried a tall-narrow rule here growing the claims' bottom
+     margin (8.2cqh) so the claims floated evenly mid-band. v10
+     removes it: the claims hug the marquee at EVERY size — no
+     claims margin anywhere; the stack gap (the ruler) is the only
+     spacing between claims and marquee. */
+  /* ---------- landscape: the sell stack centres ---------- */
+  @media (min-aspect-ratio: 1101/1000) {
+    .pagetitle { top:5.5%; width:min(46%,720px); }
+    .sell {
+      right:auto; left:50%; transform:translateX(-50%);
+      width:118cqh; max-width:90cqw; bottom:4%;
+    }
+    .btnrow { gap:1.4cqh; }
+    /* v10: in landscape the ruler is the landscape demo -> buy gap
+       (1.4cqh), so the stack gap follows it; the claims carry no
+       margin (v9's 2.5cqh float is gone). The side tag's bottom
+       follows the stack's landscape bottom offset (4%), keeping
+       its bottom edge on the guarantee's line. */
+    .sell { gap:1.4cqh; }
+    .sideinc { bottom:4%; }
+    .pillbtn { font-size:3.35cqh; letter-spacing:1px; }
+    .back, .account { white-space:nowrap; }
+  }
+  /* narrow landscape only: cap the stack, still dead centre (v3) */
+  @media (min-aspect-ratio: 1101/1000) and (max-aspect-ratio: 71/50) {
+    .sell { width:112cqh; max-width:84cqw; }
+  }
+
+  /* ---------- account window (visual-only until checkout opens) ---------- */
+  .acct-overlay{
+    position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
+    background:rgba(10,25,45,.55); padding:18px;
+  }
+  .acct-overlay[hidden]{display:none;}
+  .acct-card{
+    background:#fff; color:var(--ink); border-radius:22px; width:min(94vw,380px);
+    max-height:calc(var(--app-height,100vh) - 36px); overflow:auto;
+    padding:18px; display:flex; flex-direction:column; gap:11px;
+    box-shadow:0 10px 0 rgba(0,0,0,.25); text-transform:uppercase;
+    font-family:'Fredoka','Fredoka Fallback',sans-serif;
+  }
+  .acct-head{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-family:var(--display); font-weight:600; font-size:22px;}
+  .acct-close{
+    border:0; border-radius:999px; width:40px; height:40px; flex:0 0 auto;
+    background:#d92b1f; color:#fff; font-size:22px; font-weight:900; line-height:1;
+    box-shadow:0 3px 0 #8f1a12; cursor:pointer;
+  }
+  .acct-note{font-weight:700; font-size:13.5px; line-height:1.35;}
+  .acct-form{display:flex; flex-direction:column; gap:9px;}
+  .acct-form label{font-weight:900; font-size:12.5px; display:flex; flex-direction:column; gap:4px;}
+  .acct-form input{
+    font:inherit; font-size:16px; font-weight:700; color:var(--ink);
+    border:3px solid rgba(23,58,94,.25); border-radius:12px; padding:9px 11px; background:#fff;
+    text-transform:none;
+  }
+  .acct-submit{
+    border:0; border-radius:999px; min-height:48px; font-weight:900; font-size:15px;
+    background:var(--gold); color:var(--ink); box-shadow:0 4px 0 var(--gold-lip);
+    text-transform:uppercase; letter-spacing:.05em; cursor:pointer;
+  }
+  .acct-submit:active{transform:translateY(3px); box-shadow:0 1px 0 var(--gold-lip);}
+  .acct-soon{font-weight:800; font-size:12.5px; line-height:1.4; background:#eef4fb; border-radius:12px; padding:9px 12px;}
+  .acct-soon.pulse{animation:soonPulse .45s ease;}
+  @keyframes soonPulse{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  .acct-motion{display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:900; font-size:12.5px; border-top:2px dashed rgba(23,58,94,.15); padding-top:10px;}
+  .acct-motion-btn{
+    border:0; border-radius:999px; min-height:40px; padding:6px 18px;
+    background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
+  }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- Production wiring: the locked Palace art (Mike's pick, concept #12)
+       ships as the seven-band set bingo-palace*.webp/.avif, selected with
+       the same picture/media ladder as little-letters.html and
+       book-doctor.html. Page content is bingo-v13, unchanged. -->
+  <div class="art"><picture>
+    <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="bingo-palace.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="bingo-palace-ptab.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 71/50)" srcset="bingo-palace-l43.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 33/20)" srcset="bingo-palace-l32.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 2/1)" srcset="bingo-palace-w169.avif">
+    <source type="image/avif" media="(max-aspect-ratio: 131/50)" srcset="bingo-palace-w219.avif">
+    <source type="image/avif" srcset="bingo-palace-swide.avif">
+    <source type="image/webp" media="(max-aspect-ratio: 659/1000)" srcset="bingo-palace.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 11/10)" srcset="bingo-palace-ptab.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 71/50)" srcset="bingo-palace-l43.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 33/20)" srcset="bingo-palace-l32.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 2/1)" srcset="bingo-palace-w169.webp">
+    <source type="image/webp" media="(max-aspect-ratio: 131/50)" srcset="bingo-palace-w219.webp">
+    <img src="bingo-palace-swide.webp" alt="" fetchpriority="high">
+  </picture></div>
+
+  <a class="back" href="create.html" aria-label="Back">Back</a>
+  <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
+
+  <img class="pagetitle" src="bingo-title.webp" alt="Bingo Bonanza">
+
+  <div class="sell">
+    <div class="claims">
+      <span class="claim" data-text="EVERY CARD DIFFERENT —&#10;EVERY CARD CHECKED"><span class="cl1">EVERY CARD DIFFERENT — </span><span class="cl1">EVERY CARD CHECKED</span></span>
+      <span class="claim" data-text="NO WATERMARK. EVER.">NO WATERMARK. EVER.</span>
+    </div>
+
+    <div class="flipbar" id="flipBar" aria-hidden="true">
+      <div class="fslide fc1 show">
+        <span class="fviz"><span class="fhead"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></span><span class="fmini num"><i>7</i><i>22</i><i>41</i><i>53</i><i>68</i><i>3</i><i>19</i><i>36</i><i>50</i><i>74</i><i>11</i><i>27</i><i class="free">★</i><i>47</i><i>62</i><i>5</i><i>16</i><i>33</i><i>58</i><i>70</i><i>14</i><i>29</i><i>44</i><i>52</i><i>65</i></span></span>
+        <span class="fname">Number Bingo 75</span>
+      </div>
+      <div class="fslide fc2">
+        <span class="fviz"><span class="fmini uk"><i>4</i><i></i><i>27</i><i></i><i>45</i><i></i><i>63</i><i></i><i>81</i><i></i><i>18</i><i></i><i>39</i><i></i><i>52</i><i></i><i>74</i><i>89</i><i>7</i><i></i><i>22</i><i></i><i>48</i><i>59</i><i></i><i></i><i>90</i></span></span>
+        <span class="fname">Number Bingo 90</span>
+      </div>
+      <div class="fslide fc3">
+        <span class="fviz"><span class="fmini senior"><i>7</i><i>22</i><i>15</i><i>3</i><i class="free">★</i><i>28</i><i>19</i><i>9</i><i>25</i></span></span>
+        <span class="fname">Senior 1–30</span>
+      </div>
+      <div class="fslide fc4">
+        <span class="fviz"><span class="fmini word"><i>Cat</i><i>Sun</i><i>Bus</i><i>Egg</i><i>Hat</i><i>Dog</i><i>Pig</i><i>Cup</i><i>Bee</i><i>Fox</i><i>Cow</i><i>Ant</i><i class="free">★</i><i>Jam</i><i>Web</i><i>Hen</i><i>Owl</i><i>Key</i><i>Map</i><i>Nut</i><i>Bat</i><i>Pie</i><i>Sky</i><i>Toy</i><i>Zip</i></span></span>
+        <span class="fname">Word Bingo</span>
+      </div>
+      <div class="fslide fc5">
+        <span class="fviz"><span class="fbubble">7 + 5 = ?</span><span class="fanswer">12</span></span>
+        <span class="fname">Clue Bingo</span>
+      </div>
+      <div class="fslide fc6">
+        <span class="fviz"><span class="fmini sym"><i style="color:#e5322d">★</i><i style="color:#ec4899">♥</i><i style="color:#2563eb">●</i><i style="color:#f59e0b">◆</i><i style="color:#22a355">▲</i><i style="color:#7c3aed">♥</i><i style="color:#e85f00">●</i><i style="color:#0ea5e9">★</i><i style="color:#e5322d">▲</i><i style="color:#ec4899">◆</i><i style="color:#f59e0b">●</i><i style="color:#22a355">◆</i><i style="color:#ffd21f">★</i><i style="color:#e85f00">♥</i><i style="color:#7c3aed">●</i><i style="color:#0ea5e9">▲</i><i style="color:#22a355">★</i><i style="color:#e5322d">◆</i><i style="color:#2563eb">♥</i><i style="color:#ec4899">●</i><i style="color:#0ea5e9">◆</i><i style="color:#f59e0b">▲</i><i style="color:#22a355">♥</i><i style="color:#e5322d">●</i><i style="color:#7c3aed">★</i></span></span>
+        <span class="fname">Theme Bingo</span>
+      </div>
+      <div class="fslide fc7">
+        <span class="fviz"><span class="fmini"><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i></span></span>
+        <span class="fname">Four Corners</span>
+      </div>
+      <div class="fslide fc8">
+        <span class="fviz"><span class="fmini"><i></i><i></i><i></i><i class="litp"></i><i class="litp"></i><i></i><i></i><i></i><i class="litp"></i><i class="litp"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="fname">Postage Stamp</span>
+      </div>
+      <div class="fslide fc9">
+        <span class="fviz"><span class="fmini"><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i></i><i class="lit"></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i><i></i><i class="lit"></i><i></i><i class="lit"></i><i></i><i></i><i></i><i class="lit"></i></span></span>
+        <span class="fname">Pattern X</span>
+      </div>
+      <div class="fslide fc10">
+        <span class="fviz"><span class="fmini"><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i></i><i></i><i></i><i class="litp"></i><i class="litp"></i><i></i><i></i><i></i><i class="litp"></i><i class="litp"></i><i></i><i></i><i></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i><i class="litp"></i></span></span>
+        <span class="fname">Picture Frame</span>
+      </div>
+      <div class="fslide fc11">
+        <span class="fviz"><span class="fmini"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></span></span>
+        <span class="fname">Blackout</span>
+      </div>
+      <div class="fslide fc12">
+        <span class="fviz dark"><span class="fbigcall">B 7</span><span class="fballs"><b>3</b><b>22</b><b class="hot">7</b><b>41</b><b>58</b></span></span>
+        <span class="fname">Big-Board Caller</span>
+      </div>
+    </div>
+
+    <div class="btnrow">
+      <a class="pillbtn demo" href="bingo-generator.html">Free Demo</a>
+      <button class="pillbtn buy" type="button" data-buy>Buy — $7.99</button>
+    </div>
+    <p class="soon" id="buySoon">UNLOCKS ONE GAME · UNLIMITED VARIATIONS · YOURS TO KEEP · NO SUBSCRIPTION</p>
+
+    <div class="guarantee">30-Day Money-Back Guarantee</div>
+  </div>
+
+  <div class="sideinc">ALREADY INCLUDED IN MAKER AND BUNDLE</div>
+
+</div>
+
+<script>
+  /* Shell height from the visual viewport (layout research §3). */
+  (function(){
+    function fit(){
+      var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', h + 'px');
+    }
+    window.addEventListener('resize', fit);
+    if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
+    fit();
+  })();
+
+  /* Account window — the same visual-only window the rest of the site
+     opens (accounts open with checkout; submitting never attempts a
+     login and never takes a payment). */
+  (function(){
+    var acctBtn = document.getElementById("btnAccount");
+    if(!acctBtn) return;
+    var overlay = document.createElement("div");
+    overlay.className = "acct-overlay";
+    overlay.id = "acctOverlay";
+    overlay.hidden = true;
+    overlay.innerHTML =
+      '<div class="acct-card" role="dialog" aria-modal="true" aria-labelledby="acctTitle">' +
+        '<div class="acct-head"><span id="acctTitle">Your account</span>' +
+        '<button type="button" class="acct-close" id="acctClose" aria-label="Close account window">×</button></div>' +
+        '<p class="acct-note">One account, both doors — play and make.</p>' +
+        '<form class="acct-form" id="acctForm" novalidate>' +
+          '<label>Email<input type="email" id="acctEmail" autocomplete="email" placeholder="you@example.com"></label>' +
+          '<label>Password<input type="password" id="acctPass" autocomplete="current-password" placeholder="Your password"></label>' +
+          '<button type="submit" class="acct-submit">Sign in</button>' +
+        '</form>' +
+        '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
+        '<div class="acct-motion"><span>Animations</span>' +
+        '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+      '</div>';
+    document.body.appendChild(overlay);
+
+    var motionBtn = overlay.querySelector("#motionBtn");
+    function paintMotion(){
+      var off = document.body.classList.contains("no-motion");
+      motionBtn.textContent = off ? "Off" : "On";
+      motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    }
+    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    paintMotion();
+    motionBtn.addEventListener("click", function(){
+      document.body.classList.toggle("no-motion");
+      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      paintMotion();
+    });
+
+    function openAcct(){
+      overlay.hidden = false;
+      var em = overlay.querySelector("#acctEmail");
+      if(em) em.focus({preventScroll:true});
+    }
+    function closeAcct(){ overlay.hidden = true; acctBtn.focus({preventScroll:true}); }
+    acctBtn.addEventListener("click", openAcct);
+    overlay.querySelector("#acctClose").addEventListener("click", closeAcct);
+    overlay.addEventListener("click", function(e){ if(e.target === overlay) closeAcct(); });
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !overlay.hidden) closeAcct(); });
+    overlay.querySelector("#acctForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var soon = overlay.querySelector("#acctSoon");
+      soon.textContent = "Accounts open with checkout — sign-in starts then. No payment is taken today.";
+      soon.classList.remove("pulse"); void soon.offsetWidth; soon.classList.add("pulse");
+    });
+  })();
+
+  /* Flipping pill bar (v4): cycles the twelve generator game types,
+     one at a time, flip-down every ~2.5s. Pauses on hover/touch, and
+     parks on entry 1 whenever Animations are off (body.no-motion). */
+  (function(){
+    var bar = document.getElementById("flipBar");
+    if(!bar) return;
+    var slides = bar.querySelectorAll(".fslide");
+    if(slides.length < 2) return;
+    var idx = 0, paused = false;
+    function advance(){
+      if(document.body.classList.contains("no-motion")){
+        if(idx !== 0){
+          slides[idx].classList.remove("show","enter");
+          idx = 0;
+          slides[0].classList.add("show");
+        }
+        return;
+      }
+      if(paused) return;
+      var prev = slides[idx];
+      idx = (idx + 1) % slides.length;
+      var next = slides[idx];
+      next.classList.add("show","enter");
+      setTimeout(function(){
+        prev.classList.remove("show");
+        next.classList.remove("enter");
+      }, 600);
+    }
+    setInterval(advance, 2500);
+    bar.addEventListener("mouseenter", function(){ paused = true; });
+    bar.addEventListener("mouseleave", function(){ paused = false; });
+    bar.addEventListener("touchstart", function(){ paused = true; }, {passive:true});
+    bar.addEventListener("touchend", function(){ paused = false; });
+  })();
+
+  /* BUY is visual-only until checkout opens: it pulses the launch-list
+     line, exactly like the generator page's data-buy buttons. */
+  document.querySelectorAll("[data-buy]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var s = document.getElementById("buySoon"); if(!s) return;
+      s.textContent = "Checkout opens soon \u2014 no card needed to join the list.";
+      s.classList.remove("ping"); void s.offsetWidth; s.classList.add("ping");
+    });
+  });
+</script>
+</body>
+</html>
