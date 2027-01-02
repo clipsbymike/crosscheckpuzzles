@@ -25,7 +25,10 @@
   .art { position:absolute; inset:0; display:block; }
   .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
 
-  /* BACK — red, top-left (ruling: rgb(160,25,18) @ alpha .75, mismatch accepted) */
+  /* BACK — red glass pill, "BACK" only, NO arrow, top-left;
+     ACCOUNT — signature green #22a355 glass pill, top-right.
+     Matched pair, same-size boxes, labels centred both axes.
+     Copied from the Bingo Bonanza page model (Mike 2027-01-01). */
   .back {
     position:absolute; top:1.42%; left:3.08%; z-index:30;
     display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
@@ -38,11 +41,11 @@
   }
   .account {
     position:absolute; top:1.42%; right:3.08%; z-index:30;
-    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
-    letter-spacing:2px; text-transform:uppercase;
-    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    font-family:inherit; font-weight:700; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:1px; text-transform:uppercase;
+    color:#fff6df; background:rgba(34,163,85,.8); border:3px solid #111; border-width:.4cqh;
     border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
-    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
   }
   .pagetitle {
     position:absolute; top:8.4%; left:50%; transform:translateX(-50%); z-index:15;
@@ -81,8 +84,8 @@
   .gtile::after { content:''; position:absolute; left:8%; top:9%; width:38%; height:30%; background:rgba(255,255,255,.28); border-radius:50%; }
   /* Bottom row: FREE DEMO + SEE PLANS */
   .btnrow {
-    position:absolute; bottom:2.1%; left:25cqw; right:4%; z-index:20;
-    display:flex; gap:2.6cqw;
+    position:absolute; bottom:2.1%; left:4%; right:4%; z-index:20;
+    display:flex; gap:1.1cqh;
   }
   .btnrow a {
     flex:1; display:block; text-align:center; text-decoration:none; cursor:pointer;
@@ -95,28 +98,9 @@
   .demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
   .seeplans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:20px; font-size:5.13cqw; font-size:2.85cqh; }
 
-  /* Crystal + Loofie face pair — bottom-left, same as the landing
-     (every page gets them: Mike's ruling, 2027-01-01) */
-  .faces {
-    position:absolute; left:3.08%; bottom:3.4%; z-index:30;
-    display:flex; flex-direction:column; gap:10px; gap:2.56cqw; gap:1.3cqh;
-  }
-  .face {
-    width:48px; height:48px; width:12.31cqw; height:12.31cqw;
-    max-width:84px; max-height:84px;
-    border-radius:50%; overflow:hidden; cursor:pointer;
-    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
-    background:#fff6df; padding:0; font-family:inherit;
-  }
-  .face.off { border-color:#d92b1f; }
-  .face img { width:100%; height:100%; object-fit:cover; display:block; }
-  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
-  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
-
   /* ---------- wider than a phone: chrome sized from frame height ---------- */
   @media (min-aspect-ratio: 660/1000) {
     .back, .account { width:19cqh; }
-    .face { width:6.6cqh; height:6.6cqh; }
   }
   /* ---------- landscape: the stack centres on the open floor ---------- */
   @media (min-aspect-ratio: 1101/1000) {
@@ -126,15 +110,8 @@
     .gtile { height:6cqh; }
     .gtile.long { font-size:2.12cqh; }
     .back, .account { white-space:nowrap; }
-    .btnrow { left:25cqw; }
-    .face { width:6.6cqh; height:6.6cqh; }
     .btnrow { left:50%; right:auto; transform:translateX(-50%); width:118cqh; gap:1.4cqh; }
   }
-  /* narrow landscape only: nudge the centred row right so it clears the face pair */
-  @media (min-aspect-ratio: 1101/1000) and (max-aspect-ratio: 71/50) {
-    .btnrow { transform:translateX(calc(-50% + 3.5cqw));
-  }
-
   /* ---------- account window (visual-only until checkout opens) ---------- */
   .acct-overlay{
     position:fixed; inset:0; z-index:60; display:flex; align-items:center; justify-content:center;
@@ -182,6 +159,20 @@
 </head>
 <body>
 <div class="stage" id="stage">
+  <!-- PREVIEW ONLY — the Bingo Bonanza page model applied to the
+       Play hub WITH FIT JUDGEMENT (Mike's sweep principle,
+       2027-01-01): what fits a hub page carries over (model chrome,
+       the one gap rhythm, centring); the sales furniture does not
+       (no claims, no flipping sign, no demo/buy, no side tag, no
+       guarantee, no plan prices — Pocket prices live on
+       play-plans.html).
+       STRIP EDIT (Mike, 2027-01-01): the Crystal + Loofie face
+       buttons are REMOVED — no face buttons on anything built
+       moving forward. Their Animations / Sound toggle function
+       lives on in the ACCOUNT window. With the faces gone, the
+       bottom door row centres on the page.
+       Art/title/fonts are the production files, referenced
+       by relative path. Nothing here is deployed. -->
   <div class="art"><picture>
     <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="play-arcade.avif">
     <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="play-arcade-ptab.avif">
@@ -199,7 +190,7 @@
     <img src="play-arcade-swide.webp" alt="" fetchpriority="high">
   </picture></div>
 
-  <a class="back" href="index.html" aria-label="Back">&larr; Back</a>
+  <a class="back" href="index.html" aria-label="Back">Back</a>
   <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
 
   <img class="pagetitle" src="play-title.webp" alt="Play">
@@ -225,27 +216,9 @@
     <a class="demo" href="play-demo.html">Free Demo</a>
     <a class="seeplans" href="play-plans.html">See Plans</a>
   </div>
-  <div class="faces">
-    <button class="face crystal" id="faceCrystal" type="button" aria-label="Crystal and Loofie animations on or off" aria-pressed="false"><img src="landing-face-crystal.webp" alt=""></button>
-    <button class="face loofie" id="faceLoofie" type="button" aria-label="Sound on or off" aria-pressed="false"><img src="landing-face-loofie.webp" alt=""></button>
-  </div>
 </div>
 
-<script src="config.js">  /* Face toggles — green ring = on, red ring = off, no words (landing design). */
-  (function(){
-    [["faceCrystal","cc-hosts"],["faceLoofie","cc-sound"]].forEach(function(pair){
-      var btn = document.getElementById(pair[0]);
-      if(!btn) return;
-      try{ if(sessionStorage.getItem(pair[1]) === "off"){ btn.classList.add("off"); btn.setAttribute("aria-pressed","true"); } }catch(e){}
-      btn.addEventListener("click", function(){
-        var off = btn.classList.toggle("off");
-        btn.setAttribute("aria-pressed", off ? "true" : "false");
-        try{ sessionStorage.setItem(pair[1], off ? "off" : "on"); }catch(e){}
-      });
-    });
-  })();
-
-  /* Account window — the same visual-only window the rest of the site
+<script src="config.js">  /* Account window — the same visual-only window the rest of the site
      opens (accounts open with checkout; submitting never attempts a
      login and never takes a payment). */
   (function(){
@@ -268,21 +241,47 @@
         '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
         '<div class="acct-motion"><span>Animations</span>' +
         '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+        '<div class="acct-motion"><span>Sound</span>' +
+        '<button type="button" class="acct-motion-btn" id="soundBtn" aria-pressed="false">On</button></div>' +
       '</div>';
     document.body.appendChild(overlay);
 
+    /* Toggles — the Animations / Sound switches that used to be the
+       Crystal + Loofie face buttons live here now (strip edit, Mike
+       2027-01-01). Animations follows the model pages' account-window
+       pattern (cc-motion + body.no-motion) and also writes cc-hosts,
+       the key the Crystal face used; Sound writes cc-sound, the key
+       the Loofie face used — so the keys follow the function. */
     var motionBtn = overlay.querySelector("#motionBtn");
     function paintMotion(){
       var off = document.body.classList.contains("no-motion");
       motionBtn.textContent = off ? "Off" : "On";
       motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
     }
-    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    try{ if(sessionStorage.getItem("cc-motion") === "off" || sessionStorage.getItem("cc-hosts") === "off") document.body.classList.add("no-motion"); }catch(e){}
     paintMotion();
     motionBtn.addEventListener("click", function(){
       document.body.classList.toggle("no-motion");
-      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      var off = document.body.classList.contains("no-motion");
+      try{
+        sessionStorage.setItem("cc-motion", off ? "off" : "on");
+        sessionStorage.setItem("cc-hosts", off ? "off" : "on");
+      }catch(e){}
       paintMotion();
+    });
+
+    var soundBtn = overlay.querySelector("#soundBtn");
+    var soundOff = false;
+    try{ soundOff = sessionStorage.getItem("cc-sound") === "off"; }catch(e){}
+    function paintSound(){
+      soundBtn.textContent = soundOff ? "Off" : "On";
+      soundBtn.setAttribute("aria-pressed", soundOff ? "true" : "false");
+    }
+    paintSound();
+    soundBtn.addEventListener("click", function(){
+      soundOff = !soundOff;
+      try{ sessionStorage.setItem("cc-sound", soundOff ? "off" : "on"); }catch(e){}
+      paintSound();
     });
 
     function openAcct(){
@@ -354,21 +353,47 @@
         '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
         '<div class="acct-motion"><span>Animations</span>' +
         '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+        '<div class="acct-motion"><span>Sound</span>' +
+        '<button type="button" class="acct-motion-btn" id="soundBtn" aria-pressed="false">On</button></div>' +
       '</div>';
     document.body.appendChild(overlay);
 
+    /* Toggles — the Animations / Sound switches that used to be the
+       Crystal + Loofie face buttons live here now (strip edit, Mike
+       2027-01-01). Animations follows the model pages' account-window
+       pattern (cc-motion + body.no-motion) and also writes cc-hosts,
+       the key the Crystal face used; Sound writes cc-sound, the key
+       the Loofie face used — so the keys follow the function. */
     var motionBtn = overlay.querySelector("#motionBtn");
     function paintMotion(){
       var off = document.body.classList.contains("no-motion");
       motionBtn.textContent = off ? "Off" : "On";
       motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
     }
-    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    try{ if(sessionStorage.getItem("cc-motion") === "off" || sessionStorage.getItem("cc-hosts") === "off") document.body.classList.add("no-motion"); }catch(e){}
     paintMotion();
     motionBtn.addEventListener("click", function(){
       document.body.classList.toggle("no-motion");
-      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      var off = document.body.classList.contains("no-motion");
+      try{
+        sessionStorage.setItem("cc-motion", off ? "off" : "on");
+        sessionStorage.setItem("cc-hosts", off ? "off" : "on");
+      }catch(e){}
       paintMotion();
+    });
+
+    var soundBtn = overlay.querySelector("#soundBtn");
+    var soundOff = false;
+    try{ soundOff = sessionStorage.getItem("cc-sound") === "off"; }catch(e){}
+    function paintSound(){
+      soundBtn.textContent = soundOff ? "Off" : "On";
+      soundBtn.setAttribute("aria-pressed", soundOff ? "true" : "false");
+    }
+    paintSound();
+    soundBtn.addEventListener("click", function(){
+      soundOff = !soundOff;
+      try{ sessionStorage.setItem("cc-sound", soundOff ? "off" : "on"); }catch(e){}
+      paintSound();
     });
 
     function openAcct(){
