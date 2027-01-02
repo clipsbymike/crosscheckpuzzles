@@ -1848,10 +1848,14 @@ body::before{
   color-mix(in srgb, #b81d68 90%, transparent) 88%,
   color-mix(in srgb, #9d1457 92%, transparent) 100%);}
 
-/* Bingo's colour world is RED (approved picture + 19:28 refinement):
-   stage tint, accents and the create-chooser section follow the
-   bright-red tile, superseding the old royal-purple identity. */
-.stage-bingo{--acc:#e5322d; --acc-dark:#b31e1a; --acc-deep:#7e130f;
+/* Bingo Red belongs to the LEGACY bingo-card-maker.html ONLY
+   (reconciled 2027-01-01 for the Bingo Bonanza launch): Bingo's
+   room colour is royal purple #7c3aed — the shared .stage-bingo
+   rules above carry it. The red re-theme that used to sit on the
+   shared class is scoped to .stage-bingo-legacy, which only the
+   legacy page carries, so that page keeps its red world exactly
+   as before and nothing else Bingo-branded wears the red. */
+.stage-bingo-legacy{--acc:#e5322d; --acc-dark:#b31e1a; --acc-deep:#7e130f;
   background:linear-gradient(180deg,
   color-mix(in srgb, #f2706a 84%, transparent) 0%,
   color-mix(in srgb, #e5322d 86%, transparent) 46%,
@@ -1900,7 +1904,7 @@ body:has(.stage-doctor)::before{
   background-image:linear-gradient(180deg, rgba(23,52,122,.52) 0%, rgba(18,40,96,.70) 55%, rgba(12,26,66,.86) 100%), var(--bgimg, none);}
 body:has(.stage-kids)::before{
   background-image:linear-gradient(180deg, rgba(122,16,66,.52) 0%, rgba(96,11,52,.70) 55%, rgba(66,7,36,.86) 100%), var(--bgimg, none);}
-body:has(.stage-bingo)::before{
+body:has(.stage-bingo-legacy)::before{
   background-image:linear-gradient(180deg, rgba(126,19,15,.52) 0%, rgba(102,14,11,.70) 55%, rgba(70,9,8,.86) 100%), var(--bgimg, none);}
 body:has(.stage-create):has(.gen-page)::before{
   background-image:linear-gradient(180deg, rgba(122,52,4,.52) 0%, rgba(96,40,2,.70) 55%, rgba(66,27,1,.86) 100%), var(--bgimg, none);}
@@ -1953,8 +1957,8 @@ body:has(.contact-wrap)::before{
   color-mix(in srgb, #e84393 85%, transparent) 46%,
   color-mix(in srgb, #b81d68 89%, transparent) 88%,
   color-mix(in srgb, #9d1457 91%, transparent) 100%);}
-/* --- BINGO: Bingo Red wash matches the red stage above --- */
-.stage-bingo{
+/* --- BINGO (legacy page only): Bingo Red wash --- */
+.stage-bingo-legacy{
   background:linear-gradient(180deg,
   color-mix(in srgb, #f2706a 82%, transparent) 0%,
   color-mix(in srgb, #e5322d 85%, transparent) 46%,
@@ -2132,14 +2136,14 @@ body::before{
 body:has(.stage-play)::before{background-image:linear-gradient(180deg, rgba(6,52,66,.24) 0%, rgba(5,40,54,.38) 55%, rgba(3,28,40,.56) 100%), var(--bgimg, none);}
 body:has(.stage-doctor)::before{background-image:linear-gradient(180deg, rgba(23,52,122,.24) 0%, rgba(18,40,96,.38) 55%, rgba(12,26,66,.56) 100%), var(--bgimg, none);}
 body:has(.stage-kids)::before{background-image:linear-gradient(180deg, rgba(122,16,66,.24) 0%, rgba(96,11,52,.38) 55%, rgba(66,7,36,.56) 100%), var(--bgimg, none);}
-body:has(.stage-bingo)::before{background-image:linear-gradient(180deg, rgba(126,19,15,.24) 0%, rgba(102,14,11,.38) 55%, rgba(70,9,8,.56) 100%), var(--bgimg, none);}
+body:has(.stage-bingo-legacy)::before{background-image:linear-gradient(180deg, rgba(126,19,15,.24) 0%, rgba(102,14,11,.38) 55%, rgba(70,9,8,.56) 100%), var(--bgimg, none);}
 body:has(.stage-create):has(.gen-page)::before{background-image:linear-gradient(180deg, rgba(122,52,4,.24) 0%, rgba(96,40,2,.38) 55%, rgba(66,27,1,.56) 100%), var(--bgimg, none);}
 body:has(.stage-create):has(.gen-list)::before{background-image:linear-gradient(180deg, rgba(6,84,50,.26) 0%, rgba(4,66,39,.40) 55%, rgba(3,44,26,.58) 100%), var(--bgimg, none);}
 body:has(.contact-wrap)::before{background-image:linear-gradient(180deg, rgba(146,79,36,.22) 0%, rgba(116,60,26,.36) 55%, rgba(80,40,17,.55) 100%), var(--bgimg, none);}
 .stage-play{background:linear-gradient(180deg, rgba(27,138,153,.20) 0%, rgba(13,90,112,.26) 46%, rgba(5,42,64,.38) 100%);}
 .stage-doctor{background:linear-gradient(180deg, rgba(110,168,255,.20) 0%, rgba(37,99,235,.26) 46%, rgba(30,58,138,.38) 100%);}
 .stage-kids{background:linear-gradient(180deg, rgba(247,111,177,.20) 0%, rgba(232,67,147,.26) 46%, rgba(157,20,87,.38) 100%);}
-.stage-bingo{background:linear-gradient(180deg, rgba(242,112,106,.20) 0%, rgba(229,50,45,.26) 46%, rgba(126,19,15,.38) 100%);}
+.stage-bingo-legacy{background:linear-gradient(180deg, rgba(242,112,106,.20) 0%, rgba(229,50,45,.26) 46%, rgba(126,19,15,.38) 100%);}
 .stage-create:has(.gen-page){background:linear-gradient(180deg, rgba(255,138,60,.20) 0%, rgba(230,94,0,.26) 46%, rgba(122,52,4,.38) 100%);}
 .stage-create:has(.gen-list){background:linear-gradient(180deg, rgba(46,160,90,.20) 0%, rgba(20,110,60,.26) 46%, rgba(10,60,34,.38) 100%);}
 .stage-launch{background:linear-gradient(180deg, rgba(123,83,196,.16) 0%, rgba(71,43,122,.22) 55%, rgba(42,26,74,.34) 100%);}
