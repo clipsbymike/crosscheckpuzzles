@@ -36,52 +36,55 @@
   @media (min-aspect-ratio: 660/1000) and (max-aspect-ratio: 11/10) {
     .art img { object-position:50% 30%; }
   }
+  /* ---------- ACCOUNT — the model chrome (Bingo Bonanza v9+, copied
+     exactly): signature-green #22a355 GLASS pill, #111 border, hard
+     shadow, label centred both axes. Was the landing's old plain
+     translucent-dark pill. No BACK on this page — it is the home
+     page (deliberate exclusion, Mike's fit principle). ---------- */
   .account {
     position:absolute; top:1.42%; right:3.08%; z-index:30;
-    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59vw; font-size:3.59cqw;
-    letter-spacing:2px; text-transform:uppercase;
-    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
-    border-radius:999px; padding:7px 16px 8px; cursor:pointer;
-    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+    font-family:inherit; font-weight:700; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:1px; text-transform:uppercase;
+    color:#fff6df; background:rgba(34,163,85,.8); border:3px solid #111; border-width:.4cqh;
+    border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
   }
+  /* Title: LOCKED graphic at its locked display size (live values
+     kept verbatim); placement unchanged in portrait. */
   .title {
     position:absolute; top:5.21%; left:50%; transform:translateX(-50%); z-index:10;
     width:90.26%;
   }
   .title picture { display:block; }
   .title img { width:100%; display:block; }
+  /* ---------- the two doors, in the model family: the Create page's
+     door spec (glossy style 4 — shine, .47cqh black border, hard
+     shadow, white text filling the pill), CENTRED on one even gap
+     rhythm (1.5cqh, the Create doors' gap). Was a right-anchored
+     stack with its own 2.84cqh gap. Names, colour identities and
+     hrefs EXACTLY as live. ---------- */
   .stack {
-    position:absolute; top:auto; bottom:20.10%; right:0; width:67.18%; z-index:20;
-    padding:0 3.59% 0 3.08%;
-    display:flex; flex-direction:column; gap:24px; gap:2.84vh; gap:2.84cqh;
+    position:absolute; top:auto; bottom:20.10%; left:50%; transform:translateX(-50%); z-index:20;
+    width:86cqw;
+    display:flex; flex-direction:column; gap:1.5cqh;
   }
   .stack a {
-    display:block; text-align:center; text-decoration:none;
-    font-family:inherit; cursor:pointer; width:100%;
-    font-weight:700; letter-spacing:1px; text-transform:uppercase;
-    border:4px solid #111; border-width:1.03vw; border-width:1.03cqw; border-width:.47cqh; border-radius:999px;
-    padding:16px 0; padding:4.10vw 0; padding:4.10cqw 0; padding:1.90cqh 0;
-    position:relative; overflow:hidden; color:#fff; text-shadow:2px 2px 0 #111; text-shadow:.28cqh .28cqh 0 #111;
-    box-shadow:0 6px 0 #111; box-shadow:0 1.54vw 0 #111; box-shadow:0 1.54cqw 0 #111;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    height:7.1cqh; text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    box-shadow:0 .71cqh 0 #111;
+    font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1;
+    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
+    color:#fff; text-shadow:2px 2px 0 #111; white-space:nowrap;
+    padding:0 2cqw; font-family:inherit; width:100%;
   }
-  .stack a::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.45); border-radius:50%; }
-  .play { background:linear-gradient(180deg,#3ed97e 0%,#1fae54 55%,#128a3e 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; font-size:3.91cqh; }
-  .create { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); font-size:33px; font-size:8.46vw; font-size:8.46cqw; font-size:3.91cqh; }
-  .plans { background:linear-gradient(180deg,#ffe14d 0%,#ffd21f 55%,#f5b800 100%); font-size:26px; font-size:6.67vw; font-size:6.67cqw; font-size:3.08cqh; }
-  .faces {
-    position:absolute; left:3.08%; right:auto; bottom:5.50%; z-index:30;
-    display:flex; flex-direction:column; gap:10px; gap:2.56vw; gap:2.56cqw;
-  }
-  .face {
-    width:48px; height:48px; width:12.31vw; height:12.31vw; width:12.31cqw; height:12.31cqw;
-    max-width:84px; max-height:84px;
-    border-radius:50%; overflow:hidden; cursor:pointer;
-    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
-    background:#fff6df; padding:0;
-  }
-  .face img { width:100%; height:100%; object-fit:cover; display:block; }
-  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
-  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
+  .stack a::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  .play { background:linear-gradient(180deg,#3ed97e 0%,#1fae54 55%,#128a3e 100%); }
+  .create { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); }
+  /* Crystal/Loofie face buttons REMOVED (Mike's standing rule,
+     2027-01-01 ~23:15 EST: no face buttons on anything built moving
+     forward). The Animations / Sound toggle function lives in the
+     Account overlay instead (see the account-window script). */
   .footer {
     position:absolute; left:50%; transform:translateX(-50%); bottom:1.18%; z-index:20; text-align:center;
     font-size:11px; font-size:2.82vw; font-size:2.82cqw; font-weight:600; letter-spacing:2px; text-transform:uppercase; white-space:nowrap;
@@ -89,18 +92,15 @@
     box-shadow:0 3px 0 rgba(17,17,17,.55);
   }
   .footer a { color:#fff6df; text-decoration:none; }
-  /* Portrait tablets: same right-side stack as the phone, but sized from
-     the frame height so the stack always ends inside the frame
-     (composition law: stack ends ≤ 88–93% of frame height). */
+  /* wider than a phone: chrome sized from frame height (model rule) */
+  @media (min-aspect-ratio: 660/1000) {
+    .account { width:19cqh; }
+  }
+  /* Portrait tablets: same centred stack, sized from the frame
+     height so the stack always ends inside the frame (composition
+     law: stack ends ≤ 88–93% of frame height). */
   @media (min-aspect-ratio: 660/1000) and (max-aspect-ratio: 11/10) {
-    .stack { top:52%; bottom:auto; width:60%; gap:2.84vh; gap:2.84cqh; }
-    .stack a {
-      font-size:3.91vh; font-size:3.91cqh;
-      padding:1.90vh 0; padding:1.90cqh 0;
-      border-width:.47vh; border-width:.47cqh;
-      box-shadow:0 .71vh 0 #111; box-shadow:0 .71cqh 0 #111;
-    }
-    .stack a.plans { font-size:3.08vh; font-size:3.08cqh; }
+    .stack { top:52%; bottom:auto; width:60cqw; }
   }
   /* Landscape pieces: the sanctioned centre-stack arrangement, sitting in
      the art's centre clearing — chair bottom-left stays clear. */
@@ -108,16 +108,9 @@
     .title { width:min(46%, 720px); top:4%; }
     .stack {
       top:auto; bottom:7.5%; left:50%; right:auto; transform:translateX(-50%);
-      width:27%; padding:0; gap:20px; gap:2.6vh; gap:2.6cqh;
+      width:27%; padding:0;
     }
-    .stack a {
-      border-width:4px;
-      font-size:clamp(20px, 5.4vh, 58px); font-size:clamp(20px, 5.4cqh, 58px);
-      padding:clamp(10px, 2.7vh, 30px) 0; padding:clamp(10px, 2.7cqh, 30px) 0;
-      box-shadow:0 6px 0 #111;
-    }
-    .stack a.plans { font-size:clamp(16px, 4.26vh, 46px); font-size:clamp(16px, 4.26cqh, 46px); }
-    .account { font-size:18px; padding:12px 26px 13px; }
+    .account { white-space:nowrap; }
     .footer { font-size:14px; }
   }
   /* ---------- account window (visual-only until checkout opens) ----------
@@ -198,11 +191,6 @@
     <a class="create" href="create.html">Create</a>
   </nav>
 
-  <div class="faces">
-    <button class="face crystal" type="button" aria-label="Crystal and Loofie on/off"><img src="landing-face-crystal.webp" alt=""></button>
-    <button class="face loofie" type="button" aria-label="Mute"><img src="landing-face-loofie.webp" alt=""></button>
-  </div>
-
   <div class="footer"><a href="#">Privacy</a> &nbsp;·&nbsp; <a href="#">Terms</a> &nbsp;·&nbsp; © CrossCheck Puzzles</div>
 </div>
 
@@ -241,21 +229,45 @@
         '<p class="acct-soon" id="acctSoon">Accounts open with checkout — sign-in starts then. No payment is taken today.</p>' +
         '<div class="acct-motion"><span>Animations</span>' +
         '<button type="button" class="acct-motion-btn" id="motionBtn" aria-pressed="false">On</button></div>' +
+        '<div class="acct-motion"><span>Sound</span>' +
+        '<button type="button" class="acct-motion-btn" id="soundBtn" aria-pressed="false">On</button></div>' +
       '</div>';
     document.body.appendChild(overlay);
 
+    /* Toggles — the Animations / Sound function that used to live on
+       the Crystal/Loofie face buttons now lives here (Mike's rule:
+       no face buttons). Same acct-motion row pattern as the model
+       pages' overlay (bingo-bonanza.html). Animations keeps the
+       overlay's cc-motion key + body.no-motion AND writes the site's
+       face-toggle key cc-hosts, so both keys follow the one switch;
+       Sound writes cc-sound, the site's sound key (play.html). */
     var motionBtn = overlay.querySelector("#motionBtn");
     function paintMotion(){
       var off = document.body.classList.contains("no-motion");
       motionBtn.textContent = off ? "Off" : "On";
       motionBtn.setAttribute("aria-pressed", off ? "true" : "false");
     }
-    try{ if(sessionStorage.getItem("cc-motion") === "off") document.body.classList.add("no-motion"); }catch(e){}
+    try{ if(sessionStorage.getItem("cc-motion") === "off" || sessionStorage.getItem("cc-hosts") === "off") document.body.classList.add("no-motion"); }catch(e){}
     paintMotion();
     motionBtn.addEventListener("click", function(){
       document.body.classList.toggle("no-motion");
-      try{ sessionStorage.setItem("cc-motion", document.body.classList.contains("no-motion") ? "off" : "on"); }catch(e){}
+      var off = document.body.classList.contains("no-motion");
+      try{ sessionStorage.setItem("cc-motion", off ? "off" : "on"); sessionStorage.setItem("cc-hosts", off ? "off" : "on"); }catch(e){}
       paintMotion();
+    });
+
+    var soundBtn = overlay.querySelector("#soundBtn");
+    var soundOff = false;
+    try{ soundOff = sessionStorage.getItem("cc-sound") === "off"; }catch(e){}
+    function paintSound(){
+      soundBtn.textContent = soundOff ? "Off" : "On";
+      soundBtn.setAttribute("aria-pressed", soundOff ? "true" : "false");
+    }
+    paintSound();
+    soundBtn.addEventListener("click", function(){
+      soundOff = !soundOff;
+      try{ sessionStorage.setItem("cc-sound", soundOff ? "off" : "on"); }catch(e){}
+      paintSound();
     });
 
     function openAcct(){
