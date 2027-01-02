@@ -25,7 +25,10 @@
   .art { position:absolute; inset:0; display:block; }
   .art img { width:100%; height:100%; display:block; object-fit:cover; object-position:50% 50%; }
 
-  /* BACK — red, top-left (same box as Create/Play) */
+  /* BACK — red glass pill, top-left; ACCOUNT — signature green
+     #22a355 glass pill, top-right. Matched pair, same size box,
+     labels centred both axes. Copied from Bingo Bonanza production
+     (the page model, Mike 2027-01-01). */
   .back {
     position:absolute; top:1.42%; left:3.08%; z-index:30;
     display:flex; align-items:center; justify-content:center; text-decoration:none; cursor:pointer;
@@ -38,54 +41,177 @@
   }
   .account {
     position:absolute; top:1.42%; right:3.08%; z-index:30;
-    font-family:inherit; font-weight:600; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
-    letter-spacing:2px; text-transform:uppercase;
-    color:#fff6df; background:rgba(20,40,30,.38); border:2px solid rgba(255,246,223,.65);
+    font-family:inherit; font-weight:700; font-size:14px; font-size:3.59cqw; font-size:2.6cqh;
+    letter-spacing:1px; text-transform:uppercase;
+    color:#fff6df; background:rgba(34,163,85,.8); border:3px solid #111; border-width:.4cqh;
     border-radius:999px; padding:0 1cqw; width:36cqw; height:5.4cqh; display:flex; align-items:center; justify-content:center; cursor:pointer;
-    backdrop-filter:blur(3px); text-shadow:1px 1px 0 rgba(0,0,0,.45);
+    box-shadow:0 .47cqh 0 #111; text-shadow:1px 1px 0 rgba(0,0,0,.45);
   }
   .pagetitle {
     position:absolute; top:5.4%; left:50%; transform:translateX(-50%); z-index:15;
     width:90.26cqw; height:auto; display:block; pointer-events:none;
   }
 
-  /* ---------- the sell stack — a SALES page for the Puzzle Press.
-     Bottom-anchored and sized from frame height (cqh), indented from
-     the left so it always clears the face pair (Play's fix). ------- */
+  /* ---------- the sell stack — the Bingo Bonanza model: bottom-
+     anchored, CENTRED (no face pair on the model page, so the stack
+     sits dead centre with equal margins both sides), sized from
+     frame height (cqh). The stack gap IS the ruler (1.1cqh);
+     every gap between stack elements uses this one rhythm. On the
+     Press the stack carries one extra block the other rooms do
+     not: THE PLAN BLOCK (billing toggle + Maker/Bundle cards +
+     Buy), kept functionally and textually identical to the live
+     page. ---------- */
   .sell {
-    position:absolute; right:4%; bottom:3.4%; z-index:20;
-    width:73.5cqw; display:flex; flex-direction:column; gap:.95cqh;
+    position:absolute; left:50%; transform:translateX(-50%); bottom:3.4%; z-index:20;
+    width:73.5cqw; display:flex; flex-direction:column; gap:1.1cqh;
   }
 
-  /* Pitch panel — glossy purple sticker panel, WHITE lettering
-     (Mike's ruling, 2027-01-01: the cream panels go coloured + white text) */
-  .pitch {
-    background:linear-gradient(180deg,#8b46e8 0%,#6d28c9 55%,#4c1d95 100%); color:#ffffff;
-    border:4px solid #111; border-width:.47cqh; border-radius:2.2cqh;
-    box-shadow:0 .6cqh 0 #111; position:relative; overflow:hidden;
-    text-shadow:1px 1px 0 #111;
-    padding:1.05cqh 3cqw; text-align:center; text-transform:uppercase;
+  /* The two pitch claims ride IN the flipping sign as entries
+     8-10 (Mike's fix, 2027-01-01) — there are no standalone claim
+     lines on this page. */
+
+  /* Flipping SIGN (the model's feature bar): squared sign corners,
+     a chunky dark FRAME with a cream pinstripe inside it, RECESSED
+     into the page (inset shadows, no raised drop shadow), no shine,
+     no caption. Mini visual in a cream chip on the LEFT, entry name
+     in big white caps on the RIGHT, chip + name CENTRED as one
+     group; every entry the same bar size; flip-down every ~2.5s. */
+  .flipbar {
+    position:relative; width:100%; height:12.6cqh;
+    perspective:60cqh;
   }
-  .pitch::after { content:''; position:absolute; left:5%; top:6%; width:50%; height:22%; background:rgba(255,255,255,.20); border-radius:50%; pointer-events:none; }
-  .pitch .big {
-    display:block; font-weight:700; color:#ffd21f; text-shadow:2px 2px 0 #111; line-height:1.15; letter-spacing:.5px;
-    font-size:15px; font-size:4.4cqw; font-size:1.95cqh;
+  .fslide {
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    gap:2.2cqh; padding:.8cqh 2.4cqh;
+    border:4px solid #111; border-width:.85cqh; border-radius:1.6cqh;
+    box-shadow:inset 0 0 0 .3cqh rgba(255,246,223,.85),
+               inset 0 .7cqh 1.5cqh rgba(0,0,0,.45),
+               inset 0 -.6cqh 1.2cqh rgba(0,0,0,.38);
+    overflow:hidden;
+    transform-origin:top center;
+    color:#ffffff; text-transform:uppercase;
   }
-  .pitch .line {
-    display:block; font-weight:600; line-height:1.3; margin-top:.45cqh;
-    font-size:12px; font-size:3.7cqw; font-size:1.6cqh;
+  .fslide.show { display:flex; }
+  .fslide.enter { animation:flipDown .55s cubic-bezier(.3,.7,.4,1) both; z-index:2; }
+  @keyframes flipDown { from { transform:rotateX(-88deg); } to { transform:rotateX(0deg); } }
+  body.no-motion .fslide.enter { animation:none; }
+  /* the ten entry colours — one per entry, white text on every
+     one; entry 1 carries the Press's Bingo Red #e5322d */
+  .lc1 { background:linear-gradient(180deg,#ff6b61 0%,#e5322d 55%,#b31e1a 100%); }
+  .lc2 { background:linear-gradient(180deg,#9d5cff 0%,#7c3aed 55%,#5b21b6 100%); }
+  .lc3 { background:linear-gradient(180deg,#5aa2ff 0%,#2563eb 55%,#1e40af 100%); }
+  .lc4 { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); }
+  .lc5 { background:linear-gradient(180deg,#ffb03a 0%,#ff7a1a 55%,#e85f00 100%); }
+  .lc6 { background:linear-gradient(180deg,#ff8ac2 0%,#e84393 55%,#bc2a6f 100%); }
+  .lc7 { background:linear-gradient(180deg,#4ade80 0%,#22a355 55%,#15803d 100%); }
+  /* entries 8-10: the two pitch claims, riding in the sign —
+     amber gold, fuchsia, lime (each distinct from the seven) */
+  .lc8 { background:linear-gradient(180deg,#ffd23e 0%,#f59e0b 55%,#d97706 100%); }
+  .lc9 { background:linear-gradient(180deg,#f06bf5 0%,#d946ef 55%,#a21caf 100%); }
+  .lc10 { background:linear-gradient(180deg,#bef264 0%,#84cc16 55%,#4d7c0f 100%); }
+  /* the mini visual chip — a little cream card riding on the sign */
+  .fviz {
+    flex:0 0 auto; position:relative; z-index:1; overflow:hidden;
+    background:#fff6df; border:3px solid #111; border-radius:1.6cqh;
+    box-shadow:0 .3cqh 0 #111; height:9.2cqh; min-width:9.2cqh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:.4cqh .7cqh;
+  }
+  .fname {
+    position:relative; z-index:1; font-weight:700; letter-spacing:.5px;
+    line-height:1.05; text-shadow:2px 2px 0 #111; text-align:center;
+    font-size:20px; font-size:3.1cqh;
+  }
+  /* a long name may break into two centred lines (the same
+     footprint, the same letter size — the group stays centred) */
+  .fname .fl1 { display:block; white-space:nowrap; }
+  /* entries 2-4 chips: little 3x3 grids (word search / sudoku /
+     crossword), drawn with CSS only */
+  .fgrid {
+    display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+    width:5.8cqh; height:5.8cqh; background:#fff; border:2px solid #111; border-radius:.4cqh; overflow:hidden;
+  }
+  .fgrid i { border-right:1.5px solid #111; border-bottom:1.5px solid #111; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:700; color:#173a5e; font-size:1.55cqh; line-height:1; }
+  .fgrid i:nth-child(3n) { border-right:0; }
+  .fgrid i:nth-child(n+7) { border-bottom:0; }
+  .fgrid .hit { background:#ffc93c; }
+  .fgrid .blk { background:#111; }
+  /* entries 1, 5, 6 chips: plain number / substitution glyphs */
+  .fnum { font-weight:700; color:#173a5e; line-height:1; font-size:3cqh; }
+  .fsub { font-weight:700; color:#173a5e; line-height:1; font-size:2.1cqh; letter-spacing:-.02em; }
+  /* entry 7 chip: large-print Aa */
+  .faa { font-weight:700; color:#173a5e; line-height:1; font-size:3.4cqh; }
+  /* entry 8 chip: a little book, drawn with CSS only (navy spine,
+     ruled page lines) */
+  .fbook {
+    width:4.8cqh; height:5.8cqh; position:relative;
+    background:linear-gradient(90deg,#173a5e 0,#173a5e .8cqh,#ffffff .8cqh);
+    border:2px solid #111; border-radius:.3cqh .7cqh .7cqh .3cqh;
+  }
+  .fbook::after {
+    content:''; position:absolute; left:1.5cqh; right:.55cqh; top:1.15cqh;
+    height:.26cqh; background:#173a5e;
+    box-shadow:0 1.25cqh 0 #173a5e, 0 2.5cqh 0 #173a5e;
+  }
+  /* entry 9 chip: the KDP print mark */
+  .fkdp { font-weight:700; color:#173a5e; line-height:1; font-size:2.5cqh; letter-spacing:-.02em; }
+  /* entry 10 chip: the Publish-Gate check */
+  .fcheck { font-weight:700; color:#22a355; line-height:1; font-size:3.6cqh; }
+
+  /* Side line — one quiet VERTICAL strip on the LEFT, black
+     backing, cream letters, every letter UPRIGHT stacked
+     top-to-bottom (T of THE at the very top), anchored by its
+     BOTTOM on the guarantee pill's line (bottom:3.4% is the .sell
+     stack's own bottom offset). The Press's strip carries Maker's
+     contents in the live page's own words. */
+  .sideinc {
+    position:absolute; left:1.6cqw; bottom:3.4%; z-index:25;
+    writing-mode:vertical-rl; text-orientation:upright;
+    background:#111; color:#fff6df;
+    border:2px solid #111; border-radius:999px;
+    box-shadow:0 3px 0 rgba(17,17,17,.55);
+    font-weight:600; letter-spacing:.2px; text-transform:uppercase; white-space:nowrap; line-height:1;
+    font-size:11px; font-size:3.1cqw; font-size:1.4cqh;
+    padding:2cqh 1.05cqh;
   }
 
+  /* Buttons — glossy style-4 Bingo Pills (shine on top, thick
+     black border, hard shadow, white text filling the pill).
+     FREE DEMO teal (the model's demo colour, the live page's own
+     demo gradient). BUY keeps the Press plan block's own red —
+     the same red as the billing toggle's pressed state and the
+     live page's Buy — restyled no further than the family asks. */
+  .pillbtn {
+    height:7.1cqh; display:flex; align-items:center; justify-content:center; text-align:center;
+    text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
+    border:4px solid #111; border-width:.47cqh; border-radius:999px;
+    box-shadow:0 .71cqh 0 #111;
+    font-family:inherit; font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1;
+    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
+    color:#ffffff; text-shadow:2px 2px 0 #111; white-space:nowrap;
+    padding:0 2cqw;
+  }
+  .pillbtn::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
+  .pillbtn.demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); }
+  .pillbtn.buy  { background:linear-gradient(180deg,#ff5a52 0%,#f92a30 55%,#a3131f 100%); }
+
+  /* ---------- THE PLAN BLOCK — copied from the live Puzzle Press
+     page: billing toggle + the two plan cards, functionally and
+     textually identical (same script, same amounts, same words).
+     Only its position in the stack is new. Internal SPACING was
+     compacted 2027-01-01 on Mike's order (toggle/card padding,
+     card gap, per margin, name/sub line-heights) to buy title
+     clearance; wording, amounts and letter sizes unchanged. --- */
   /* Billing toggle — MONTHLY | YEARLY (generator pattern) */
   .billing {
-    display:flex; gap:.45cqh; padding:.45cqh;
+    display:flex; gap:.45cqh; padding:.25cqh;
     background:linear-gradient(180deg,#8b46e8 0%,#6d28c9 55%,#4c1d95 100%); border:4px solid #111; border-width:.47cqh; border-radius:999px;
     box-shadow:0 .6cqh 0 #111;
   }
   .billing button {
     flex:1; border:0; background:transparent; cursor:pointer; border-radius:999px;
     font-family:inherit; font-weight:700; text-transform:uppercase; letter-spacing:1px;
-    color:#ffffff; text-shadow:1px 1px 0 #111; padding:.65cqh 0; line-height:1;
+    color:#ffffff; text-shadow:1px 1px 0 #111; padding:.32cqh 0; line-height:1;
     font-size:13px; font-size:3.9cqw; font-size:1.95cqh;
   }
   .billing button[aria-pressed="true"] {
@@ -101,93 +227,75 @@
     border:4px solid #111; border-width:.47cqh; border-radius:2.2cqh;
     box-shadow:0 .6cqh 0 #111; position:relative; overflow:hidden;
     text-shadow:1px 1px 0 #111;
-    padding:1.05cqh 2.4cqw 1.2cqh;
-    display:flex; flex-direction:column; align-items:center; gap:.5cqh;
+    padding:.55cqh 2.4cqw .65cqh;
+    display:flex; flex-direction:column; align-items:center; gap:.28cqh;
   }
   .plan::after { content:''; position:absolute; left:5%; top:5%; width:55%; height:20%; background:rgba(255,255,255,.20); border-radius:50%; pointer-events:none; }
-  .plan .pname { font-weight:700; line-height:1.1; font-size:13px; font-size:4cqw; font-size:1.95cqh; }
+  .plan .pname { font-weight:700; line-height:1.02; font-size:13px; font-size:4cqw; font-size:1.95cqh; }
   .plan .price { font-weight:700; line-height:1; color:#ffd21f; text-shadow:2px 2px 0 #111; font-size:26px; font-size:7.5cqw; font-size:3.6cqh; }
   /* phones: the period sits on its own line under the price — a
      deliberate stack, never a mid-phrase wrap in the narrow cards */
-  .plan .price .per { display:block; margin-top:.3cqh; color:#ffffff; font-size:12px; font-size:3.4cqw; font-size:1.65cqh; }
-  .plan .psub { font-weight:600; line-height:1.25; font-size:10.5px; font-size:3.2cqw; font-size:1.5cqh; }
+  .plan .price .per { display:block; margin-top:.12cqh; color:#ffffff; font-size:12px; font-size:3.4cqw; font-size:1.65cqh; }
+  .plan .psub { font-weight:600; line-height:1.1; font-size:10.5px; font-size:3.2cqw; font-size:1.5cqh; }
 
-  /* Buttons — FREE DEMO + BUY stacked full-width at the exact Create-door
-     spec (Mike's ruling, 2027-01-01: sale buttons match the other pages) */
-  .btnrow { display:flex; flex-direction:column; gap:1.1cqh; }
-  .pillbtn {
-    height:7.1cqh; display:flex; align-items:center; justify-content:center; text-align:center;
-    text-decoration:none; cursor:pointer; position:relative; overflow:hidden;
-    border:4px solid #111; border-width:.47cqh; border-radius:999px;
-    box-shadow:0 .71cqh 0 #111;
-    font-family:inherit; font-weight:700; text-transform:uppercase; letter-spacing:1px; line-height:1;
-    font-size:24px; font-size:6.15cqw; font-size:3.35cqh;
-    color:#ffffff; text-shadow:2px 2px 0 #111; white-space:nowrap;
-    padding:0 2cqw;
-  }
-  .pillbtn::after { content:''; position:absolute; left:8%; top:10%; width:45%; height:32%; background:rgba(255,255,255,.32); border-radius:50%; }
-  .pillbtn.demo { background:linear-gradient(180deg,#43c6d4 0%,#1d9db0 55%,#0d6e7e 100%); }
-  .pillbtn.buy  { background:linear-gradient(180deg,#ff5a52 0%,#f92a30 55%,#a3131f 100%); }
+  /* Price-card colours — Option 2 PICKED (Patricia via Mike, 2027-01-01):
+     BUNDLE pink; MAKER navy replaced with vivid azure on her direction
+     (navy too dull — 'more visually appealing'). */
+  #makerCard  { background:linear-gradient(180deg,#38b6f6 0%,#0f83d6 55%,#075e9e 100%); }
+  #bundleCard { background:linear-gradient(180deg,#ff6fb5 0%,#e84393 55%,#bc2a6f 100%); }
 
-  /* Launch-list line (mirrors the generator's data-buy .soon behaviour) */
+  /* Launch-list line — the live page's Buy pulse target, given the
+     model's small-print treatment (cream #fff6df on a black #111
+     pill, the guarantee treatment). Its resting text IS the
+     checkout line, exactly as the live page has it; Buy re-sets
+     the same text and pings it (script below, copied). */
   .soon {
+    align-self:center; max-width:100%;
     text-align:center; text-transform:uppercase; font-weight:600; letter-spacing:1px;
-    color:#fff6df; text-shadow:1px 1px 0 #111; line-height:1.3;
-    font-size:11px; font-size:3.3cqw; font-size:1.55cqh;
+    background:#111; color:#fff6df;
+    border:2px solid #111; border-radius:999px;
+    padding:.55cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
+    line-height:1.08;
+    font-size:11px; font-size:3.3cqw; font-size:1.5cqh;
   }
   .soon.ping { animation:soonPing .45s ease; }
   @keyframes soonPing { 0%{transform:scale(1)} 40%{transform:scale(1.04)} 100%{transform:scale(1)} }
 
-  /* Guarantee — cream letters on a solid black pill (landing footer style) */
+  /* Guarantee — black pill, letters in SITE GREEN #22a355, wording
+     and treatment identical to the model page. */
   .guarantee {
-    align-self:center; background:#111; color:#fff6df;
+    align-self:center; background:#111; color:#22a355;
     border:2px solid #111; border-radius:999px;
-    padding:.9cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
+    padding:.7cqh 3.5cqw; box-shadow:0 3px 0 rgba(17,17,17,.55);
     font-weight:600; letter-spacing:1px; text-transform:uppercase; white-space:nowrap; line-height:1;
     font-size:11px; font-size:3.3cqw; font-size:1.55cqh;
   }
 
-  /* Crystal + Loofie face pair — bottom-left, same as the landing
-     (every page gets them: Mike's ruling, 2027-01-01) */
-  .faces {
-    position:absolute; left:3.08%; bottom:3.4%; z-index:30;
-    display:flex; flex-direction:column; gap:10px; gap:2.56cqw; gap:1.3cqh;
-  }
-  .face {
-    width:48px; height:48px; width:12.31cqw; height:12.31cqw;
-    max-width:84px; max-height:84px;
-    border-radius:50%; overflow:hidden; cursor:pointer;
-    border:4px solid #1fae54; box-shadow:0 4px 0 #111, 0 0 0 2px #111;
-    background:#fff6df; padding:0; font-family:inherit;
-  }
-  .face.off { border-color:#d92b1f; }
-  .face img { width:100%; height:100%; object-fit:cover; display:block; }
-  .face.crystal img { object-position:50% 8%; transform:scale(1.6); transform-origin:50% 8%; }
-  .face.loofie img { object-position:62% 22%; transform:translateX(-10%) scale(1.8); transform-origin:62% 22%; }
-
   /* ---------- wider than a phone: chrome sized from frame height ---------- */
   @media (min-aspect-ratio: 660/1000) {
     .back, .account { width:19cqh; }
-    .face { width:6.6cqh; height:6.6cqh; }
     .plan .price .per { display:inline; margin-top:0; }
   }
-  /* ---------- landscape: the sell stack centres, faces keep bottom-left ---------- */
+  /* ---------- landscape: the sell stack centres ---------- */
   @media (min-aspect-ratio: 1101/1000) {
     .pagetitle { top:5.5%; width:min(46%,720px); }
     .sell {
       right:auto; left:50%; transform:translateX(-50%);
       width:118cqh; max-width:90cqw; bottom:4%;
     }
+    /* in landscape the ruler is the landscape gap (1.4cqh), so the
+       stack gap follows it; the side tag's bottom follows the
+       stack's landscape bottom offset (4%), keeping its bottom
+       edge on the guarantee's line. */
+    .sell { gap:1.4cqh; }
+    .sideinc { bottom:4%; }
     .cards { gap:1.4cqh; }
-    .btnrow { gap:1.4cqh; }
     .pillbtn { font-size:3.35cqh; letter-spacing:1px; }
     .back, .account { white-space:nowrap; }
-    .face { width:6.6cqh; height:6.6cqh; }
   }
-  /* narrow landscape only: cap the stack and nudge it right so its
-     bottom row clears the face pair (Play's btnrow fix) */
+  /* narrow landscape only: cap the stack, still dead centre */
   @media (min-aspect-ratio: 1101/1000) and (max-aspect-ratio: 71/50) {
-    .sell { width:112cqh; max-width:84cqw; transform:translateX(calc(-50% + 3.5cqw)); }
+    .sell { width:112cqh; max-width:84cqw; }
   }
 
   /* ---------- account window (visual-only until checkout opens) ---------- */
@@ -233,16 +341,14 @@
     border:0; border-radius:999px; min-height:40px; padding:6px 18px;
     background:var(--ink); color:#fff; font-weight:900; font-size:13px; text-transform:uppercase; cursor:pointer;
   }
-
-  /* Price-card colours — Option 2 PICKED (Patricia via Mike, 2027-01-01):
-     BUNDLE pink; MAKER navy replaced with vivid azure on her direction
-     (navy too dull — 'more visually appealing'). */
-  #makerCard  { background:linear-gradient(180deg,#38b6f6 0%,#0f83d6 55%,#075e9e 100%); }
-  #bundleCard { background:linear-gradient(180deg,#ff6fb5 0%,#e84393 55%,#bc2a6f 100%); }
 </style>
 </head>
 <body>
 <div class="stage" id="stage">
+  <!-- PREVIEW ONLY — the Bingo Bonanza model applied to the Puzzle
+       Press. The locked press-chute art ships as the seven-band set
+       in production/, selected with the same picture/media ladder
+       as the live page. Nothing here is deployed. -->
   <div class="art"><picture>
     <source type="image/avif" media="(max-aspect-ratio: 659/1000)" srcset="press-chute.avif">
     <source type="image/avif" media="(max-aspect-ratio: 11/10)" srcset="press-chute-ptab.avif">
@@ -260,18 +366,56 @@
     <img src="press-chute-swide.webp" alt="" fetchpriority="high">
   </picture></div>
 
-  <a class="back" href="create.html" aria-label="Back">&larr; Back</a>
+  <a class="back" href="create.html" aria-label="Back">Back</a>
   <button class="account" id="btnAccount" type="button" aria-haspopup="dialog">Account</button>
 
   <img class="pagetitle" src="press-title.webp" alt="Puzzle Press">
 
   <div class="sell">
-    <div class="pitch">
-      <span class="big">Build whole puzzle books — print-ready for Amazon KDP</span>
-      <span class="line">13 puzzle types · 8 KDP trim sizes</span>
-      <span class="line">Real large print</span>
-      <span class="line">Every book Publish-Gate checked</span>
+    <div class="flipbar" id="flipBar" aria-hidden="true">
+      <div class="fslide lc1 show">
+        <span class="fviz"><span class="fnum">13</span></span>
+        <span class="fname"><span class="fl1">13 Puzzle</span><span class="fl1">Types</span></span>
+      </div>
+      <div class="fslide lc2">
+        <span class="fviz"><span class="fgrid"><i class="hit">W</i><i class="hit">O</i><i class="hit">R</i><i class="hit">D</i><i>S</i><i>E</i><i>A</i><i>R</i><i>C</i></span></span>
+        <span class="fname">Word Search</span>
+      </div>
+      <div class="fslide lc3">
+        <span class="fviz"><span class="fgrid"><i>5</i><i></i><i>3</i><i></i><i>7</i><i></i><i>9</i><i></i><i>1</i></span></span>
+        <span class="fname">Sudoku</span>
+      </div>
+      <div class="fslide lc4">
+        <span class="fviz"><span class="fgrid"><i class="blk"></i><i></i><i class="blk"></i><i></i><i></i><i></i><i class="blk"></i><i></i><i class="blk"></i></span></span>
+        <span class="fname">Crossword</span>
+      </div>
+      <div class="fslide lc5">
+        <span class="fviz"><span class="fsub">A&rarr;Z</span></span>
+        <span class="fname">Cryptogram</span>
+      </div>
+      <div class="fslide lc6">
+        <span class="fviz"><span class="fnum">8</span></span>
+        <span class="fname"><span class="fl1">8 KDP Trim</span><span class="fl1">Sizes</span></span>
+      </div>
+      <div class="fslide lc7">
+        <span class="fviz"><span class="faa">Aa</span></span>
+        <span class="fname"><span class="fl1">Real Large</span><span class="fl1">Print</span></span>
+      </div>
+      <div class="fslide lc8">
+        <span class="fviz"><span class="fbook"></span></span>
+        <span class="fname"><span class="fl1">Build Whole</span><span class="fl1">Puzzle</span><span class="fl1">Books</span></span>
+      </div>
+      <div class="fslide lc9">
+        <span class="fviz"><span class="fkdp">KDP</span></span>
+        <span class="fname"><span class="fl1">Print-</span><span class="fl1">Ready For</span><span class="fl1">Amazon KDP</span></span>
+      </div>
+      <div class="fslide lc10">
+        <span class="fviz"><span class="fcheck">&#10003;</span></span>
+        <span class="fname"><span class="fl1">Every Book</span><span class="fl1">Publish-Gate</span><span class="fl1">Checked</span></span>
+      </div>
     </div>
+
+    <a class="pillbtn demo" href="puzzle-book-generator.html">Free Demo</a>
 
     <div class="billing" id="billingToggle" role="group" aria-label="Billing period">
       <button type="button" data-billing="monthly" aria-pressed="true">Monthly</button>
@@ -291,19 +435,14 @@
       </article>
     </div>
 
-    <div class="btnrow">
-      <a class="pillbtn demo" href="puzzle-book-generator.html">Free Demo</a>
-      <button class="pillbtn buy" type="button" data-buy>Buy</button>
-    </div>
+    <button class="pillbtn buy" type="button" data-buy>Buy</button>
     <p class="soon" id="buySoon">Checkout opens soon — no card needed to join the list.</p>
 
     <div class="guarantee">30-Day Money-Back Guarantee</div>
   </div>
 
-  <div class="faces">
-    <button class="face crystal" id="faceCrystal" type="button" aria-label="Crystal and Loofie animations on or off" aria-pressed="false"><img src="landing-face-crystal.webp" alt=""></button>
-    <button class="face loofie" id="faceLoofie" type="button" aria-label="Sound on or off" aria-pressed="false"><img src="landing-face-loofie.webp" alt=""></button>
-  </div>
+  <div class="sideinc">THE PUZZLE PRESS + ALL 4 CREATE ROOMS</div>
+
 </div>
 
 <script src="config.js"></script>
@@ -317,20 +456,6 @@
     window.addEventListener('resize', fit);
     if(window.visualViewport) window.visualViewport.addEventListener('resize', fit);
     fit();
-  })();
-
-  /* Face toggles — green ring = on, red ring = off, no words (landing design). */
-  (function(){
-    [["faceCrystal","cc-hosts"],["faceLoofie","cc-sound"]].forEach(function(pair){
-      var btn = document.getElementById(pair[0]);
-      if(!btn) return;
-      try{ if(sessionStorage.getItem(pair[1]) === "off"){ btn.classList.add("off"); btn.setAttribute("aria-pressed","true"); } }catch(e){}
-      btn.addEventListener("click", function(){
-        var off = btn.classList.toggle("off");
-        btn.setAttribute("aria-pressed", off ? "true" : "false");
-        try{ sessionStorage.setItem(pair[1], off ? "off" : "on"); }catch(e){}
-      });
-    });
   })();
 
   /* Account window — the same visual-only window the rest of the site
@@ -391,8 +516,44 @@
     });
   })();
 
+  /* Flipping sign: cycles the ten Puzzle Press entries, one at a
+     time, flip-down every ~2.5s. Pauses on hover/touch, and parks
+     on entry 1 whenever Animations are off (body.no-motion). */
+  (function(){
+    var bar = document.getElementById("flipBar");
+    if(!bar) return;
+    var slides = bar.querySelectorAll(".fslide");
+    if(slides.length < 2) return;
+    var idx = 0, paused = false;
+    function advance(){
+      if(document.body.classList.contains("no-motion")){
+        if(idx !== 0){
+          slides[idx].classList.remove("show","enter");
+          idx = 0;
+          slides[0].classList.add("show");
+        }
+        return;
+      }
+      if(paused) return;
+      var prev = slides[idx];
+      idx = (idx + 1) % slides.length;
+      var next = slides[idx];
+      next.classList.add("show","enter");
+      setTimeout(function(){
+        prev.classList.remove("show");
+        next.classList.remove("enter");
+      }, 600);
+    }
+    setInterval(advance, 2500);
+    bar.addEventListener("mouseenter", function(){ paused = true; });
+    bar.addEventListener("mouseleave", function(){ paused = false; });
+    bar.addEventListener("touchstart", function(){ paused = true; }, {passive:true});
+    bar.addEventListener("touchend", function(){ paused = false; });
+  })();
+
   /* Plans — the same billing-toggle system as the generator page:
-     one toggle swaps the price and period on BOTH cards. */
+     one toggle swaps the price and period on BOTH cards. Copied
+     verbatim from the live Puzzle Press page. */
   (function(){
     var CFG = (window.CROSSCHECK_CONFIG && window.CROSSCHECK_CONFIG.prices) || {};
     function amt(key, fallback){ var p = CFG[key]; return "$" + ((p && typeof p.amount === "number") ? p.amount : fallback).toFixed(2); }
